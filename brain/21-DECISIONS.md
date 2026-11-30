@@ -327,3 +327,15 @@ Reasoning: Significantly increases candidate and enterprise employer trust and c
 Alternatives: Leaving static placeholder orbits; using heavy WebGL/Three.js bundles that impact initial LCP/CLS performance.
 
 Consequence: Fast, lightweight, pure-CSS/React 3D spatial depth with high interactivity, zero bundle bloat, and consistent design language across all public surfaces.
+
+## ADR-029 — AI Executive Interview Copilot & Calibrated Scorecard Rubrics
+
+Decision: Implement a tenant-isolated AI Executive Interview Copilot (`generateInterviewCopilotKit` in `@executive-match/ai`, `POST /workspaces/:slug/interviews/:id/copilot` in `@executive-match/api`, and `InterviewCopilotModal` in `@executive-match/web`) that turns candidate skill taxonomy and stored AI match gaps (`MatchResult.missingSkills`) into structured executive interview guides and 3-tier scoring rubrics (`poor`, `good`, `exceptional`) connected directly to human scorecards.
+
+Context: Following match discovery (`MatchResult`) and interview scheduling (`Interview`), hiring teams previously opened blank evaluation scorecards without structured prompts aligned to candidate competencies or missing-skill diagnostics. Executive interviews require consistent grading bars across panelists without delegating hiring authority to opaque AI scores.
+
+Reasoning: Generating deterministic, domain-calibrated executive questions and rubrics inside `@executive-match/ai` keeps `apps/web` cleanly decoupled (per the monorepo dependency boundary) and guarantees offline/CI reliability alongside live OpenAI support. Enforcing `interviews.read` via `WorkspaceAccessService` guarantees candidate profile data and private match diagnostics never cross workspace tenant boundaries. One-click transfer (`Use in Scorecard`) preserves human decision ownership while eliminating unstructured evaluation drift.
+
+Alternatives: Embedding raw prompt logic inside Next.js React components; auto-grading candidate interviews via an LLM without human rubric review.
+
+Consequence: Recruiter interview workflows gain instant pre-call preparation, standardized 1–5 grading benchmarks across evaluators, and auditable alignment between AI matching diagnostics and human interview scorecards.

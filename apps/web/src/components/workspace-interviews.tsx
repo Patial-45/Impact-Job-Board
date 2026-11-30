@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { Button, Badge, Input } from '@executive-match/ui';
 import type { InterviewItem } from '@/lib/api';
+import { InterviewCopilotModal } from './interview-copilot-modal';
 import {
   Calendar,
   Clock,
@@ -18,6 +19,7 @@ import {
   MapPin,
   ExternalLink,
   FileText,
+  Sparkles,
 } from 'lucide-react';
 
 const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1';
@@ -55,6 +57,9 @@ export function WorkspaceInterviews({
   const [strengths, setStrengths] = useState('');
   const [weaknesses, setWeaknesses] = useState('');
   const [scorecardNotes, setScorecardNotes] = useState('');
+
+  // Copilot modal state
+  const [activeCopilotInterview, setActiveCopilotInterview] = useState<InterviewItem | null>(null);
 
   // Cancel interview modal state
   const [cancellingInterview, setCancellingInterview] = useState<InterviewItem | null>(null);
@@ -421,6 +426,18 @@ export function WorkspaceInterviews({
 
                 {/* Right Actions */}
                 <div className="flex flex-row md:flex-col items-center md:items-end justify-between md:justify-start gap-2.5 shrink-0 pt-2 md:pt-0">
+                  {item.status !== 'CANCELLED' && (
+                    <Button
+                      variant="secondary"
+                      size="sm"
+                      onClick={() => setActiveCopilotInterview(item)}
+                      className="btn-3d text-xs h-9 px-3.5 flex items-center gap-1.5 border border-emerald-500/30 bg-emerald-500/10 text-emerald-500 hover:bg-emerald-500/20"
+                    >
+                      <Sparkles className="w-3.5 h-3.5 animate-pulse" />
+                      <span>AI Copilot</span>
+                    </Button>
+                  )}
+
                   <Button
                     variant="outline"
                     size="sm"
@@ -638,13 +655,27 @@ export function WorkspaceInterviews({
                   • {activeScorecardInterview.title}
                 </p>
               </div>
-              <button
-                type="button"
-                onClick={() => setActiveScorecardInterview(null)}
-                className="text-muted-foreground hover:text-foreground p-1 rounded-lg hover:bg-muted"
-              >
-                <X className="w-5 h-5" />
-              </button>
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => {
+                    const current = activeScorecardInterview;
+                    setActiveScorecardInterview(null);
+                    setActiveCopilotInterview(current);
+                  }}
+                  className="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-500/10 text-emerald-500 border border-emerald-500/30 hover:bg-emerald-500/20 flex items-center gap-1 transition-colors"
+                >
+                  <Sparkles className="w-3 h-3" />
+                  <span>AI Copilot</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveScorecardInterview(null)}
+                  className="text-muted-foreground hover:text-foreground p-1 rounded-lg hover:bg-muted"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
             </div>
 
             <form onSubmit={handleSubmitScorecard} className="space-y-4 text-xs">
@@ -829,6 +860,27 @@ export function WorkspaceInterviews({
             </div>
           </div>
         </div>
+      )}
+      {/* AI Executive Interview Copilot Modal */}
+      {activeCopilotInterview && (
+        <InterviewCopilotModal
+          workspaceSlug={workspaceSlug}
+          interview={activeCopilotInterview}
+          onClose={() => setActiveCopilotInterview(null)}
+          onApplyToScorecard={({ notes: copilotNotes, weaknesses: gapSuggestion }) => {
+            const targetInterview = activeCopilotInterview;
+            setScorecardNotes((prev) =>
+              prev.trim() ? `${prev.trim()}\n\n${copilotNotes}` : copilotNotes,
+            );
+            if (gapSuggestion) {
+              setWeaknesses((prev) =>
+                prev.trim() ? `${prev.trim()}\n${gapSuggestion}` : gapSuggestion,
+              );
+            }
+            setActiveCopilotInterview(null);
+            setActiveScorecardInterview(targetInterview);
+          }}
+        />
       )}
     </div>
   );

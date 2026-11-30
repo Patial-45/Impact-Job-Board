@@ -24,7 +24,9 @@ import {
   CreateAssessmentSchema,
   InviteAssessmentSchema,
   CompleteAssessmentSchema,
+  GenerateInterviewCopilotSchema,
 } from '@executive-match/validation';
+import { generateInterviewCopilotKit } from '@executive-match/ai';
 
 @Injectable()
 export class InterviewsService {
@@ -430,6 +432,94 @@ export class InterviewsService {
   }
 
   /**
+   * Generates a tailored AI Executive Interview Copilot kit for a workspace interview,
+   * analyzing candidate skills, job requirements, and AI match gaps.
+   */
+  async generateInterviewCopilot(
+    user: AuthUser,
+    workspaceSlug: string,
+    interviewId: string,
+    rawBody: unknown = {},
+  ) {
+    const workspace = await this.workspaceAccess.requireAction(
+      user,
+      workspaceSlug,
+      'interviews.read',
+    );
+
+    const parsed = GenerateInterviewCopilotSchema.safeParse(rawBody ?? {});
+    if (!parsed.success) {
+      throw new HttpException(
+        { code: 'VALIDATION_ERROR', message: parsed.error.flatten() },
+        400,
+      );
+    }
+
+    const interview = await this.db.interview.findFirst({
+      where: { id: interviewId, workspaceId: workspace.id },
+      include: {
+        application: {
+          include: {
+            candidateProfile: {
+              include: {
+                user: { select: { email: true, profile: { select: { displayName: true } } } },
+                skills: {
+                  select: { name: true, isPrimary: true, yearsOfExperience: true },
+                  orderBy: { isPrimary: 'desc' },
+                  take: 12,
+                },
+              },
+            },
+            job: {
+              include: {
+                skills: { select: { name: true, isRequired: true } },
+              },
+            },
+          },
+        },
+      },
+    });
+
+    if (!interview) {
+      throw new NotFoundException('Interview not found');
+    }
+
+    const candidateProfile = interview.application.candidateProfile;
+    const job = interview.application.job;
+
+    // Fetch existing hybrid match record if present to surface previously detected skill gaps
+    const matchRecord = await this.db.matchResult?.findUnique({
+      where: {
+        jobId_candidateProfileId: {
+          jobId: job.id,
+          candidateProfileId: candidateProfile.id,
+        },
+      },
+      select: { missingSkills: true },
+    });
+
+    const candidateName =
+      candidateProfile.user?.profile?.displayName ||
+      candidateProfile.user?.email ||
+      'Executive Candidate';
+
+    const copilotKit = generateInterviewCopilotKit({
+      interviewId: interview.id,
+      roleTitle: job.title,
+      candidateName,
+      candidateHeadline: candidateProfile.headline,
+      candidateSkills: candidateProfile.skills,
+      roleSkills: job.skills,
+      missingSkills: matchRecord?.missingSkills ?? [],
+      interviewType: parsed.data.interviewType ?? interview.type,
+      focusArea: parsed.data.focusArea ?? 'ALL',
+      difficulty: parsed.data.difficulty ?? 'EXECUTIVE',
+    });
+
+    return { copilotKit };
+  }
+
+  /**
    * Candidate views scheduled interviews across all their applications.
    */
   async getCandidateInterviews(user: AuthUser) {
@@ -771,6 +861,16 @@ export class WorkspaceInterviewsController {
     @Body() body: unknown,
   ) {
     return this.interviewsService.submitScorecard(user, workspaceSlug, interviewId, body);
+  }
+
+  @Post(':id/copilot')
+  generateInterviewCopilot(
+    @CurrentUser() user: AuthUser,
+    @Param('slug') workspaceSlug: string,
+    @Param('id') interviewId: string,
+    @Body() body: unknown,
+  ) {
+    return this.interviewsService.generateInterviewCopilot(user, workspaceSlug, interviewId, body);
   }
 }
 

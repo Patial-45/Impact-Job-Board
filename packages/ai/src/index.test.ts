@@ -7,6 +7,7 @@ import {
   buildCandidateEmbeddingDocument,
   buildJobEmbeddingDocument,
   calculateHybridScore,
+  generateInterviewCopilotKit,
 } from './index';
 
 describe('packages/ai - Vector Math & Cosine Similarity', () => {
@@ -151,5 +152,50 @@ describe('packages/ai - Default Registry Fallback', () => {
     });
     expect(res.vectors).toHaveLength(1);
     expect(res.usage.provider).toBe('deterministic-local');
+  });
+});
+
+describe('packages/ai - AI Executive Interview Copilot', () => {
+  it('generates high-signal executive questions, rubric, and identifies gap areas', () => {
+    const kit = generateInterviewCopilotKit({
+      roleTitle: 'VP of Platform Engineering',
+      candidateName: 'Elena Vance',
+      candidateSkills: [
+        { name: 'Distributed Systems', isPrimary: true, yearsOfExperience: 14 },
+        { name: 'Kubernetes', isPrimary: true, yearsOfExperience: 9 },
+      ],
+      roleSkills: [
+        { name: 'Distributed Systems', isRequired: true },
+        { name: 'FinOps & Cloud Cost Governance', isRequired: true },
+      ],
+      interviewType: 'EXECUTIVE',
+      focusArea: 'ALL',
+    });
+
+    expect(kit.candidateName).toBe('Elena Vance');
+    expect(kit.roleTitle).toBe('VP of Platform Engineering');
+    expect(kit.keyStrengths).toContain('Distributed Systems');
+    expect(kit.identifiedGaps).toContain('FinOps & Cloud Cost Governance');
+    expect(kit.questions.length).toBeGreaterThanOrEqual(4);
+
+    const archQ = kit.questions.find((q) => q.category === 'Architectural Depth');
+    expect(archQ).toBeDefined();
+    expect(archQ?.evaluationRubric.exceptional).toContain('CAP trade-offs');
+
+    const gapQ = kit.questions.find((q) => q.category === 'Radar Gap Probing');
+    expect(gapQ).toBeDefined();
+    expect(gapQ?.question).toContain('FinOps & Cloud Cost Governance');
+  });
+
+  it('filters questions by focusArea', () => {
+    const archKit = generateInterviewCopilotKit({
+      roleTitle: 'Staff Infrastructure Architect',
+      candidateName: 'Marcus Brody',
+      focusArea: 'ARCHITECTURE',
+    });
+
+    for (const q of archKit.questions) {
+      expect(['Architectural Depth', 'Crisis & Decision Making']).toContain(q.category);
+    }
   });
 });

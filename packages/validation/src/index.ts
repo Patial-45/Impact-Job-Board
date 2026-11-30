@@ -291,6 +291,14 @@ export const CompleteAssessmentSchema = z.object({
   feedback: z.string().trim().max(5000).optional().nullable(),
 });
 
+export const GenerateInterviewCopilotSchema = z.object({
+  interviewType: z.enum(['SCREENING', 'TECHNICAL', 'BEHAVIORAL', 'EXECUTIVE', 'FINAL']).default('TECHNICAL').optional(),
+  focusArea: z.enum(['ALL', 'ARCHITECTURE', 'LEADERSHIP', 'COMPETENCY_GAPS', 'CULTURE_ALIGNMENT']).default('ALL').optional(),
+  difficulty: z.enum(['STANDARD', 'EXECUTIVE', 'PRINCIPAL']).default('EXECUTIVE').optional(),
+});
+
+export type GenerateInterviewCopilotInput = z.infer<typeof GenerateInterviewCopilotSchema>;
+
 export type RegisterInput = z.infer<typeof RegisterSchema>;
 export type LoginInput = z.infer<typeof LoginSchema>;
 export type VerifyEmailConfirmInput = z.infer<typeof VerifyEmailConfirmSchema>;

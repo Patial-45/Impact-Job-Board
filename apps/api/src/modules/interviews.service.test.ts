@@ -23,6 +23,9 @@ function createMockDb() {
     candidateProfile: {
       findUnique: vi.fn(),
     },
+    matchResult: {
+      findUnique: vi.fn(),
+    },
     assessment: {
       create: vi.fn(),
       findMany: vi.fn(),
@@ -267,6 +270,61 @@ describe('InterviewsService - Scheduling, Management & Scorecards', () => {
     });
     expect(result.items).toHaveLength(1);
     expect(result.items[0]!.title).toBe('Intro Call');
+  });
+
+  it('generateInterviewCopilot: creates tailored interview kit from candidate skills and match gaps', async () => {
+    const db = createMockDb();
+    const access = createMockAccessService();
+    const service = new InterviewsService(db, access);
+
+    (access.requireAction as any).mockResolvedValue({ id: 'ws-1', slug: 'tech-corp' });
+    (db.interview.findFirst as any).mockResolvedValue({
+      id: 'int-1',
+      workspaceId: 'ws-1',
+      type: 'EXECUTIVE',
+      application: {
+        candidateProfile: {
+          id: 'cand-1',
+          headline: 'VP Engineering',
+          user: { email: 'elena@exec.io', profile: { displayName: 'Elena Vance' } },
+          skills: [{ name: 'Distributed Systems', isPrimary: true, yearsOfExperience: 12 }],
+        },
+        job: {
+          id: 'job-1',
+          title: 'Chief Architect',
+          skills: [{ name: 'Kubernetes', isRequired: true }],
+        },
+      },
+    });
+    (db.matchResult.findUnique as any).mockResolvedValue({
+      missingSkills: ['FinOps Governance'],
+    });
+
+    const result = await service.generateInterviewCopilot(mockRecruiter, 'tech-corp', 'int-1', {
+      focusArea: 'ALL',
+      difficulty: 'EXECUTIVE',
+    });
+
+    expect(access.requireAction).toHaveBeenCalledWith(mockRecruiter, 'tech-corp', 'interviews.read');
+    expect(result.copilotKit.interviewId).toBe('int-1');
+    expect(result.copilotKit.candidateName).toBe('Elena Vance');
+    expect(result.copilotKit.roleTitle).toBe('Chief Architect');
+    expect(result.copilotKit.identifiedGaps).toContain('FinOps Governance');
+    expect(result.copilotKit.identifiedGaps).toContain('Kubernetes');
+    expect(result.copilotKit.questions.length).toBeGreaterThanOrEqual(4);
+  });
+
+  it('generateInterviewCopilot: throws 404 when interview does not belong to workspace', async () => {
+    const db = createMockDb();
+    const access = createMockAccessService();
+    const service = new InterviewsService(db, access);
+
+    (access.requireAction as any).mockResolvedValue({ id: 'ws-1', slug: 'tech-corp' });
+    (db.interview.findFirst as any).mockResolvedValue(null);
+
+    await expect(
+      service.generateInterviewCopilot(mockRecruiter, 'tech-corp', 'missing-int', {}),
+    ).rejects.toThrow(NotFoundException);
   });
 });
 

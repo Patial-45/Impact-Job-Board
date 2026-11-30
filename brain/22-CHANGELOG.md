@@ -1,5 +1,23 @@
 # Changelog
 
+## 2026-11-30 — Module 1: AI Executive Interview Copilot & Calibrated Scorecard Integration
+
+- Validation Schemas (`packages/validation/src/index.ts`):
+  - Added `GenerateInterviewCopilotSchema` supporting `interviewType` (`SCREENING`, `TECHNICAL`, `BEHAVIORAL`, `EXECUTIVE`, `FINAL`), `focusArea` (`ALL`, `ARCHITECTURE`, `LEADERSHIP`, `COMPETENCY_GAPS`, `CULTURE_ALIGNMENT`), and `difficulty` (`STANDARD`, `EXECUTIVE`, `PRINCIPAL`).
+- AI Copilot Engine (`packages/ai/src/index.ts`, `packages/ai/src/index.test.ts`):
+  - Implemented `generateInterviewCopilotKit()` producing structured executive question kits across 5 categories (`Architectural Depth`, `Executive Leadership`, `Radar Gap Probing`, `Crisis & Decision Making`, `Culture & Alignment`), with probing follow-up questions and 3-tier rubrics (`poor`, `good`, `exceptional`).
+  - Added 2 unit tests in `packages/ai/src/index.test.ts` (14 total passing).
+- NestJS API Endpoint (`apps/api/src/modules/interviews.module.ts`, `apps/api/src/modules/interviews.service.test.ts`):
+  - Added `POST /workspaces/:slug/interviews/:id/copilot` on `WorkspaceInterviewsController` and `InterviewsService.generateInterviewCopilot()` guarded by `interviews.read` and workspace ownership.
+  - Cross-references candidate verified skills, requisition required skills, and stored `MatchResult.missingSkills` gaps.
+  - Added 2 unit tests in `apps/api/src/modules/interviews.service.test.ts` (11 total passing).
+- Recruiter 3D Copilot UI (`apps/web/src/components/interview-copilot-modal.tsx`, `apps/web/src/components/workspace-interviews.tsx`, `apps/web/src/components/interview-copilot.test.ts`):
+  - Built interactive 3D glassmorphic `InterviewCopilotModal` with focus area filters, executive bar toggle, Strengths vs. Radar Gaps diagnostic strip, copy-to-clipboard prompts, expandable 3-tier scoring rubrics, and one-click **Use in Scorecard** transfer.
+  - Wired Copilot launch triggers into `WorkspaceInterviews` cards and the Scorecard evaluation modal.
+  - Added 3 unit tests in `apps/web/src/components/interview-copilot.test.ts` (13 web tests total).
+- Monorepo Quality Gates:
+  - 100% clean across all 13 workspace tasks: **213 unit tests passing**, 0 TypeScript errors, 0 ESLint errors, and clean Next.js Turbopack (20 routes) + NestJS `tsup` production builds.
+
 ## 2026-10-17 — Web Component Testing Suite & Comprehensive Executive Database Seed
 
 - Comprehensive Executive Database Seed (`packages/database/prisma/seed.ts`):

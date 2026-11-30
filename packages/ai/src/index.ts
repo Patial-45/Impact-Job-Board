@@ -484,3 +484,200 @@ export function calculateHybridScore(
     explanation,
   };
 }
+
+// -------------------------------------------------------------
+// AI Executive Interview Copilot
+// -------------------------------------------------------------
+
+export interface InterviewQuestionItem {
+  id: string;
+  category: 'Architectural Depth' | 'Executive Leadership' | 'Radar Gap Probing' | 'Crisis & Decision Making' | 'Culture & Alignment';
+  question: string;
+  context: string;
+  probingFollowUps: string[];
+  evaluationRubric: {
+    poor: string;
+    good: string;
+    exceptional: string;
+  };
+}
+
+export interface InterviewCopilotKit {
+  interviewId?: string;
+  roleTitle: string;
+  candidateName: string;
+  interviewType: string;
+  focusArea: string;
+  identifiedGaps: string[];
+  keyStrengths: string[];
+  questions: InterviewQuestionItem[];
+  scoringGuidance: string;
+  generatedAt: string;
+}
+
+export interface GenerateInterviewCopilotOptions {
+  interviewId?: string;
+  roleTitle: string;
+  candidateName: string;
+  candidateHeadline?: string | null;
+  candidateSkills?: Array<{ name: string; isPrimary?: boolean; yearsOfExperience?: number | null }>;
+  roleSkills?: Array<{ name: string; isRequired?: boolean }>;
+  missingSkills?: string[];
+  interviewType?: 'SCREENING' | 'TECHNICAL' | 'BEHAVIORAL' | 'EXECUTIVE' | 'FINAL';
+  focusArea?: 'ALL' | 'ARCHITECTURE' | 'LEADERSHIP' | 'COMPETENCY_GAPS' | 'CULTURE_ALIGNMENT';
+  difficulty?: 'STANDARD' | 'EXECUTIVE' | 'PRINCIPAL';
+}
+
+/**
+ * Generates structured, high-signal executive interview questions and evaluation rubrics
+ * tailored to candidate skills, requisition criteria, and competency gaps.
+ */
+export function generateInterviewCopilotKit(options: GenerateInterviewCopilotOptions): InterviewCopilotKit {
+  const {
+    interviewId,
+    roleTitle,
+    candidateName,
+    candidateHeadline,
+    candidateSkills = [],
+    roleSkills = [],
+    missingSkills: explicitMissing = [],
+    interviewType = 'TECHNICAL',
+    focusArea = 'ALL',
+    difficulty = 'EXECUTIVE',
+  } = options;
+
+  // Extract key strengths
+  const keyStrengths = candidateSkills
+    .filter((s) => s.isPrimary || (s.yearsOfExperience && s.yearsOfExperience >= 5))
+    .map((s) => s.name);
+  if (keyStrengths.length === 0 && candidateSkills.length > 0) {
+    keyStrengths.push(...candidateSkills.slice(0, 3).map((s) => s.name));
+  }
+  if (keyStrengths.length === 0) {
+    keyStrengths.push('Technical Leadership', 'Systems Architecture');
+  }
+
+  // Derive identified gaps
+  const candSkillNames = new Set(candidateSkills.map((s) => s.name.toLowerCase()));
+  const derivedGaps = roleSkills
+    .filter((rs) => rs.isRequired && !candSkillNames.has(rs.name.toLowerCase()))
+    .map((rs) => rs.name);
+  const identifiedGaps = Array.from(new Set([...explicitMissing, ...derivedGaps]));
+  if (identifiedGaps.length === 0) {
+    identifiedGaps.push('Edge Scale Optimization', 'Global Cross-Functional Governance');
+  }
+
+  const primaryStrength = keyStrengths[0] || 'Distributed Systems';
+  const primaryGap = identifiedGaps[0] || 'Cloud Cost Modernization';
+
+  const allQuestions: InterviewQuestionItem[] = [
+    {
+      id: 'q-arch-1',
+      category: 'Architectural Depth',
+      question: `Describe an incident where a high-scale production system in your domain experienced catastrophic cascading failure. What was the breakdown in consensus or resource boundaries, how did your incident command team triage it, and what architectural invariant did you establish to prevent recurrence?`,
+      context: `Verifies hands-on technical accountability, crisis post-mortem depth, and architectural resilience under pressure for ${roleTitle}.`,
+      probingFollowUps: [
+        'How did you maintain data consistency versus availability during the degraded state?',
+        'What specific circuit breakers, retry budgets, or backpressure mechanisms were deployed post-incident?',
+        'How did you communicate system state to non-technical executive leadership during the outage?',
+      ],
+      evaluationRubric: {
+        poor: 'Passes blame to underlying infrastructure vendors; cannot detail exact failure mechanics (connection exhaustion, replication lag, retry storms).',
+        good: 'Accurately describes root cause and mitigation steps, with sound understanding of distributed system trade-offs.',
+        exceptional: 'Articulates CAP trade-offs, formal post-mortem findings, telemetry metrics (p99 latency, queue depth), and institutional safeguards instituted across the engineering organization.',
+      },
+    },
+    {
+      id: 'q-lead-1',
+      category: 'Executive Leadership',
+      question: `Walk through a situation where engineering velocity and architectural integrity were in direct conflict with commercial revenue commitments. How did you structure the risk framework with your C-suite peers, and how did you rally your staff engineering tier behind the compromise?`,
+      context: `Assesses executive diplomacy, business fluency, and the ability to maintain engineering morale without sacrificing commercial viability.`,
+      probingFollowUps: [
+        'How did you quantitatively translate technical debt into balance-sheet risk or future delivery velocity?',
+        'When senior staff engineers resisted the compromise, how did you navigate their technical dissent?',
+        'What contract milestones or feature scope did you adjust to meet the deadline safely?',
+      ],
+      evaluationRubric: {
+        poor: 'Exhibits dogmatic resistance ("product doesn\'t understand engineering") or uncritical surrender without risk transparency.',
+        good: 'Builds a clear risk-benefit matrix, negotiates realistic MVP boundaries, and communicates trade-offs transparently.',
+        exceptional: 'Speaks the language of risk, cash flow, and opportunity cost; creates psychological safety and lasting alignment across executive stakeholders.',
+      },
+    },
+    {
+      id: 'q-gap-1',
+      category: 'Radar Gap Probing',
+      question: `Your track record demonstrates deep mastery in ${primaryStrength}, whereas this executive mandate heavily requires ${primaryGap}. How have you navigated unfamiliar technical paradigms in past leadership roles, and how do you audit architectural decisions when your principal engineers possess deeper stack intimacy than you?`,
+      context: `Directly probes the candidate's self-awareness, intellectual humility, and leadership governance in identified gap areas (${identifiedGaps.join(', ')}).`,
+      probingFollowUps: [
+        `What is your structured methodology for auditing trade-offs in ${primaryGap}?`,
+        'Describe a past mistake where you trusted senior technical consensus too quickly, and what checks you instituted since.',
+        'How do you identify whether a proposal is genuinely innovative versus accidental complexity?',
+      ],
+      evaluationRubric: {
+        poor: 'Feigns domain expertise or defensively dismisses the significance of the missing competency.',
+        good: 'Acknowledges the learning curve; articulates structured frameworks for questioning assumptions and evaluating trade-offs.',
+        exceptional: 'Exhibits razor-sharp first-principles reasoning; demonstrates how great leaders empower deep domain experts while maintaining rigorous architectural oversight.',
+      },
+    },
+    {
+      id: 'q-crisis-1',
+      category: 'Crisis & Decision Making',
+      question: `You are mandated to reduce cloud infrastructure spend by 35% within 90 days while maintaining strict 99.99% SLAs and zero headcount reduction. Where do you start your architectural audit, and what structural optimizations yield rapid dividends without destabilizing uptime?`,
+      context: `Evaluates FinOps expertise, operational pragmatism, and executive efficiency under strict capital constraints.`,
+      probingFollowUps: [
+        'How do you categorize workloads into spot, reserved, serverless, and multi-tenant tiers?',
+        'What was your experience renegotiating enterprise commitments or cloud provider discount tiers?',
+        'How do you guard against cost-cutting measures creating silent security or compliance vulnerabilities?',
+      ],
+      evaluationRubric: {
+        poor: 'Suggests blunt-instrument percentage budget cuts across all teams without analyzing consumption telemetry.',
+        good: 'Audits compute utilization, cleans unattached volumes, consolidates database instances, and reviews log ingestion pipelines.',
+        exceptional: 'Implements architectural FinOps models, workload re-architecture, tiered data lifecycles, and caching layers yielding 30%+ structural savings with improved latency.',
+      },
+    },
+    {
+      id: 'q-culture-1',
+      category: 'Culture & Alignment',
+      question: `Describe a situation where a high-output Staff engineer or Engineering Manager was creating destructive team friction. How did you assess the impact, deliver constructive feedback, and determine whether to rehabilitate or exit the individual?`,
+      context: `Measures culture stewardship, high standards, emotional intelligence, and executive decisiveness in protecting team psychological safety.`,
+      probingFollowUps: [
+        'What specific behavioral rubric or values framework did you ground your feedback in?',
+        'How did you communicate the resolution to the team without violating candidate confidentiality?',
+        'What early warning signals do you now monitor to prevent cultural degradation?',
+      ],
+      evaluationRubric: {
+        poor: 'Tolerates brilliant jerks due to raw output; postpones difficult talent interventions until attrition spikes.',
+        good: 'Conducts direct feedback sessions and establishes a formal performance coaching plan.',
+        exceptional: 'Uncompromisingly protects team trust; delivers radical candor with empathy, and acts decisively when core values are breached.',
+      },
+    },
+  ];
+
+  // Filter questions based on focusArea
+  let filteredQuestions = allQuestions;
+  if (focusArea === 'ARCHITECTURE') {
+    filteredQuestions = allQuestions.filter((q) => q.category === 'Architectural Depth' || q.category === 'Crisis & Decision Making');
+  } else if (focusArea === 'LEADERSHIP') {
+    filteredQuestions = allQuestions.filter((q) => q.category === 'Executive Leadership' || q.category === 'Culture & Alignment');
+  } else if (focusArea === 'COMPETENCY_GAPS') {
+    filteredQuestions = allQuestions.filter((q) => q.category === 'Radar Gap Probing' || q.category === 'Architectural Depth');
+  } else if (focusArea === 'CULTURE_ALIGNMENT') {
+    filteredQuestions = allQuestions.filter((q) => q.category === 'Culture & Alignment' || q.category === 'Executive Leadership');
+  }
+
+  const profileContext = candidateHeadline ? ` Evaluated against background (${candidateHeadline}).` : '';
+
+  return {
+    interviewId,
+    roleTitle,
+    candidateName: candidateName || 'Executive Candidate',
+    interviewType,
+    focusArea,
+    identifiedGaps,
+    keyStrengths,
+    questions: filteredQuestions,
+    scoringGuidance: `Calibrate candidates at ${difficulty} bar on a 1-5 scale.${profileContext} Look for first-principles thinking, quantitative business impact, and strategic humility. A score of 4 or 5 requires concrete examples meeting the "exceptional" rubric benchmark.`,
+    generatedAt: new Date().toISOString(),
+  };
+}
+
