@@ -1,5 +1,22 @@
 # Changelog
 
+## 2026-12-03 (Part 3) — Module 4 (Pre-Cloud): Cross-Origin Cookie/CORS Hardening, Worker/Vercel Manifests & Smoke Suite
+
+- Adaptive Cross-Origin Cookies, CORS & Proxy Hardening (`packages/config`, `apps/api`):
+  - Extended `serverEnvSchema` with `CORS_ORIGINS`, `COOKIE_DOMAIN`, `COOKIE_SAME_SITE`, and `TRUST_PROXY` (`packages/config/src/index.ts`).
+  - Built `parseCorsOrigins()` and `resolveSessionCookieOptions()` automatically supporting localhost, shared subdomains (`COOKIE_DOMAIN=.executivematch.com` → `SameSite=Lax; Secure`), and split HTTPS cloud origins (`SameSite=None; Secure`). Added 5 unit tests in `packages/config/src/index.test.ts`.
+  - Updated `OriginGuardMiddleware` (`apps/api/src/platform/origin-guard.middleware.ts`) to validate normalized origin allowlists (with 3 unit tests in `origin-guard.middleware.test.ts`).
+  - Wired `trust proxy`, multi-origin `OriginGuardMiddleware`, and `enableCors()` in `apps/api/src/main.ts`, and unified `login`/`logout` cookie attributes in `apps/api/src/modules/auth.module.ts`.
+- Cloud Blueprint & Container Entrypoint Alignment:
+  - Added `apps/web/vercel.json` for monorepo Next.js + Prisma Client generation on Vercel.
+  - Added `"start:prod"` script to `apps/api/package.json` matching `railway.toml` and `render.yaml`.
+  - Declared `tsx` and `"start": "tsx src/worker.ts"` in `workers/processing/package.json` and aligned `Dockerfile.worker` to boot via `pnpm --filter @executive-match/processing start`.
+  - Updated `.env.production.example` and `deploy/DEPLOYMENT-GUIDE.md`.
+- Automated Pre-Flight & Live Smoke Suite (`scripts/smoke-check.mjs`, `package.json`):
+  - Created `pnpm smoke:preflight` and `pnpm smoke:check` verifying runtime secrets, `/health/live`, `/health/ready`, CORS credential headers, unauthenticated SSE `401` enforcement, and Web routes.
+- Monorepo Quality Gates:
+  - Verified `pnpm smoke:preflight`, **231 unit tests passing** across all packages (114 API, 50 Validation, 20 Web, 14 AI, 10 Processing Worker, 6 Email, 5 Auth, 5 Config, 4 Storage, 3 UI), 0 TypeScript errors (`13/13`), 0 ESLint errors (`13/13`), and clean production builds (`13/13`).
+
 ## 2026-12-03 (Part 2) — Module 3: Real-Time ATS Pipeline & Workspace Activity Stream
 
 - Global Tenant-Isolated Event Bus & SSE Endpoints (`apps/api/src/platform/workspace-events.module.ts`, `apps/api/src/modules/workspaces.module.ts`, `apps/api/src/modules/app.module.ts`):

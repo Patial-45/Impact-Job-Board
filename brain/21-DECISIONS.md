@@ -363,3 +363,15 @@ Reasoning: Server-Sent Events (`@Sse`) over standard HTTP cookies work cleanly b
 Alternatives: Client polling every few seconds (high database read load); raw unauthenticated WebSocket gateways bypassing HTTP session cookie guards.
 
 Consequence: Collaborating recruiters receive instant toast notifications, a scrollable live activity drawer, and automatic Kanban column synchronization across tabs without database polling overhead. Note: in-memory ring-buffer streaming is scoped per API process instance until a Redis Pub/Sub bridge is enabled for multi-replica deployments.
+
+## ADR-032 — Adaptive Cross-Origin Cookie/CORS Security, Reverse Proxy Trust & Live Deployment Smoke Suite
+
+Decision: Centralize origin allowlisting (`parseCorsOrigins`) and adaptive session cookie policy (`resolveSessionCookieOptions`) inside `@executive-match/config`, enable configurable reverse-proxy IP forwarding (`TRUST_PROXY` in `apps/api/src/main.ts`), fix production service entrypoints (`apps/api/package.json#start:prod`, `workers/processing/package.json#start`, `Dockerfile.worker`, `apps/web/vercel.json`), and provide a zero-dependency pre-flight and live verification suite (`scripts/smoke-check.mjs`).
+
+Context: Deploying Next.js (`apps/web` on Vercel) and NestJS (`apps/api` on Railway/Render) across distinct origins or subdomains caused host-only `SameSite=Lax` cookies and strict single-string `OriginGuardMiddleware` checks to fail on cross-domain credentialed requests (`fetch` + SSE `EventSource`), while production worker/API manifests referenced `start:prod` / `ts-node` commands absent from package manifests.
+
+Reasoning: Automatically resolving `SameSite=None; Secure` when `NODE_ENV=production` across split HTTPS origins without `COOKIE_DOMAIN`, while preserving first-party `SameSite=Lax; Secure` when `COOKIE_DOMAIN` is configured and non-secure `Lax` on localhost, eliminates brittle manual cookie flags across staging and production topologies. Pairing `OriginGuardMiddleware` and `app.enableCors()` on the same normalized `parseCorsOrigins` set ensures consistent multi-origin enforcement (primary domain + `www.` + preview URLs).
+
+Alternatives: Hardcoding `SameSite=None` in local development (rejected by non-HTTPS `localhost`); forcing a reverse proxy in front of every staging deployment.
+
+Consequence: Both split-domain (`*.vercel.app` ↔ `*.up.railway.app`) and shared-subdomain (`executivematch.com` ↔ `api.executivematch.com`) production rollouts handle `HttpOnly` sessions, rate-limit IPs, and SSE streams out of the box, verifiable in one step via `pnpm smoke:preflight` and `pnpm smoke:check`.

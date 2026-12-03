@@ -29,6 +29,7 @@ import {
   PasswordResetConfirmSchema,
 } from '@executive-match/validation';
 import { AuthGuard, CurrentUser, type AuthUser } from '../platform/auth.guard';
+import { resolveSessionCookieOptions } from '@executive-match/config';
 
 const sessionCookie = 'em_session';
 const hashToken = (token: string) => createHash('sha256').update(token).digest('hex');
@@ -286,11 +287,9 @@ class AuthController {
   @Throttle({ default: { limit: 5, ttl: 60_000 } })
   async login(@Body() body: unknown, @Res({ passthrough: true }) res: Response) {
     const { token, user } = await this.auth.login(body);
+    const cookieOpts = resolveSessionCookieOptions(process.env);
     res.cookie(sessionCookie, token, {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
-      sameSite: 'lax',
-      path: '/',
+      ...cookieOpts,
       maxAge: 7 * 24 * 60 * 60 * 1000,
     });
     return { user };
@@ -300,12 +299,8 @@ class AuthController {
   @HttpCode(204)
   async logout(@Req() req: Request, @Res({ passthrough: true }) res: Response) {
     await this.auth.logout(req.cookies?.[sessionCookie]);
-    res.clearCookie(sessionCookie, {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
-      sameSite: 'lax',
-      path: '/',
-    });
+    const cookieOpts = resolveSessionCookieOptions(process.env);
+    res.clearCookie(sessionCookie, cookieOpts);
   }
 
   @Get('me')

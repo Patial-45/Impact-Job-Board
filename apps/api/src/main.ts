@@ -4,9 +4,10 @@ import { resolve } from 'node:path';
 import cookieParser from 'cookie-parser';
 import helmet from 'helmet';
 import { NestFactory } from '@nestjs/core';
+import type { NestExpressApplication } from '@nestjs/platform-express';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { AppModule } from './modules/app.module';
-import { parseServerEnv } from '@executive-match/config';
+import { parseCorsOrigins, parseServerEnv } from '@executive-match/config';
 import { HttpErrorFilter } from './platform/http-error.filter';
 import { RequestContextMiddleware } from './platform/request-context.middleware';
 import { OriginGuardMiddleware } from './platform/origin-guard.middleware';
@@ -14,7 +15,15 @@ import { OriginGuardMiddleware } from './platform/origin-guard.middleware';
 async function bootstrap() {
   loadEnv({ path: resolve(process.cwd(), '../../.env') });
   const env = parseServerEnv(process.env);
-  const app = await NestFactory.create(AppModule, { rawBody: true });
+  const allowedOrigins = parseCorsOrigins(env.WEB_URL, env.CORS_ORIGINS);
+
+  const app = await NestFactory.create<NestExpressApplication>(AppModule, { rawBody: true });
+
+  if (env.TRUST_PROXY) {
+    // Respect X-Forwarded-* headers behind Railway, Render, Cloudflare, and Nginx proxies
+    app.set('trust proxy', 1);
+  }
+
   app.use(
     helmet({
       crossOriginEmbedderPolicy: false,
@@ -31,8 +40,11 @@ async function bootstrap() {
   );
   app.use(cookieParser());
   app.use(new RequestContextMiddleware().use);
-  app.use(new OriginGuardMiddleware(env.WEB_URL).use);
-  app.enableCors({ origin: env.WEB_URL, credentials: true });
+  app.use(new OriginGuardMiddleware(allowedOrigins).use);
+  app.enableCors({
+    origin: allowedOrigins,
+    credentials: true,
+  });
   app.setGlobalPrefix('api/v1');
   app.useGlobalFilters(new HttpErrorFilter());
   const config = new DocumentBuilder()

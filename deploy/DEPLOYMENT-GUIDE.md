@@ -143,12 +143,19 @@ The worker executes resume parsing, AI semantic embedding calculations, and emai
 
 ## 8. Step 7: Domain, Cookie & Security Verification
 
-1. **Host-Only vs Subdomain Cookies**:
-   - Because the frontend is on `executivematch.com` and the API is on `api.executivematch.com`, the session cookie emitted by `/auth/login` uses `SameSite=Lax` and `Secure=true`.
-   - In production, set the cookie domain to `.executivematch.com` or route the API through a Next.js reverse-proxy rewrite rule if host-only cookies are preferred.
-2. **Health Check Probes**:
+1. **Cross-Origin Cookies & CORS Allowlisting**:
+   - **Separate Cloud Domains** (e.g. `*.vercel.app` Web ↔ `*.up.railway.app` API): Leave `COOKIE_DOMAIN` blank and ensure HTTPS `WEB_URL`. `@executive-match/config`'s `resolveSessionCookieOptions()` automatically configures `SameSite=None; Secure=true; HttpOnly=true`, and `OriginGuardMiddleware` enforces allowlisted origins via `WEB_URL` + `CORS_ORIGINS`.
+   - **Shared Root Subdomains** (e.g. `executivematch.com` + `api.executivematch.com`): Set `COOKIE_DOMAIN=".executivematch.com"`, which configures first-party subdomain cookies (`SameSite=Lax; Secure=true`).
+   - Reverse proxy header forwarding: Set `TRUST_PROXY="true"` so `req.ip` and rate-limiting accurately reflect client IPs behind Railway/Vercel/Render load balancers.
+2. **Pre-Flight & Live Smoke Suite**:
+   - Validate environment configuration before boot: `pnpm smoke:preflight`
+   - Run automated endpoint, DB readiness, CORS, unauthenticated SSE security check, and frontend route verification against any deployed environment:
+     ```bash
+     pnpm smoke:check -- --api=https://api.executivematch.com/api/v1 --web=https://executivematch.com
+     ```
+3. **Health Check Probes**:
    - Liveness Probe: `https://api.executivematch.com/api/v1/health/live` (HTTP 200 `{ status: 'ok' }`)
    - Readiness Probe: `https://api.executivematch.com/api/v1/health/ready` (HTTP 200 `{ status: 'ready', database: 'connected' }`)
-3. **Observability**:
+4. **Observability**:
    - Verify structured JSON logs in container stdout.
    - Verify crash alerts flow into Sentry if `SENTRY_DSN` is set.

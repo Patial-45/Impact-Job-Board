@@ -15,6 +15,8 @@
     "db:generate": "pnpm --filter @executive-match/database db:generate",
     "db:deploy": "pnpm --filter @executive-match/database db:deploy",
     "db:seed": "pnpm --filter @executive-match/database db:seed",
+    "smoke:preflight": "node scripts/smoke-check.mjs --preflight",
+    "smoke:check": "node scripts/smoke-check.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },

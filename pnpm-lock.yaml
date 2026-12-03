@@ -281,6 +281,9 @@ importers:
       bullmq:
         specifier: 5.58.5
         version: 5.58.5(supports-color@7.2.0)
+      tsx:
+        specifier: 4.20.6
+        version: 4.20.6
     devDependencies:
       '@executive-match/eslint-config':
         specifier: workspace:*

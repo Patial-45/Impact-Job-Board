@@ -109,6 +109,11 @@ Current Branch: `main` (tracking `origin/main` at `https://github.com/Patial-45/
   - Domain event emission wired across `ApplicationsService`, `InterviewsService`, and `OffersService` after transactional mutations.
   - Reactive `WorkspaceActivityFeed` drawer (`apps/web/src/components/workspace-activity-feed.tsx`) integrated into `AtsPipelineBoard` (live Kanban stage sync), `WorkspaceInterviews` (live interview/scorecard reload), and `WorkspaceOffers` (live offer acceptance reload).
   - Monorepo Quality Gates verified after final edit: **223 unit tests passing** (111 API, 50 Validation, 20 Web, 14 AI, 10 Processing Worker, 6 Email, 5 Auth, 4 Storage, 3 UI), 0 ESLint errors across 13 tasks, 0 TypeScript errors across 13 tasks, and full Next.js + NestJS production builds passing.
+- Module 4 (Pre-Cloud): Production Cookie/CORS Hardening, Cloud Manifests & Live Smoke Suite (completed & verified):
+  - Adaptive session cookie & CORS config (`parseCorsOrigins`, `resolveSessionCookieOptions`, `CORS_ORIGINS`, `COOKIE_DOMAIN`, `COOKIE_SAME_SITE`, `TRUST_PROXY`) in `packages/config` wired across `apps/api/src/main.ts`, `OriginGuardMiddleware`, and `AuthModule`.
+  - Production boot manifests hardened: added `apps/web/vercel.json`, added `start:prod` to `apps/api/package.json`, added `tsx` + `start` script to `workers/processing/package.json`, and updated `Dockerfile.worker`.
+  - Created `scripts/smoke-check.mjs` (`pnpm smoke:preflight` & `pnpm smoke:check`) verifying environment readiness, `/health/live`, `/health/ready`, CORS credential headers, unauthenticated SSE `401` guard, and web route availability.
+  - Monorepo Quality Gates verified after final edit: **231 unit tests passing** (114 API, 50 Validation, 20 Web, 14 AI, 10 Processing Worker, 6 Email, 5 Auth, 5 Config, 4 Storage, 3 UI), `pnpm smoke:preflight` passed, 0 ESLint errors (`13/13`), 0 TypeScript errors (`13/13`), and full production builds passing (`13/13`).
 - Initial PostgreSQL migration (`packages/database/prisma/migrations/20260929_init`).
 - Published foundation, Phases 1-12, Background Worker Runtime, Container Deployment Tooling, 3D Dashboards, and Cloud Blueprints to GitHub: `https://github.com/Patial-45/Impact-Job-Board`.
 
