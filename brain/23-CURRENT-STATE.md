@@ -114,6 +114,10 @@ Current Branch: `main` (tracking `origin/main` at `https://github.com/Patial-45/
   - Production boot manifests hardened: added `apps/web/vercel.json`, added `start:prod` to `apps/api/package.json`, added `tsx` + `start` script to `workers/processing/package.json`, and updated `Dockerfile.worker`.
   - Created `scripts/smoke-check.mjs` (`pnpm smoke:preflight` & `pnpm smoke:check`) verifying environment readiness, `/health/live`, `/health/ready`, CORS credential headers, unauthenticated SSE `401` guard, and web route availability.
   - Monorepo Quality Gates verified after final edit: **231 unit tests passing** (114 API, 50 Validation, 20 Web, 14 AI, 10 Processing Worker, 6 Email, 5 Auth, 5 Config, 4 Storage, 3 UI), `pnpm smoke:preflight` passed, 0 ESLint errors (`13/13`), 0 TypeScript errors (`13/13`), and full production builds passing (`13/13`).
+- Live Full-Stack Rehearsal & Production Runtime Verification (completed & verified):
+  - Generated complete Prisma migration `20261203113744_full_domain_models` (`packages/database/prisma/migrations/20261203113744_full_domain_models/migration.sql`) syncing all Phases 3–11 models and verified `pnpm db:deploy` + `pnpm db:seed` on fresh PostgreSQL 16.
+  - Added explicit `@Inject(...)` decorators across all NestJS module constructors (`apps/api/src/modules/*.ts`) fixing `tsup` CJS production runtime DI resolution.
+  - Verified live `pnpm smoke:check` against running PostgreSQL 16 + `apps/api/dist/main.js` + Next.js 16 production server: **8/8 checks passed** (`health/live`, `health/ready`, `/jobs` + CORS headers, SSE `401` guard, `/`, `/jobs`, `/pricing`, `/login`).
 - Initial PostgreSQL migration (`packages/database/prisma/migrations/20260929_init`).
 - Published foundation, Phases 1-12, Background Worker Runtime, Container Deployment Tooling, 3D Dashboards, and Cloud Blueprints to GitHub: `https://github.com/Patial-45/Impact-Job-Board`.
 

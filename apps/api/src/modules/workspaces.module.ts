@@ -523,8 +523,8 @@ class InvitationsController {
 @UseGuards(AuthGuard)
 export class WorkspaceEventsController {
   constructor(
-    private readonly access: WorkspaceAccessService,
-    private readonly events: WorkspaceEventsService,
+    @Inject(WorkspaceAccessService) private readonly access: WorkspaceAccessService,
+    @Inject(WorkspaceEventsService) private readonly events: WorkspaceEventsService,
   ) {}
 
   @Get('recent')

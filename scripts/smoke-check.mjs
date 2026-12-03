@@ -142,8 +142,8 @@ async function runLiveSmoke(args) {
   );
 
   results.push(
-    await runCheck('Public Jobs Discovery (/public/jobs)', async () => {
-      const res = await fetch(`${args.api}/public/jobs`, {
+    await runCheck('Public Jobs Discovery (/jobs)', async () => {
+      const res = await fetch(`${args.api}/jobs`, {
         headers: { Origin: args.origin },
       });
       if (res.status !== 200) throw new Error(`Expected 200, received ${res.status}`);

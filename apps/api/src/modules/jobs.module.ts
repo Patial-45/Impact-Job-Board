@@ -30,7 +30,7 @@ import {
 export class JobsService {
   constructor(
     @Inject(DatabaseService) private readonly db: DatabaseService,
-    private readonly workspaceAccess: WorkspaceAccessService,
+    @Inject(WorkspaceAccessService) private readonly workspaceAccess: WorkspaceAccessService,
   ) {}
 
   // --- Company Profile (Workspace scoped) ---
@@ -525,7 +525,7 @@ export class JobsService {
 @Controller('workspaces/:slug')
 @UseGuards(AuthGuard)
 export class WorkspaceJobsController {
-  constructor(private readonly jobsService: JobsService) {}
+  constructor(@Inject(JobsService) private readonly jobsService: JobsService) {}
 
   @Get('company')
   async getCompany(@CurrentUser() user: AuthUser, @Param('slug') slug: string) {
@@ -596,7 +596,7 @@ export class WorkspaceJobsController {
 
 @Controller('jobs')
 export class PublicJobsController {
-  constructor(private readonly jobsService: JobsService) {}
+  constructor(@Inject(JobsService) private readonly jobsService: JobsService) {}
 
   @Get()
   async listJobs(@Query() query: unknown) {
@@ -611,7 +611,7 @@ export class PublicJobsController {
 
 @Controller('companies')
 export class PublicCompaniesController {
-  constructor(private readonly jobsService: JobsService) {}
+  constructor(@Inject(JobsService) private readonly jobsService: JobsService) {}
 
   @Get(':slug')
   async getCompany(@Param('slug') slug: string) {

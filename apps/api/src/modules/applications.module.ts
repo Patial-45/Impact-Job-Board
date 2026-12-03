@@ -36,9 +36,9 @@ import {
 export class ApplicationsService {
   constructor(
     @Inject(DatabaseService) private readonly db: DatabaseService,
-    private readonly workspaceAccess: WorkspaceAccessService,
+    @Inject(WorkspaceAccessService) private readonly workspaceAccess: WorkspaceAccessService,
     @Inject(OBJECT_STORAGE) private readonly storage: ObjectStorage,
-    @Optional() private readonly events?: WorkspaceEventsService,
+    @Optional() @Inject(WorkspaceEventsService) private readonly events?: WorkspaceEventsService,
   ) {}
 
   // --- Candidate Application Flows ---
@@ -720,7 +720,7 @@ export class ApplicationsService {
 
 @Controller('jobs')
 export class CandidateJobApplicationController {
-  constructor(private readonly service: ApplicationsService) {}
+  constructor(@Inject(ApplicationsService) private readonly service: ApplicationsService) {}
 
   @Post(':jobSlug/apply')
   @UseGuards(AuthGuard)
@@ -736,7 +736,7 @@ export class CandidateJobApplicationController {
 @Controller('candidates/me/applications')
 @UseGuards(AuthGuard)
 export class CandidateApplicationsController {
-  constructor(private readonly service: ApplicationsService) {}
+  constructor(@Inject(ApplicationsService) private readonly service: ApplicationsService) {}
 
   @Get()
   getMyApplications(@CurrentUser() user: AuthUser) {
@@ -756,7 +756,7 @@ export class CandidateApplicationsController {
 @Controller('workspaces/:slug')
 @UseGuards(AuthGuard)
 export class WorkspaceApplicationsController {
-  constructor(private readonly service: ApplicationsService) {}
+  constructor(@Inject(ApplicationsService) private readonly service: ApplicationsService) {}
 
   @Get('jobs/:jobSlug/applications')
   getJobApplications(

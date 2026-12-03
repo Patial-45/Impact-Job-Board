@@ -3,6 +3,7 @@ import {
   Controller,
   Get,
   HttpException,
+  Inject,
   Injectable,
   Module,
   NotFoundException,
@@ -33,9 +34,9 @@ import {
 @Injectable()
 export class OffersService {
   constructor(
-    private readonly db: DatabaseService,
-    private readonly workspaceAccess: WorkspaceAccessService,
-    @Optional() private readonly events?: WorkspaceEventsService,
+    @Inject(DatabaseService) private readonly db: DatabaseService,
+    @Inject(WorkspaceAccessService) private readonly workspaceAccess: WorkspaceAccessService,
+    @Optional() @Inject(WorkspaceEventsService) private readonly events?: WorkspaceEventsService,
   ) {}
 
   /**
@@ -912,7 +913,7 @@ export class OffersService {
 @Controller('workspaces/:workspaceSlug/offers')
 @UseGuards(AuthGuard)
 export class WorkspaceOffersController {
-  constructor(private readonly service: OffersService) {}
+  constructor(@Inject(OffersService) private readonly service: OffersService) {}
 
   @Get()
   async listOffers(
@@ -1003,7 +1004,7 @@ export class WorkspaceOffersController {
 @Controller('candidates/me/offers')
 @UseGuards(AuthGuard)
 export class CandidateOffersController {
-  constructor(private readonly service: OffersService) {}
+  constructor(@Inject(OffersService) private readonly service: OffersService) {}
 
   @Get()
   async listOffers(@CurrentUser() user: AuthUser) {
@@ -1043,7 +1044,7 @@ export class CandidateOffersController {
 @Controller('candidates/me/onboarding')
 @UseGuards(AuthGuard)
 export class CandidateOnboardingController {
-  constructor(private readonly service: OffersService) {}
+  constructor(@Inject(OffersService) private readonly service: OffersService) {}
 
   @Get()
   async getOnboarding(@CurrentUser() user: AuthUser) {

@@ -460,7 +460,7 @@ export class CandidatesService {
 @Controller('candidates')
 @UseGuards(AuthGuard)
 export class CandidatesController {
-  constructor(private readonly candidatesService: CandidatesService) {}
+  constructor(@Inject(CandidatesService) private readonly candidatesService: CandidatesService) {}
 
   @Get('me')
   async getProfile(@CurrentUser() user: AuthUser) {

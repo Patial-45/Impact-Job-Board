@@ -3,6 +3,7 @@ import {
   Controller,
   Get,
   HttpException,
+  Inject,
   Injectable,
   Module,
   NotFoundException,
@@ -33,9 +34,9 @@ import { generateInterviewCopilotKit } from '@executive-match/ai';
 @Injectable()
 export class InterviewsService {
   constructor(
-    private readonly db: DatabaseService,
-    private readonly workspaceAccess: WorkspaceAccessService,
-    @Optional() private readonly events?: WorkspaceEventsService,
+    @Inject(DatabaseService) private readonly db: DatabaseService,
+    @Inject(WorkspaceAccessService) private readonly workspaceAccess: WorkspaceAccessService,
+    @Optional() @Inject(WorkspaceEventsService) private readonly events?: WorkspaceEventsService,
   ) {}
 
   /**
@@ -605,8 +606,8 @@ export class InterviewsService {
 @Injectable()
 export class AssessmentsService {
   constructor(
-    private readonly db: DatabaseService,
-    private readonly workspaceAccess: WorkspaceAccessService,
+    @Inject(DatabaseService) private readonly db: DatabaseService,
+    @Inject(WorkspaceAccessService) private readonly workspaceAccess: WorkspaceAccessService,
   ) {}
 
   /**
@@ -835,7 +836,7 @@ export class AssessmentsService {
 @Controller('workspaces/:slug/interviews')
 @UseGuards(AuthGuard)
 export class WorkspaceInterviewsController {
-  constructor(private readonly interviewsService: InterviewsService) {}
+  constructor(@Inject(InterviewsService) private readonly interviewsService: InterviewsService) {}
 
   @Post()
   createInterview(
@@ -912,7 +913,7 @@ export class WorkspaceInterviewsController {
 @Controller('workspaces/:slug/assessments')
 @UseGuards(AuthGuard)
 export class WorkspaceAssessmentsController {
-  constructor(private readonly assessmentsService: AssessmentsService) {}
+  constructor(@Inject(AssessmentsService) private readonly assessmentsService: AssessmentsService) {}
 
   @Post()
   createAssessment(
@@ -960,8 +961,8 @@ export class WorkspaceAssessmentsController {
 @UseGuards(AuthGuard)
 export class CandidateInterviewsController {
   constructor(
-    private readonly interviewsService: InterviewsService,
-    private readonly assessmentsService: AssessmentsService,
+    @Inject(InterviewsService) private readonly interviewsService: InterviewsService,
+    @Inject(AssessmentsService) private readonly assessmentsService: AssessmentsService,
   ) {}
 
   @Get('interviews')

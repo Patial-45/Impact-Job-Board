@@ -121,7 +121,7 @@ export function calculateJobMatch(
 export class MatchingService {
   constructor(
     @Inject(DatabaseService) private readonly db: DatabaseService,
-    private readonly workspaceAccess: WorkspaceAccessService,
+    @Inject(WorkspaceAccessService) private readonly workspaceAccess: WorkspaceAccessService,
   ) {}
 
   // --- Recruiter Candidate Talent Search ---
@@ -595,7 +595,7 @@ export class MatchingService {
 @Controller('workspaces/:slug/candidates')
 @UseGuards(AuthGuard)
 export class WorkspaceCandidateSearchController {
-  constructor(private readonly service: MatchingService) {}
+  constructor(@Inject(MatchingService) private readonly service: MatchingService) {}
 
   @Get('search')
   searchCandidates(
@@ -646,7 +646,7 @@ export class WorkspaceCandidateSearchController {
 @Controller('workspaces/:slug/jobs/:jobSlug/matches')
 @UseGuards(AuthGuard)
 export class WorkspaceJobMatchesController {
-  constructor(private readonly service: MatchingService) {}
+  constructor(@Inject(MatchingService) private readonly service: MatchingService) {}
 
   @Get()
   getJobMatches(
@@ -661,7 +661,7 @@ export class WorkspaceJobMatchesController {
 @Controller('candidates/me/saved-jobs')
 @UseGuards(AuthGuard)
 export class CandidateSavedJobsController {
-  constructor(private readonly service: MatchingService) {}
+  constructor(@Inject(MatchingService) private readonly service: MatchingService) {}
 
   @Get()
   getSavedJobs(@CurrentUser() user: AuthUser) {

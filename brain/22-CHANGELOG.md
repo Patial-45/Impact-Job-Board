@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-03 (Part 4) — Live Full-Stack Smoke Verification, Complete Prisma Migration & tsup DI Fixes
+
+- Complete Database Migration (`packages/database/prisma/migrations/20261203113744_full_domain_models/migration.sql`):
+  - Generated and verified the missing SQL migration covering all Phases 3–11 relational models (`workspace_subscriptions`, `job_offers`, `interviews`, `match_results`, `webhook_endpoints`, `ats_integrations`, etc.) against a fresh PostgreSQL 16 instance, followed by `pnpm db:seed`.
+- Production Bundle DI Hardening (`apps/api/src/modules/*.ts`):
+  - Added explicit `@Inject(...)` constructor parameter decorators across `ai.module.ts`, `applications.module.ts`, `candidates.module.ts`, `interviews.module.ts`, `jobs.module.ts`, `matching.module.ts`, `offers.module.ts`, and `workspaces.module.ts` (`WorkspaceEventsController`) so `tsup` CJS production builds (`apps/api/dist/main.js`) resolve all NestJS dependencies cleanly without `@swc/core`.
+- Live End-to-End Smoke Suite Verification (`scripts/smoke-check.mjs`):
+  - Aligned public jobs smoke check route to `/api/v1/jobs`.
+  - Executed full live stack verification against PostgreSQL 16 + compiled NestJS API + Next.js 16 production server: **8/8 smoke checks passed** (`/health/live`, `/health/ready`, `/jobs` + CORS headers, unauthenticated SSE `401`, `/`, `/jobs`, `/pricing`, `/login`).
+
 ## 2026-12-03 (Part 3) — Module 4 (Pre-Cloud): Cross-Origin Cookie/CORS Hardening, Worker/Vercel Manifests & Smoke Suite
 
 - Adaptive Cross-Origin Cookies, CORS & Proxy Hardening (`packages/config`, `apps/api`):

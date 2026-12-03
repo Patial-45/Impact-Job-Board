@@ -3,6 +3,7 @@ import {
   Controller,
   Get,
   HttpException,
+  Inject,
   Injectable,
   Module,
   NotFoundException,
@@ -35,8 +36,8 @@ export class AiService {
   private readonly aiRegistry: DefaultAiProviderRegistry;
 
   constructor(
-    private readonly db: DatabaseService,
-    private readonly workspaceAccess: WorkspaceAccessService,
+    @Inject(DatabaseService) private readonly db: DatabaseService,
+    @Inject(WorkspaceAccessService) private readonly workspaceAccess: WorkspaceAccessService,
   ) {
     this.aiRegistry = new DefaultAiProviderRegistry();
   }
@@ -469,7 +470,7 @@ export class AiService {
 @Controller('workspaces/:slug/jobs/:jobSlug/ai-matches')
 @UseGuards(AuthGuard)
 export class WorkspaceJobAiMatchesController {
-  constructor(private readonly aiService: AiService) {}
+  constructor(@Inject(AiService) private readonly aiService: AiService) {}
 
   @Get()
   getJobAiMatches(
@@ -495,7 +496,7 @@ export class WorkspaceJobAiMatchesController {
 @Controller('workspaces/:slug/candidates/:candidateProfileId/ai-match')
 @UseGuards(AuthGuard)
 export class WorkspaceCandidateAiMatchController {
-  constructor(private readonly aiService: AiService) {}
+  constructor(@Inject(AiService) private readonly aiService: AiService) {}
 
   @Get(':jobSlug')
   getCandidateJobAiMatch(
