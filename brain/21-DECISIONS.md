@@ -339,3 +339,15 @@ Reasoning: Generating deterministic, domain-calibrated executive questions and r
 Alternatives: Embedding raw prompt logic inside Next.js React components; auto-grading candidate interviews via an LLM without human rubric review.
 
 Consequence: Recruiter interview workflows gain instant pre-call preparation, standardized 1–5 grading benchmarks across evaluators, and auditable alignment between AI matching diagnostics and human interview scorecards.
+
+## ADR-030 — Interactive 3D Executive Compensation & Equity Modeler
+
+Decision: Implement a pure TypeScript financial modeling engine (`parseBonusPercentage`, `parseEquityPercentage`, `calculateCompensationProjection`) paired with a shared 3D interactive modal (`CompensationModeler3DModal` in `apps/web/src/components/compensation-modeler-3d.tsx`) integrated across both Employer Offers (`WorkspaceOffers`, inspect + draft modes) and Candidate Offers (`CandidateOffers`, pre-signature inspect mode).
+
+Context: Executive offer packages involve multi-year compensation variables (base salary, target performance bonus, year-1 sign-on cash, equity stake %, company valuation/409A baseline, cliff schedules, and exit multiples). Static offer rows forced employers and candidates to calculate 4-year total rewards externally via spreadsheets before drafting or digitally e-signing offers.
+
+Reasoning: Running reactive equity/vesting math directly in client-side TypeScript ensures zero-latency interactive slider response while keeping formal offer persistence cleanly bounded on `JobOffer` records via existing NestJS `OffersService` endpoints. Reusing one tested financial modeler across employer drafting and candidate review avoids drift between what hiring teams construct and what executives evaluate.
+
+Alternatives: Creating separate employer and candidate calculators; executing round-trip API calls on every slider drag event.
+
+Consequence: Employers can calibrate competitive offers directly during drafting, and candidates gain transparent 4-year total-rewards clarity across 1x/3x/5x/10x valuation scenarios prior to executing ESIGN acceptance.

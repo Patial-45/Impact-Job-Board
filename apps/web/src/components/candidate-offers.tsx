@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { Card, Button, Badge, Input } from '@executive-match/ui';
 import type { CandidateOfferItem, OnboardingTaskItem } from '@/lib/api';
+import { CompensationModeler3DModal } from './compensation-modeler-3d';
 import {
   Award,
   CheckCircle2,
@@ -13,6 +14,7 @@ import {
   ShieldCheck,
   ArrowRight,
   Sparkles,
+  PieChart,
 } from 'lucide-react';
 
 const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1';
@@ -38,6 +40,9 @@ export function CandidateOffers({
   const [isDeclineOpen, setIsDeclineOpen] = useState(false);
   const [declineReason, setDeclineReason] = useState('');
   const [declining, setDeclining] = useState(false);
+
+  // 3D Compensation & Equity Modeler state
+  const [modelingOffer, setModelingOffer] = useState<CandidateOfferItem | null>(null);
 
   // Feedback notification
   const [feedbackMsg, setFeedbackMsg] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
@@ -348,6 +353,14 @@ export function CandidateOffers({
                   </div>
 
                   <div className="flex md:flex-col items-center gap-2 justify-end">
+                    <Button
+                      variant="secondary"
+                      className="btn-3d text-xs font-semibold w-full gap-1.5 border border-emerald-500/30 bg-emerald-500/10 text-emerald-500 hover:bg-emerald-500/20"
+                      onClick={() => setModelingOffer(item)}
+                    >
+                      <PieChart className="w-3.5 h-3.5" />
+                      <span>Simulate Total Comp</span>
+                    </Button>
                     {isSent && (
                       <Button
                         variant="primary"
@@ -397,14 +410,30 @@ export function CandidateOffers({
                   </strong>
                 </p>
               </div>
-              <button
-                type="button"
-                onClick={() => setActiveOffer(null)}
-                className="text-muted-foreground hover:text-foreground p-1 rounded-md hover:bg-muted/50 transition-colors"
-                aria-label="Close dialog"
-              >
-                <X className="w-4 h-4" />
-              </button>
+              <div className="flex items-center gap-2">
+                <Button
+                  type="button"
+                  variant="secondary"
+                  size="sm"
+                  onClick={() => {
+                    const current = activeOffer;
+                    setActiveOffer(null);
+                    setModelingOffer(current);
+                  }}
+                  className="text-[11px] h-8 px-2.5 gap-1 border border-emerald-500/30 bg-emerald-500/10 text-emerald-500 hover:bg-emerald-500/20"
+                >
+                  <PieChart className="w-3.5 h-3.5" />
+                  <span>Simulate Equity</span>
+                </Button>
+                <button
+                  type="button"
+                  onClick={() => setActiveOffer(null)}
+                  className="text-muted-foreground hover:text-foreground p-1 rounded-md hover:bg-muted/50 transition-colors"
+                  aria-label="Close dialog"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
             </div>
 
             {/* Compensation Terms Box */}
@@ -571,6 +600,24 @@ export function CandidateOffers({
             </form>
           </Card>
         </div>
+      )}
+      {/* 3D COMPENSATION & EQUITY MODELER MODAL */}
+      {modelingOffer && (
+        <CompensationModeler3DModal
+          jobTitle={modelingOffer.jobTitle}
+          companyOrCandidateLabel={
+            modelingOffer.application.job.workspace?.company?.name ||
+            modelingOffer.application.job.workspace?.name ||
+            'Employer Offer'
+          }
+          currency={modelingOffer.currency}
+          initialBaseSalary={modelingOffer.baseSalary}
+          initialBonusText={modelingOffer.bonus}
+          initialEquityText={modelingOffer.equity}
+          initialSignOnBonus={modelingOffer.signOnBonus}
+          mode="inspect"
+          onClose={() => setModelingOffer(null)}
+        />
       )}
     </div>
   );

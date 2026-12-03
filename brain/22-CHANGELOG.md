@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-12-03 — Module 2: Interactive 3D Executive Compensation & Equity Modeler
+
+- 3D Compensation & Equity Modeler Engine (`apps/web/src/components/compensation-modeler-3d.tsx`, `apps/web/src/components/compensation-modeler-3d.test.ts`):
+  - Built `parseBonusPercentage`, `parseEquityPercentage`, and `calculateCompensationProjection` computing 4-year cash totals, Year-1 sign-on allocation, grant valuation vs. multi-scenario exit multiples (`1x`, `3x`, `5x`, `10x`), and 12-month cliff vs. continuous monthly vesting schedules.
+  - Built `CompensationModeler3DModal` featuring real-time interactive sliders (Base Salary, Bonus %, Sign-On Cash, Equity %, Company Valuation), cliff schedule switcher, top KPI metrics strip, and `framer-motion` spring-animated 4-year stacked wealth bar charts.
+  - Added 4 unit tests in `apps/web/src/components/compensation-modeler-3d.test.ts` (17 web tests total).
+- Employer Offer Drafting & Modeling (`apps/web/src/components/workspace-offers.tsx`):
+  - Wired **Model Comp** actions on offer cards and **Simulate 4-Yr Package** directly inside the Draft Job Offer modal with one-click **Apply Package to Offer Draft** writeback.
+- Candidate Pre-Signature Simulator (`apps/web/src/components/candidate-offers.tsx`):
+  - Added **Simulate Total Comp** on candidate offer cards and inside the **Review & Sign Offer** modal so candidates evaluate 4-year total rewards before digital ESIGN execution.
+- Monorepo Quality Gates:
+  - 100% clean across all 13 workspace tasks: **217 unit tests passing**, 0 TypeScript errors, 0 ESLint errors, and clean Next.js Turbopack (20 routes) + NestJS `tsup` production builds.
+
 ## 2026-11-30 — Module 1: AI Executive Interview Copilot & Calibrated Scorecard Integration
 
 - Validation Schemas (`packages/validation/src/index.ts`):

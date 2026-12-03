@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { Button, Badge, Input } from '@executive-match/ui';
 import type { OfferItem } from '@/lib/api';
+import { CompensationModeler3DModal } from './compensation-modeler-3d';
 import {
   FileSignature,
   DollarSign,
@@ -20,6 +21,7 @@ import {
   Calendar,
   ListTodo,
   CheckSquare,
+  PieChart,
 } from 'lucide-react';
 
 const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1';
@@ -52,6 +54,10 @@ export function WorkspaceOffers({
 
   // Selected Offer Detail modal state
   const [activeOffer, setActiveOffer] = useState<OfferItem | null>(null);
+
+  // 3D Compensation & Equity Modeler state
+  const [modelingOffer, setModelingOffer] = useState<OfferItem | null>(null);
+  const [isModelingDraft, setIsModelingDraft] = useState(false);
 
   // Rescind modal state
   const [rescindingOffer, setRescindingOffer] = useState<OfferItem | null>(null);
@@ -495,6 +501,15 @@ export function WorkspaceOffers({
                     <span>View Details</span>
                   </Button>
 
+                  <Button
+                    variant="secondary"
+                    className="btn-3d text-xs h-9 px-3 flex items-center gap-1.5 border border-emerald-500/30 bg-emerald-500/10 text-emerald-500 hover:bg-emerald-500/20"
+                    onClick={() => setModelingOffer(item)}
+                  >
+                    <PieChart className="w-3.5 h-3.5" />
+                    <span>Model Comp</span>
+                  </Button>
+
                   {isDraft && (
                     <>
                       {!item.approvedAt && (
@@ -713,23 +728,35 @@ export function WorkspaceOffers({
                 />
               </div>
 
-              <div className="flex items-center justify-end gap-3 pt-3 border-t border-border">
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-border">
                 <Button
                   type="button"
-                  variant="outline"
-                  onClick={() => setIsCreateOpen(false)}
+                  variant="secondary"
+                  onClick={() => setIsModelingDraft(true)}
+                  className="btn-3d text-xs h-9 px-3.5 flex items-center gap-1.5 border border-emerald-500/30 bg-emerald-500/10 text-emerald-500 hover:bg-emerald-500/20"
                 >
-                  Cancel
+                  <PieChart className="w-3.5 h-3.5" />
+                  <span>Simulate 4-Yr Package</span>
                 </Button>
-                <Button
-                  type="submit"
-                  variant="primary"
-                  disabled={creating}
-                  className="btn-3d text-xs h-9 px-4 flex items-center gap-1.5"
-                >
-                  {creating ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <FileSignature className="w-3.5 h-3.5" />}
-                  <span>{creating ? 'Drafting...' : 'Save Draft Offer'}</span>
-                </Button>
+
+                <div className="flex items-center gap-2">
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={() => setIsCreateOpen(false)}
+                  >
+                    Cancel
+                  </Button>
+                  <Button
+                    type="submit"
+                    variant="primary"
+                    disabled={creating}
+                    className="btn-3d text-xs h-9 px-4 flex items-center gap-1.5"
+                  >
+                    {creating ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <FileSignature className="w-3.5 h-3.5" />}
+                    <span>{creating ? 'Drafting...' : 'Save Draft Offer'}</span>
+                  </Button>
+                </div>
               </div>
             </form>
           </div>
@@ -973,6 +1000,45 @@ export function WorkspaceOffers({
             </form>
           </div>
         </div>
+      )}
+      {/* 3D COMPENSATION & EQUITY MODELER (INSPECT OFFER) */}
+      {modelingOffer && (
+        <CompensationModeler3DModal
+          jobTitle={modelingOffer.jobTitle}
+          companyOrCandidateLabel={
+            modelingOffer.application.candidateProfile?.user?.profile?.displayName ||
+            modelingOffer.application.candidateProfile?.user?.email ||
+            'Executive Candidate'
+          }
+          currency={modelingOffer.currency}
+          initialBaseSalary={modelingOffer.baseSalary}
+          initialBonusText={modelingOffer.bonus}
+          initialEquityText={modelingOffer.equity}
+          initialSignOnBonus={modelingOffer.signOnBonus}
+          mode="inspect"
+          onClose={() => setModelingOffer(null)}
+        />
+      )}
+
+      {/* 3D COMPENSATION & EQUITY MODELER (DRAFT OFFER MODE) */}
+      {isModelingDraft && (
+        <CompensationModeler3DModal
+          jobTitle={jobTitle || 'New Executive Offer Draft'}
+          companyOrCandidateLabel="Offer Draft Simulation"
+          currency={currency}
+          initialBaseSalary={Number(baseSalary) || 180000}
+          initialBonusText={bonus}
+          initialEquityText={equity}
+          initialSignOnBonus={Number(signOnBonus) || 0}
+          mode="draft"
+          onApplyToDraft={(simulated) => {
+            setBaseSalary(simulated.baseSalary);
+            setBonus(simulated.bonus);
+            setEquity(simulated.equity);
+            setSignOnBonus(String(simulated.signOnBonus));
+          }}
+          onClose={() => setIsModelingDraft(false)}
+        />
       )}
     </div>
   );
