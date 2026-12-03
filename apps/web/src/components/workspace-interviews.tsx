@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { Button, Badge, Input } from '@executive-match/ui';
 import type { InterviewItem } from '@/lib/api';
 import { InterviewCopilotModal } from './interview-copilot-modal';
+import { WorkspaceActivityFeed } from './workspace-activity-feed';
 import {
   Calendar,
   Clock,
@@ -264,14 +265,24 @@ export function WorkspaceInterviews({
           ))}
         </div>
 
-        <Button
-          variant="primary"
-          onClick={() => setIsScheduleOpen(true)}
-          className="btn-3d h-10 px-4 text-xs flex items-center gap-2 shrink-0"
-        >
-          <Plus className="w-4 h-4" />
-          <span>Schedule Interview Round</span>
-        </Button>
+        <div className="flex items-center gap-2.5 shrink-0">
+          <WorkspaceActivityFeed
+            workspaceSlug={workspaceSlug}
+            onEvent={(ev) => {
+              if (ev.entityType === 'INTERVIEW') {
+                void reloadInterviews();
+              }
+            }}
+          />
+          <Button
+            variant="primary"
+            onClick={() => setIsScheduleOpen(true)}
+            className="btn-3d h-10 px-4 text-xs flex items-center gap-2 shrink-0"
+          >
+            <Plus className="w-4 h-4" />
+            <span>Schedule Interview Round</span>
+          </Button>
+        </div>
       </div>
 
       {/* Interview Cards List */}

@@ -5,6 +5,7 @@ import { DatabaseModule } from '../platform/database.module';
 import { EmailModule } from '../platform/email.module';
 import { StorageModule } from '../platform/storage.module';
 import { ObservabilityModule } from '../platform/observability.module';
+import { WorkspaceEventsModule } from '../platform/workspace-events.module';
 import { AuthModule } from './auth.module';
 import { CandidatesModule } from './candidates.module';
 import { HealthModule } from './health.module';
@@ -26,6 +27,7 @@ import { IntegrationsModule } from './integrations.module';
     EmailModule,
     StorageModule,
     ObservabilityModule,
+    WorkspaceEventsModule,
     ThrottlerModule.forRoot([{ ttl: 60_000, limit: 60 }]),
     AuthModule,
     CandidatesModule,

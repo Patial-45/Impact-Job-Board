@@ -351,3 +351,15 @@ Reasoning: Running reactive equity/vesting math directly in client-side TypeScri
 Alternatives: Creating separate employer and candidate calculators; executing round-trip API calls on every slider drag event.
 
 Consequence: Employers can calibrate competitive offers directly during drafting, and candidates gain transparent 4-year total-rewards clarity across 1x/3x/5x/10x valuation scenarios prior to executing ESIGN acceptance.
+
+## ADR-031 — Tenant-Isolated Workspace Event Stream (SSE) & Live Kanban Sync
+
+Decision: Implement a `@Global()` NestJS event bus (`WorkspaceEventsModule` and `WorkspaceEventsService` in `apps/api/src/platform/workspace-events.module.ts`) paired with SSE and snapshot endpoints (`GET /workspaces/:slug/events/recent` and `@Sse('stream')` in `WorkspaceEventsController` inside `apps/api/src/modules/workspaces.module.ts`) and a reactive client stream drawer (`WorkspaceActivityFeed` in `apps/web/src/components/workspace-activity-feed.tsx`).
+
+Context: Multi-user recruiting teams working simultaneously across ATS Kanban boards (`AtsPipelineBoard`), scheduled interviews (`WorkspaceInterviews`), and offers (`WorkspaceOffers`) previously required manual browser refreshes to notice teammate stage movements, new scorecard evaluations, or candidate ESIGN acceptances.
+
+Reasoning: Server-Sent Events (`@Sse`) over standard HTTP cookies work cleanly behind standard reverse proxies (Railway/Render/Vercel) without separate WebSocket sticky-session scaling complexity, while `WorkspaceAccessService.requireMembership` and strict `filter((e) => e.workspaceId === workspaceId)` guarantees zero cross-tenant event leakage. Injecting `WorkspaceEventsService` via `@Optional()` in domain services (`ApplicationsService`, `InterviewsService`, `OffersService`) preserves backward compatibility across decoupled unit tests. For multi-replica horizontal scaling later, the RxJS `Subject` inside `WorkspaceEventsService` can be swapped transparently with a Redis Pub/Sub adapter without changing controller or frontend contracts.
+
+Alternatives: Client polling every few seconds (high database read load); raw unauthenticated WebSocket gateways bypassing HTTP session cookie guards.
+
+Consequence: Collaborating recruiters receive instant toast notifications, a scrollable live activity drawer, and automatic Kanban column synchronization across tabs without database polling overhead. Note: in-memory ring-buffer streaming is scoped per API process instance until a Redis Pub/Sub bridge is enabled for multi-replica deployments.

@@ -6,6 +6,7 @@ import {
   Injectable,
   Module,
   NotFoundException,
+  Optional,
   Param,
   Patch,
   Post,
@@ -17,6 +18,7 @@ import type { Request } from 'express';
 import { DatabaseService } from '../platform/database.module';
 import { WorkspaceAccessService, WorkspacesModule } from './workspaces.module';
 import { AuthGuard, CurrentUser, type AuthUser } from '../platform/auth.guard';
+import { WorkspaceEventsService } from '../platform/workspace-events.module';
 import type { OfferStatus } from '@executive-match/database';
 import {
   CreateOfferSchema,
@@ -33,6 +35,7 @@ export class OffersService {
   constructor(
     private readonly db: DatabaseService,
     private readonly workspaceAccess: WorkspaceAccessService,
+    @Optional() private readonly events?: WorkspaceEventsService,
   ) {}
 
   /**
@@ -116,6 +119,16 @@ export class OffersService {
         },
         createdBy: { select: { id: true, email: true, profile: true } },
       },
+    });
+
+    this.events?.emit({
+      workspaceId: workspace.id,
+      type: 'offer.created',
+      title: `Offer drafted: ${offer.jobTitle}`,
+      description: `${offer.currency} $${offer.baseSalary.toLocaleString()} base drafted by ${user.email}.`,
+      actorName: user.email,
+      entityId: offer.id,
+      entityType: 'OFFER',
     });
 
     return { offer };
@@ -344,6 +357,17 @@ export class OffersService {
         },
       }),
     ]);
+
+    this.events?.emit({
+      workspaceId: workspace.id,
+      type: 'offer.sent',
+      title: `Official offer dispatched: ${offer.jobTitle}`,
+      description: `${user.email} dispatched formal offer to candidate.`,
+      actorName: user.email,
+      entityId: offerId,
+      entityType: 'OFFER',
+      metadata: { applicationId: offer.applicationId },
+    });
 
     return { offer: updatedOffer };
   }
@@ -716,6 +740,17 @@ export class OffersService {
       }),
     ]);
 
+    this.events?.emit({
+      workspaceId: offer.workspaceId,
+      type: 'offer.accepted',
+      title: `Offer accepted & signed: ${offer.jobTitle}`,
+      description: `${signerName} digitally executed the offer agreement.`,
+      actorName: signerName,
+      entityId: offerId,
+      entityType: 'OFFER',
+      metadata: { applicationId: offer.applicationId },
+    });
+
     return { success: true, offer: updatedOffer, signature };
   }
 
@@ -774,6 +809,17 @@ export class OffersService {
         },
       }),
     ]);
+
+    this.events?.emit({
+      workspaceId: offer.workspaceId,
+      type: 'offer.declined',
+      title: `Offer declined: ${offer.jobTitle}`,
+      description: reason || 'Candidate declined the extended offer.',
+      actorName: user.email,
+      entityId: offerId,
+      entityType: 'OFFER',
+      metadata: { applicationId: offer.applicationId },
+    });
 
     return { success: true };
   }

@@ -104,6 +104,11 @@ Current Branch: `main` (tracking `origin/main` at `https://github.com/Patial-45/
   - Financial simulation helpers (`parseBonusPercentage`, `parseEquityPercentage`, `calculateCompensationProjection`) and `CompensationModeler3DModal` (`apps/web/src/components/compensation-modeler-3d.tsx`) featuring 4-year stacked animated vesting bars, exit growth multipliers (`1x`, `3x`, `5x`, `10x`), and cliff schedule toggle.
   - Integrated across `WorkspaceOffers` (inspect & draft package writeback) and `CandidateOffers` (pre-signature offer comparison).
   - Monorepo Quality Gates verified after final edit: **217 unit tests passing** (108 API, 50 Validation, 17 Web, 14 AI, 10 Processing Worker, 6 Email, 5 Auth, 4 Storage, 3 UI), 0 ESLint errors across 13 tasks, 0 TypeScript errors across 13 tasks, and full Next.js + NestJS production builds passing.
+- Module 3: Real-Time ATS Pipeline & Workspace Activity Stream (completed & verified):
+  - Global tenant-scoped `WorkspaceEventsService` and `WorkspaceEventsController` (`GET /workspaces/:slug/events/recent`, `@Sse('stream')`) in `apps/api/src/platform/workspace-events.module.ts` and `apps/api/src/modules/workspaces.module.ts`.
+  - Domain event emission wired across `ApplicationsService`, `InterviewsService`, and `OffersService` after transactional mutations.
+  - Reactive `WorkspaceActivityFeed` drawer (`apps/web/src/components/workspace-activity-feed.tsx`) integrated into `AtsPipelineBoard` (live Kanban stage sync), `WorkspaceInterviews` (live interview/scorecard reload), and `WorkspaceOffers` (live offer acceptance reload).
+  - Monorepo Quality Gates verified after final edit: **223 unit tests passing** (111 API, 50 Validation, 20 Web, 14 AI, 10 Processing Worker, 6 Email, 5 Auth, 4 Storage, 3 UI), 0 ESLint errors across 13 tasks, 0 TypeScript errors across 13 tasks, and full Next.js + NestJS production builds passing.
 - Initial PostgreSQL migration (`packages/database/prisma/migrations/20260929_init`).
 - Published foundation, Phases 1-12, Background Worker Runtime, Container Deployment Tooling, 3D Dashboards, and Cloud Blueprints to GitHub: `https://github.com/Patial-45/Impact-Job-Board`.
 

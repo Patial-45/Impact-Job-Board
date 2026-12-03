@@ -1,5 +1,21 @@
 # Changelog
 
+## 2026-12-03 (Part 2) — Module 3: Real-Time ATS Pipeline & Workspace Activity Stream
+
+- Global Tenant-Isolated Event Bus & SSE Endpoints (`apps/api/src/platform/workspace-events.module.ts`, `apps/api/src/modules/workspaces.module.ts`, `apps/api/src/modules/app.module.ts`):
+  - Built `@Global()` `WorkspaceEventsService` managing per-workspace recent ring buffers (capped at 25 events) and RxJS SSE streams strictly filtered by `workspaceId` with 25s keep-alive heartbeats.
+  - Added `WorkspaceEventsController` exposing `GET /workspaces/:slug/events/recent` and `@Sse('stream')` guarded by `AuthGuard` and `WorkspaceAccessService.requireMembership`.
+- Domain Activity Emission (`apps/api/src/modules/applications.module.ts`, `interviews.module.ts`, `offers.module.ts`):
+  - Injected `@Optional() private readonly events?: WorkspaceEventsService` into `ApplicationsService`, `InterviewsService`, and `OffersService`.
+  - Emits live events on `application.created`, `application.stage_changed`, `application.status_changed`, `application.note_added`, `interview.scheduled`, `interview.scorecard_submitted`, `interview.cancelled`, `offer.created`, `offer.sent`, `offer.accepted`, and `offer.declined`.
+- Frontend Live Activity Stream Drawer & Kanban Auto-Sync (`apps/web/src/components/workspace-activity-feed.tsx`):
+  - Built `WorkspaceActivityFeed` featuring live `EventSource` streaming with cookie credentials, unread indicator pill, subtle floating notification toast, and slide-over activity drawer.
+  - Added pure helper functions (`parseWorkspaceEventData`, `mergeUniqueEvents`, `applyWorkspaceEventToApplications`) for safe SSE parsing and real-time ATS Kanban state updates.
+  - Wired into `AtsPipelineBoard`, `WorkspaceInterviews`, and `WorkspaceOffers`.
+- Tests & Quality Gates:
+  - Added 3 unit tests in `apps/api/src/platform/workspace-events.service.test.ts` (strict cross-tenant isolation, 25-item buffer cap, and ATS stage change event emission) and 3 unit tests in `apps/web/src/components/workspace-activity-feed.test.ts`.
+  - Full monorepo verification: **223 unit tests passing** (111 API, 50 Validation, 20 Web, 14 AI, 10 Processing Worker, 6 Email, 5 Auth, 4 Storage, 3 UI), 0 TypeScript errors (`13/13`), 0 ESLint errors (`13/13`), and clean production builds (`13/13`).
+
 ## 2026-12-03 — Module 2: Interactive 3D Executive Compensation & Equity Modeler
 
 - 3D Compensation & Equity Modeler Engine (`apps/web/src/components/compensation-modeler-3d.tsx`, `apps/web/src/components/compensation-modeler-3d.test.ts`):

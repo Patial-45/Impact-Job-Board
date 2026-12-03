@@ -12,13 +12,17 @@ import {
   Param,
   Patch,
   Post,
+  Sse,
   UseGuards,
+  type MessageEvent,
 } from '@nestjs/common';
+import type { Observable } from 'rxjs';
 import { ApiTags } from '@nestjs/swagger';
 import { Throttle } from '@nestjs/throttler';
 import { createHash, randomBytes } from 'node:crypto';
 import { DatabaseService } from '../platform/database.module';
 import { EMAIL_SENDER } from '../platform/email.module';
+import { WorkspaceEventsService } from '../platform/workspace-events.module';
 import type { EmailSender } from '@executive-match/email';
 import { createInvitationEmail } from '@executive-match/email';
 import { AuthGuard, CurrentUser, type AuthUser } from '../platform/auth.guard';
@@ -514,9 +518,34 @@ class InvitationsController {
   }
 }
 
+@ApiTags('workspace-events')
+@Controller('workspaces/:slug/events')
+@UseGuards(AuthGuard)
+export class WorkspaceEventsController {
+  constructor(
+    private readonly access: WorkspaceAccessService,
+    private readonly events: WorkspaceEventsService,
+  ) {}
+
+  @Get('recent')
+  async getRecentEvents(@CurrentUser() user: AuthUser, @Param('slug') slug: string) {
+    const workspace = await this.access.requireMembership(user, slug);
+    return { items: this.events.getRecentEvents(workspace.id) };
+  }
+
+  @Sse('stream')
+  async streamWorkspaceEvents(
+    @CurrentUser() user: AuthUser,
+    @Param('slug') slug: string,
+  ): Promise<Observable<MessageEvent>> {
+    const workspace = await this.access.requireMembership(user, slug);
+    return this.events.streamForWorkspace(workspace.id);
+  }
+}
+
 @Module({
   providers: [WorkspaceAccessService],
-  controllers: [WorkspacesController, InvitationsController],
+  controllers: [WorkspacesController, InvitationsController, WorkspaceEventsController],
   exports: [WorkspaceAccessService],
 })
 export class WorkspacesModule {}

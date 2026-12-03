@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { Button, Badge, Input } from '@executive-match/ui';
 import type { OfferItem } from '@/lib/api';
 import { CompensationModeler3DModal } from './compensation-modeler-3d';
+import { WorkspaceActivityFeed } from './workspace-activity-feed';
 import {
   FileSignature,
   DollarSign,
@@ -356,14 +357,24 @@ export function WorkspaceOffers({
           ))}
         </div>
 
-        <Button
-          variant="primary"
-          onClick={() => setIsCreateOpen(true)}
-          className="btn-3d h-10 px-4 text-xs flex items-center gap-2 shrink-0"
-        >
-          <Plus className="w-4 h-4" />
-          <span>Draft Job Offer</span>
-        </Button>
+        <div className="flex items-center gap-2.5 shrink-0">
+          <WorkspaceActivityFeed
+            workspaceSlug={workspaceSlug}
+            onEvent={(ev) => {
+              if (ev.entityType === 'OFFER') {
+                void reloadOffers();
+              }
+            }}
+          />
+          <Button
+            variant="primary"
+            onClick={() => setIsCreateOpen(true)}
+            className="btn-3d h-10 px-4 text-xs flex items-center gap-2 shrink-0"
+          >
+            <Plus className="w-4 h-4" />
+            <span>Draft Job Offer</span>
+          </Button>
+        </div>
       </div>
 
       {/* Offers List */}

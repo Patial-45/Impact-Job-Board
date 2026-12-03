@@ -6,6 +6,7 @@ import {
   Injectable,
   Module,
   NotFoundException,
+  Optional,
   Param,
   Patch,
   Post,
@@ -16,6 +17,7 @@ import crypto from 'node:crypto';
 import { DatabaseService } from '../platform/database.module';
 import { WorkspaceAccessService, WorkspacesModule } from './workspaces.module';
 import { AuthGuard, CurrentUser, type AuthUser } from '../platform/auth.guard';
+import { WorkspaceEventsService } from '../platform/workspace-events.module';
 import {
   CreateInterviewSchema,
   UpdateInterviewSchema,
@@ -33,6 +35,7 @@ export class InterviewsService {
   constructor(
     private readonly db: DatabaseService,
     private readonly workspaceAccess: WorkspaceAccessService,
+    @Optional() private readonly events?: WorkspaceEventsService,
   ) {}
 
   /**
@@ -154,6 +157,17 @@ export class InterviewsService {
         },
       });
     }
+
+    this.events?.emit({
+      workspaceId: workspace.id,
+      type: 'interview.scheduled',
+      title: `Interview scheduled: ${title}`,
+      description: `${type} round scheduled with ${application.candidateProfile?.user?.profile?.displayName || application.candidateProfile?.user?.email || 'candidate'} for ${application.job?.title || 'role'}.`,
+      actorName: user.email,
+      entityId: interview.id,
+      entityType: 'INTERVIEW',
+      metadata: { applicationId, type },
+    });
 
     return { interview };
   }
@@ -351,6 +365,16 @@ export class InterviewsService {
       },
     });
 
+    this.events?.emit({
+      workspaceId: workspace.id,
+      type: 'interview.cancelled',
+      title: `Interview cancelled: ${existing.title}`,
+      description: updated.cancellationReason || 'Interview round cancelled.',
+      actorName: user.email,
+      entityId: updated.id,
+      entityType: 'INTERVIEW',
+    });
+
     return { interview: updated };
   }
 
@@ -427,6 +451,17 @@ export class InterviewsService {
         data: { status: 'COMPLETED' },
       });
     }
+
+    this.events?.emit({
+      workspaceId: workspace.id,
+      type: 'interview.scorecard_submitted',
+      title: `Scorecard submitted (${data.overallRating}/5 • ${data.recommendation.replace('_', ' ')})`,
+      description: `${user.email} submitted evaluation scorecard for ${interview.title}.`,
+      actorName: user.email,
+      entityId: interviewId,
+      entityType: 'INTERVIEW',
+      metadata: { overallRating: data.overallRating, recommendation: data.recommendation },
+    });
 
     return { scorecard };
   }

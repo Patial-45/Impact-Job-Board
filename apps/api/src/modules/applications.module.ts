@@ -9,6 +9,7 @@ import {
   Injectable,
   Module,
   NotFoundException,
+  Optional,
   Param,
   Patch,
   Post,
@@ -19,6 +20,7 @@ import { DatabaseService } from '../platform/database.module';
 import { WorkspaceAccessService, WorkspacesModule } from './workspaces.module';
 import { AuthGuard, CurrentUser, type AuthUser } from '../platform/auth.guard';
 import { OBJECT_STORAGE } from '../platform/storage.module';
+import { WorkspaceEventsService } from '../platform/workspace-events.module';
 import type { ObjectStorage } from '@executive-match/storage';
 import type { ApplicationStatus } from '@executive-match/database';
 import {
@@ -36,6 +38,7 @@ export class ApplicationsService {
     @Inject(DatabaseService) private readonly db: DatabaseService,
     private readonly workspaceAccess: WorkspaceAccessService,
     @Inject(OBJECT_STORAGE) private readonly storage: ObjectStorage,
+    @Optional() private readonly events?: WorkspaceEventsService,
   ) {}
 
   // --- Candidate Application Flows ---
@@ -135,7 +138,7 @@ export class ApplicationsService {
     }
 
     // Transactionally create application and stage history
-    return this.db.$transaction(async (tx) => {
+    const created = await this.db.$transaction(async (tx) => {
       const application = await tx.application.create({
         data: {
           jobId: job.id,
@@ -166,6 +169,19 @@ export class ApplicationsService {
         },
       };
     });
+
+    this.events?.emit({
+      workspaceId: job.workspace.id,
+      type: 'application.created',
+      title: `New application received for ${job.title}`,
+      description: `${user.email} applied via public career portal.`,
+      actorName: user.email,
+      entityId: created.id,
+      entityType: 'APPLICATION',
+      metadata: { jobSlug: job.slug, stage: 'APPLIED' },
+    });
+
+    return created;
   }
 
   async getCandidateApplications(user: AuthUser) {
@@ -496,8 +512,8 @@ export class ApplicationsService {
       newStatus = 'IN_REVIEW';
     }
 
-    return this.db.$transaction(async (tx) => {
-      const updated = await tx.application.update({
+    const updated = await this.db.$transaction(async (tx) => {
+      const appRecord = await tx.application.update({
         where: { id: application.id },
         data: {
           currentStage: nextStage,
@@ -514,8 +530,21 @@ export class ApplicationsService {
         },
       });
 
-      return updated;
+      return appRecord;
     });
+
+    this.events?.emit({
+      workspaceId: workspace.id,
+      type: 'application.stage_changed',
+      title: `Pipeline moved to ${nextStage}`,
+      description: parsed.data.notes || `Application transitioned to ${nextStage}.`,
+      actorName: user.email,
+      entityId: updated.id,
+      entityType: 'APPLICATION',
+      metadata: { stage: nextStage, status: newStatus },
+    });
+
+    return updated;
   }
 
   async updateApplicationStatus(
@@ -548,8 +577,8 @@ export class ApplicationsService {
 
     const { status, reason } = parsed.data;
 
-    return this.db.$transaction(async (tx) => {
-      const updated = await tx.application.update({
+    const updated = await this.db.$transaction(async (tx) => {
+      const appRecord = await tx.application.update({
         where: { id: application.id },
         data: {
           status,
@@ -567,8 +596,21 @@ export class ApplicationsService {
         },
       });
 
-      return updated;
+      return appRecord;
     });
+
+    this.events?.emit({
+      workspaceId: workspace.id,
+      type: 'application.status_changed',
+      title: `Application marked ${status}`,
+      description: reason || `Application status updated to ${status}.`,
+      actorName: user.email,
+      entityId: updated.id,
+      entityType: 'APPLICATION',
+      metadata: { status, stage: updated.currentStage },
+    });
+
+    return updated;
   }
 
   async createApplicationNote(
@@ -599,7 +641,7 @@ export class ApplicationsService {
       throw new NotFoundException('Application not found');
     }
 
-    return this.db.applicationNote.create({
+    const note = await this.db.applicationNote.create({
       data: {
         applicationId: application.id,
         workspaceId: workspace.id,
@@ -619,6 +661,19 @@ export class ApplicationsService {
         },
       },
     });
+
+    this.events?.emit({
+      workspaceId: workspace.id,
+      type: 'application.note_added',
+      title: 'New recruiter evaluation note',
+      description: parsed.data.content.slice(0, 120),
+      actorName: note.author?.profile?.displayName || user.email,
+      entityId: application.id,
+      entityType: 'APPLICATION',
+      metadata: { noteId: note.id },
+    });
+
+    return note;
   }
 
   async getApplicationNotes(user: AuthUser, workspaceSlug: string, applicationId: string) {

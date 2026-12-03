@@ -5,6 +5,10 @@ import Link from 'next/link';
 import { Button, Card, Badge, Textarea } from '@executive-match/ui';
 import type { ApplicationData } from '@/lib/api';
 import {
+  WorkspaceActivityFeed,
+  applyWorkspaceEventToApplications,
+} from './workspace-activity-feed';
+import {
   ArrowLeft,
   ExternalLink,
   Search,
@@ -237,15 +241,23 @@ export function AtsPipelineBoard({
           </p>
         </div>
 
-        <div className="relative">
-          <Search className="w-3.5 h-3.5 text-muted-foreground absolute left-3 top-1/2 -translate-y-1/2" />
-          <input
-            type="text"
-            placeholder="Search candidate name, skill, email..."
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            className="pl-9 pr-3 py-1.5 text-xs rounded-lg border border-border bg-background text-foreground w-64 focus:outline-none focus:ring-1 focus:ring-primary shadow-xs"
+        <div className="flex flex-wrap items-center gap-2.5">
+          <WorkspaceActivityFeed
+            workspaceSlug={workspaceSlug}
+            onEvent={(ev) => {
+              setApplications((prev) => applyWorkspaceEventToApplications(prev, ev));
+            }}
           />
+          <div className="relative">
+            <Search className="w-3.5 h-3.5 text-muted-foreground absolute left-3 top-1/2 -translate-y-1/2" />
+            <input
+              type="text"
+              placeholder="Search candidate name, skill, email..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="pl-9 pr-3 py-1.5 text-xs rounded-lg border border-border bg-background text-foreground w-64 focus:outline-none focus:ring-1 focus:ring-primary shadow-xs"
+            />
+          </div>
         </div>
       </div>
 
