@@ -14,6 +14,7 @@ COPY workers/processing ./workers/processing
 RUN pnpm install --frozen-lockfile
 RUN pnpm db:generate
 RUN pnpm --filter @executive-match/api build
+RUN find node_modules -name "libquery_engine-*.so.node" -exec cp {} apps/api/dist/ \; -exec cp {} apps/api/ \;
 
 FROM node:22-alpine AS runner
 WORKDIR /app
@@ -21,8 +22,8 @@ ENV NODE_ENV=production
 ENV PORT=4000
 ENV API_PORT=4000
 
-# Install curl for container health check
-RUN apk add --no-cache curl
+# Install curl for container health check and openssl for Prisma Query Engine
+RUN apk add --no-cache curl openssl
 
 RUN addgroup --system --gid 1001 nodejs
 RUN adduser --system --uid 1001 nestjs
@@ -31,6 +32,7 @@ COPY --from=builder /app/node_modules ./node_modules
 COPY --from=builder /app/packages ./packages
 COPY --from=builder /app/apps/api/node_modules ./apps/api/node_modules
 COPY --from=builder /app/apps/api/dist ./apps/api/dist
+COPY --from=builder /app/apps/api/libquery_engine-*.so.node ./apps/api/
 COPY --from=builder /app/apps/api/package.json ./apps/api/package.json
 
 USER nestjs
