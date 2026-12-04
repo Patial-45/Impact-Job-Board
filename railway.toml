@@ -1,19 +1,19 @@
 # ==============================================================================
 # Executive Match — Railway Cloud Deployment Blueprint
-# Multi-service configuration: NestJS REST API + BullMQ Background Worker
+# Uses hardened multi-stage Dockerfile.api (bypassing Nixpacks Corepack issues)
 # ==============================================================================
 
 [build]
-builder = "NIXPACKS"
-buildCommand = "pnpm install --frozen-lockfile && pnpm db:generate && pnpm --filter @executive-match/api build && pnpm --filter @executive-match/processing build"
+builder = "DOCKERFILE"
+dockerfilePath = "Dockerfile.api"
 
 [deploy]
-startCommand = "pnpm --filter @executive-match/api start:prod"
+startCommand = "node apps/api/dist/main.js"
 healthcheckPath = "/api/v1/health/ready"
 healthcheckTimeout = 100
 restartPolicyType = "ON_FAILURE"
 restartPolicyMaxRetries = 10
 
-# Railway Worker Service Deployment Override
-# When provisioning a separate worker service in Railway dashboard, set startCommand to:
-# pnpm --filter @executive-match/processing start
+# Railway Worker Service Deployment Override:
+# When deploying a separate worker service, set Dockerfile Path to Dockerfile.worker
+# and Start Command to: pnpm --filter @executive-match/processing start
