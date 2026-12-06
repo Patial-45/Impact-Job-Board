@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
+import { motion, AnimatePresence } from 'framer-motion';
 import {
   Mail,
   Lock,
@@ -81,8 +82,8 @@ export function AuthForm({ mode }: { mode: 'login' | 'register' }) {
       <form className="auth-form space-y-4" onSubmit={submit}>
         {mode === 'register' && (
           <div className="space-y-1.5">
-            <label className="text-xs font-bold text-gray-700 flex items-center gap-1.5">
-              <User className="w-3.5 h-3.5 text-emerald-700" />
+            <label className="text-xs font-semibold text-[#432f35] flex items-center gap-1.5">
+              <User className="w-3.5 h-3.5 text-[#6d1b30]" />
               <span>Full Name</span>
             </label>
             <Input
@@ -97,8 +98,8 @@ export function AuthForm({ mode }: { mode: 'login' | 'register' }) {
         )}
 
         <div className="space-y-1.5">
-          <label className="text-xs font-bold text-gray-700 flex items-center gap-1.5">
-            <Mail className="w-3.5 h-3.5 text-emerald-700" />
+          <label className="text-xs font-semibold text-[#432f35] flex items-center gap-1.5">
+            <Mail className="w-3.5 h-3.5 text-[#6d1b30]" />
             <span>Email Address</span>
           </label>
           <Input
@@ -113,15 +114,15 @@ export function AuthForm({ mode }: { mode: 'login' | 'register' }) {
         </div>
 
         <div className="space-y-1.5">
-          <div className="flex items-center justify-between">
-            <label className="text-xs font-bold text-gray-700 flex items-center gap-1.5">
-              <Lock className="w-3.5 h-3.5 text-emerald-700" />
+          <div className="flex items-center justify-between gap-2">
+            <label className="text-xs font-semibold text-[#432f35] flex items-center gap-1.5">
+              <Lock className="w-3.5 h-3.5 text-[#6d1b30]" />
               <span>Password</span>
             </label>
             {mode === 'login' && (
               <Link
                 href="/reset-password"
-                className="text-[11px] font-semibold text-emerald-800 hover:text-emerald-950 hover:underline"
+                className="text-[11px] font-semibold text-[#6d1b30] hover:text-[#4a0f1f] hover:underline transition-colors"
               >
                 Forgot password?
               </Link>
@@ -140,33 +141,39 @@ export function AuthForm({ mode }: { mode: 'login' | 'register' }) {
             <button
               type="button"
               onClick={() => setShowPassword(!showPassword)}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-700 p-1"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-[#8d767d] hover:text-[#1b1114] p-1 transition-transform active:scale-90 cursor-pointer"
               aria-label={showPassword ? 'Hide password' : 'Show password'}
             >
               {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
             </button>
           </div>
           {mode === 'register' && (
-            <p className="text-[11px] text-gray-500 font-mono">
+            <p className="text-[11px] text-[#665157] font-mono">
               Must be at least 12 characters.
             </p>
           )}
         </div>
 
-        {error && (
-          <div
-            role="alert"
-            className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs flex items-start gap-2 shadow-xs"
-          >
-            <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
-            <span>{error}</span>
-          </div>
-        )}
+        <AnimatePresence>
+          {error && (
+            <motion.div
+              role="alert"
+              initial={{ opacity: 0, y: -6, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -4, scale: 0.98 }}
+              transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
+              className="p-3 rounded-xl bg-[#fbeeee] border border-[#e9c4c6] text-[#8b1e24] text-xs flex items-start gap-2"
+            >
+              <AlertCircle className="w-4 h-4 text-[#9e2a2b] shrink-0 mt-0.5" />
+              <span className="min-w-0 break-words">{error}</span>
+            </motion.div>
+          )}
+        </AnimatePresence>
 
         <Button
           disabled={busy}
           type="submit"
-          className="btn-3d w-full flex items-center justify-center gap-2 font-bold shadow-md"
+          className="w-full flex items-center justify-center gap-2 font-semibold bg-[#6d1b30] hover:bg-[#4a0f1f] text-[#faf7f2] rounded-xl py-3 transition-all duration-150 active:scale-[0.975] shadow-sm cursor-pointer"
         >
           {busy ? (
             <>
@@ -175,26 +182,26 @@ export function AuthForm({ mode }: { mode: 'login' | 'register' }) {
             </>
           ) : (
             <>
-              <span>{mode === 'login' ? 'Log in' : 'Create account'}</span>
+              <span>{mode === 'login' ? 'Sign in to workspace' : 'Create account'}</span>
               <ArrowRight className="w-4 h-4" />
             </>
           )}
         </Button>
       </form>
 
-      <div className="mt-6 pt-4 border-t border-gray-100 text-center text-xs text-gray-600">
+      <div className="mt-6 pt-4 border-t border-[#efe7e4] text-center text-xs text-[#665157]">
         {mode === 'login' ? (
           <div>
             <span>Don&apos;t have an account yet? </span>
-            <Link href="/register" className="font-bold text-emerald-800 hover:text-emerald-950 underline">
+            <Link href="/register" className="font-semibold text-[#6d1b30] hover:text-[#4a0f1f] underline">
               Create an account
             </Link>
           </div>
         ) : (
           <div>
             <span>Already have an account? </span>
-            <Link href="/login" className="font-bold text-emerald-800 hover:text-emerald-950 underline">
-              Log in
+            <Link href="/login" className="font-semibold text-[#6d1b30] hover:text-[#4a0f1f] underline">
+              Sign in
             </Link>
           </div>
         )}

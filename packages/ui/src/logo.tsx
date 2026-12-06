@@ -13,89 +13,50 @@ export function LogoMark({ size = 'md', className = '' }: { size?: LogoProps['si
 
   return (
     <div
-      className={`relative inline-flex items-center justify-center shrink-0 transition-transform duration-300 hover:scale-105 active:scale-95 ${className}`}
+      className={`relative inline-flex items-center justify-center shrink-0 transition-transform duration-200 ease-out hover:scale-105 active:scale-95 ${className}`}
       style={{ width: pixelSize, height: pixelSize }}
     >
       <svg
         viewBox="0 0 100 100"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className="w-full h-full drop-shadow-md"
+        className="w-full h-full drop-shadow-sm"
+        aria-hidden="true"
       >
         <defs>
-          {/* Top 3D Facet */}
-          <linearGradient id="emTopFacet" x1="50" y1="12" x2="50" y2="52" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#34d399" />
-            <stop offset="50%" stopColor="#10b981" />
-            <stop offset="100%" stopColor="#059669" />
+          <linearGradient id="emBurgundySeal" x1="12" y1="8" x2="88" y2="92" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#8B223D" />
+            <stop offset="55%" stopColor="#6D1B30" />
+            <stop offset="100%" stopColor="#3B0B18" />
           </linearGradient>
-
-          {/* Left 3D Facet */}
-          <linearGradient id="emLeftFacet" x1="16" y1="32" x2="50" y2="88" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#059669" />
-            <stop offset="60%" stopColor="#047857" />
-            <stop offset="100%" stopColor="#064e3b" />
-          </linearGradient>
-
-          {/* Right 3D Facet */}
-          <linearGradient id="emRightFacet" x1="84" y1="32" x2="50" y2="88" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#10b981" />
-            <stop offset="50%" stopColor="#065f46" />
-            <stop offset="100%" stopColor="#022c22" />
-          </linearGradient>
-
-          {/* Core Inner Node Glow */}
-          <radialGradient id="emCoreGlow" cx="50" cy="50" r="28" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#a7f3d0" stopOpacity="0.9" />
-            <stop offset="40%" stopColor="#34d399" stopOpacity="0.6" />
-            <stop offset="100%" stopColor="#10b981" stopOpacity="0" />
-          </radialGradient>
-
-          {/* 3D Specular Highlight */}
-          <linearGradient id="emHighlight" x1="50" y1="10" x2="50" y2="50" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#ffffff" stopOpacity="0.8" />
-            <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
+          <linearGradient id="emChampagneGold" x1="28" y1="22" x2="72" y2="78" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#F5E5C0" />
+            <stop offset="50%" stopColor="#D8B476" />
+            <stop offset="100%" stopColor="#B08642" />
           </linearGradient>
         </defs>
 
-        {/* Ambient shadow disc */}
-        <ellipse cx="50" cy="90" rx="32" ry="7" fill="rgba(16, 185, 129, 0.22)" filter="blur(3px)" />
-
-        {/* Isometric Hexagon Facets */}
-        {/* Top Facet */}
-        <path
-          d="M50 14 L82 32.5 L50 51 L18 32.5 Z"
-          fill="url(#emTopFacet)"
-          stroke="rgba(255, 255, 255, 0.45)"
-          strokeWidth="1.2"
+        {/* Architectural Rounded Seal */}
+        <rect x="6" y="6" width="88" height="88" rx="22" fill="url(#emBurgundySeal)" />
+        <rect
+          x="7.5"
+          y="7.5"
+          width="85"
+          height="85"
+          rx="20.5"
+          stroke="rgba(245, 229, 192, 0.28)"
+          strokeWidth="1.5"
         />
 
-        {/* Left Facet */}
+        {/* Precision Champagne-Gold Diamond & Inner Core */}
         <path
-          d="M18 32.5 L50 51 L50 87.5 L18 69 Z"
-          fill="url(#emLeftFacet)"
-          stroke="rgba(0, 0, 0, 0.15)"
-          strokeWidth="1"
+          d="M50 20L76 50L50 80L24 50L50 20Z"
+          stroke="url(#emChampagneGold)"
+          strokeWidth="4.5"
+          strokeLinejoin="round"
         />
-
-        {/* Right Facet */}
-        <path
-          d="M50 51 L82 32.5 L82 69 L50 87.5 Z"
-          fill="url(#emRightFacet)"
-          stroke="rgba(0, 0, 0, 0.25)"
-          strokeWidth="1"
-        />
-
-        {/* Floating Core Holographic Node */}
-        <circle cx="50" cy="51" r="14" fill="url(#emCoreGlow)" />
-        <circle cx="50" cy="51" r="5.5" fill="#ffffff" filter="drop-shadow(0 0 4px #34d399)" />
-
-        {/* Top Edge Specular Shimmer */}
-        <path
-          d="M50 15 L80 32 L50 49 L20 32 Z"
-          fill="url(#emHighlight)"
-          style={{ mixBlendMode: 'overlay' }}
-        />
+        <path d="M38 50L50 36L62 50L50 64L38 50Z" fill="url(#emChampagneGold)" />
+        <circle cx="50" cy="50" r="4.5" fill="#3B0B18" />
       </svg>
     </div>
   );
@@ -112,15 +73,12 @@ export function Logo({ size = 'md', showText = true, className = '' }: LogoProps
           : 'text-2xl';
 
   return (
-    <div className={`inline-flex items-center gap-2.5 font-display select-none ${className}`}>
+    <div className={`inline-flex items-center gap-2.5 select-none min-w-0 ${className}`}>
       <LogoMark size={size} />
       {showText && (
-        <span className={`font-bold tracking-tight text-foreground flex items-center ${textClass}`}>
+        <span className={`font-semibold tracking-tight text-[#1b1114] flex items-baseline whitespace-nowrap ${textClass}`}>
           <span>Executive</span>
-          <span className="bg-gradient-to-r from-emerald-600 to-teal-500 bg-clip-text text-transparent ml-1 font-black">
-            Match
-          </span>
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 ml-1 inline-block animate-pulse shadow-xs" />
+          <span className="text-[#6d1b30] ml-1 font-extrabold">Match</span>
         </span>
       )}
     </div>

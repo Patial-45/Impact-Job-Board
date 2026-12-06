@@ -1,10 +1,12 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { Logo } from '@executive-match/ui';
+import { ScrollProgressBar } from '@/components/motion-primitives';
 
 export default function PublicLayout({ children }: { children: ReactNode }) {
   return (
     <>
+      <ScrollProgressBar />
       <header className="site-header">
         <div className="container site-header-inner">
           <Link href="/" aria-label="Executive Match Home" className="transition-transform hover:opacity-95">

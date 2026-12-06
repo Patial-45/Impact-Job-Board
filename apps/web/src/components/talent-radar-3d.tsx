@@ -107,7 +107,7 @@ export function TalentRadar3D({
         <div>
           <div className="flex items-center gap-2">
             <h3 className="text-base font-bold text-foreground flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-emerald-500" />
+              <Sparkles className="w-4 h-4 text-rose-500" />
               Executive Competency Radar
             </h3>
             <Badge variant="success" className="text-xs">
@@ -210,8 +210,8 @@ export function TalentRadar3D({
               animate={{ scale: 1, opacity: 0.85 }}
               transition={{ type: 'spring', stiffness: 260, damping: 20 }}
               style={{ transformOrigin: `${center}px ${center}px` }}
-              fill="rgba(16, 185, 129, 0.2)"
-              stroke="#10b981"
+              fill="rgba(109, 27, 48, 0.2)"
+              stroke="#6d1b30"
               strokeWidth="2.5"
             />
 
@@ -226,7 +226,7 @@ export function TalentRadar3D({
                     cx={x}
                     cy={y}
                     r={isSelected ? 6 : 4}
-                    className="cursor-pointer fill-emerald-500 stroke-background stroke-2 shadow-sm"
+                    className="cursor-pointer fill-rose-500 stroke-background stroke-2 shadow-sm"
                     whileHover={{ scale: 1.6 }}
                     onMouseEnter={() => setHoveredAxis(c)}
                   />
@@ -268,7 +268,7 @@ export function TalentRadar3D({
               <h4 className="text-base font-bold text-foreground">
                 {hoveredAxis ? hoveredAxis.label : competencies[0]?.label}
               </h4>
-              <span className="text-xl font-black text-emerald-600 dark:text-emerald-400">
+              <span className="text-xl font-black text-rose-600 dark:text-rose-400">
                 {hoveredAxis ? hoveredAxis.value : competencies[0]?.value}%
               </span>
             </div>
@@ -302,7 +302,7 @@ export function TalentRadar3D({
                   }`}
                 >
                   <span className="truncate pr-1">{c.label}</span>
-                  <span className="font-mono text-[11px] text-emerald-500 font-bold shrink-0">
+                  <span className="font-mono text-[11px] text-rose-500 font-bold shrink-0">
                     {c.value}%
                   </span>
                 </button>
@@ -316,7 +316,7 @@ export function TalentRadar3D({
       <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-border text-xs text-muted-foreground">
         <div className="flex items-center gap-4">
           <div className="flex items-center gap-1.5">
-            <span className="w-3 h-3 rounded-full bg-emerald-500 inline-block" />
+            <span className="w-3 h-3 rounded-full bg-rose-500 inline-block" />
             <span className="text-foreground font-medium">Candidate Profile</span>
           </div>
           {showBenchmark && (
@@ -327,7 +327,7 @@ export function TalentRadar3D({
           )}
         </div>
         <span className="flex items-center gap-1">
-          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
+          <CheckCircle2 className="w-3.5 h-3.5 text-rose-500" />
           <span>Calibrated against 1536-dimensional embeddings</span>
         </span>
       </div>

@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-06 (Part 2) — Burgundy & Champagne Gold Redesign, New Logo/Favicon, Scroll Motion & Auth Overhaul
+
+- New Brand Logo & Favicon (`packages/ui/src/logo.tsx`, `apps/web/src/app/icon.svg`):
+  - Designed an architectural Burgundy seal (`#8B223D` → `#3B0B18`) with a precision Champagne Gold (`#D8B476`) diamond monogram and matching Next.js App Router SVG favicon.
+- Burgundy + Champagne Ivory Design System (`apps/web/src/app/globals.css`, `apps/web/src/app/layout.tsx`):
+  - Re-themed CSS custom properties (`--bg: #faf7f2`, `--ink: #1b1114`, `--accent: #6d1b30`, `--accent-dark: #4a0f1f`, `--accent-gold: #b88b4a`), added horizontal overflow clipping and word-wrapping guards, and self-hosted `.woff2` fonts via `next/font/local`.
+- Smooth Scroll & Click Motion Primitives (`apps/web/src/components/motion-primitives.tsx`, `apps/web/src/app/(public)/layout.tsx`):
+  - Added `ScrollProgressBar`, `ScrollReveal`, `StaggerGroup`, and `StaggerItem` with `useReducedMotion()` support and `EDITORIAL_EASE` (`[0.23, 1, 0.32, 1]`).
+- Full Public & Auth UI Redesign (`login/page.tsx`, `register/page.tsx`, `auth-form.tsx`, `interactive-hero-3d.tsx`, `editorial-showcase.tsx`, `talent-radar-3d.tsx`, `(public)/page.tsx`):
+  - Rebuilt Login and Register pages with deep Burgundy showcase panels, staggered proof badges, animated error alerts, and tactile button feedback.
+  - Re-themed Hero 3D Dossier, Interactive Workbench, Competency Radar, and Landing Page to Burgundy + Champagne Gold.
+
 ## 2026-12-06 — Editorial UI Redesign, Interactive Workbench & Motion Physics
 
 - Editorial Typography & Surface Tokens (`apps/web/src/app/layout.tsx`, `apps/web/src/app/globals.css`):

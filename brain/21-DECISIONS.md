@@ -387,3 +387,15 @@ Reasoning: Replacing static marketing blocks with an interactive 4-tab `Editoria
 Alternatives: Keeping static feature grids and generic sans-serif display headings (rejected as visually indistinguishable from standard AI-generated templates).
 
 Consequence: Public routes now carry a cohesive, bespoke editorial identity with deterministic, unit-tested client state helpers (`editorial-showcase.test.ts`) and zero runtime regressions across protected workspace or candidate portals.
+
+## ADR-034 — Burgundy & Champagne Gold Brand Identity, Architectural Seal Logo, SVG Favicon & Scroll-Reveal Motion System
+
+Decision: Re-theme the Executive Match design system around a Burgundy (`#6d1b30` / `#4a0f1f`), Champagne Gold (`#b88b4a` / `#e3c389`), and Warm Ivory (`#faf7f2`) palette, introduce an all-new architectural Burgundy + Champagne Gold `LogoMark` & `Logo` (`packages/ui/src/logo.tsx`) with a matching `apps/web/src/app/icon.svg` favicon, add reusable scroll-reveal and scroll-progress primitives (`apps/web/src/components/motion-primitives.tsx`), and redesign `/login`, `/register`, `AuthForm`, `InteractiveHero3D`, `EditorialShowcase`, `TalentRadar3D`, and `/` with smooth load/scroll/click physics and overflow guards.
+
+Context: Following the initial editorial layout overhaul, the brand needed a distinctive, cohesive color identity (replacing emerald tones with Burgundy + Champagne Gold), a custom geometric emblem + browser favicon, and consistent scroll-triggered and tactile animations across authentication and discovery flows.
+
+Reasoning: Centralizing the palette in CSS custom properties (`globals.css`), using `next/font/local` `.woff2` assets for deterministic Turbopack builds, and encapsulating `framer-motion` `whileInView` + `useReducedMotion()` inside `motion-primitives.tsx` delivers smooth hardware-accelerated motion with zero layout shift or text overflow across all viewports.
+
+Alternatives: Retaining emerald SaaS colors or relying on ungrouped ad-hoc animations per component.
+
+Consequence: Every public, authentication, and workspace surface shares a unified Burgundy & Champagne editorial identity with verified accessibility (`prefers-reduced-motion`) and clean Vercel Turbopack builds.
