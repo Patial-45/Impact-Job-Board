@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-12-06 — Editorial UI Redesign, Interactive Workbench & Motion Physics
+
+- Editorial Typography & Surface Tokens (`apps/web/src/app/layout.tsx`, `apps/web/src/app/globals.css`):
+  - Configured `Instrument_Serif` (normal + italic), `Manrope`, and `Geist_Mono` via Next.js font variables (`--font-serif-raw`, `--font-sans-raw`, `--font-mono-raw`), eliminating prior CSS variable shadowing.
+  - Switched public palette to warm alabaster (`#f8f7f3`), deep forest obsidian ink (`#141e1a`), single forest-emerald accent (`#1f5b46`), sticky glassmorphic header, warm footer (`#f3f1eb`), and Emil motion curves (`--ease-out`, `--ease-in-out`, `--ease-drawer`) with `prefers-reduced-motion` support.
+- Interactive Hero Dossier (`apps/web/src/components/interactive-hero-3d.tsx`):
+  - Upgraded `InteractiveHero3D` with `framer-motion` `layoutId` role selection, animated competency alignment bars, `Instrument Serif` role headings, and `tabular-nums` match readouts.
+- Interactive Product Workbench & Audience Switcher (`apps/web/src/components/editorial-showcase.tsx`, `editorial-showcase.test.ts`):
+  - Built 4-tab interactive workbench (`ATS & Live SSE` stage advancement, `AI Interview Copilot` rubric tracks, `3D Equity Modeler` 1x–10x scenarios, and `Competency Radar` embedding `<TalentRadar3D />`) plus interactive Hiring Teams / Executives toggle.
+  - Added unit tests in `apps/web/src/components/editorial-showcase.test.ts` verifying `advanceCandidateStage` and `computeCompensationBreakdown`.
+- Editorial Landing Page (`apps/web/src/app/(public)/page.tsx`):
+  - Rebuilt `/` with an editorial hero, asymmetric thesis comparison (`#product`), interactive workbench (`#matching`, `#features`, `#employers`, `#candidates`), hairline curated mandates index, and dark forest obsidian (`#111c18`) conversion band.
+
 ## 2026-12-03 (Part 4) — Live Full-Stack Smoke Verification, Complete Prisma Migration & tsup DI Fixes
 
 - Complete Database Migration (`packages/database/prisma/migrations/20261203113744_full_domain_models/migration.sql`):

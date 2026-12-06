@@ -1,38 +1,43 @@
 import type { Metadata } from 'next';
-import { Plus_Jakarta_Sans, Inter, Geist_Mono } from 'next/font/google';
+import { Instrument_Serif, Manrope, Geist_Mono } from 'next/font/google';
 import './globals.css';
 
-const plusJakartaSans = Plus_Jakarta_Sans({
+const instrumentSerif = Instrument_Serif({
   subsets: ['latin'],
-  variable: '--font-display',
+  weight: '400',
+  style: ['normal', 'italic'],
+  variable: '--font-serif-raw',
   display: 'swap',
 });
 
-const inter = Inter({
+const manrope = Manrope({
   subsets: ['latin'],
-  variable: '--font-body',
+  weight: ['400', '500', '600', '700', '800'],
+  variable: '--font-sans-raw',
   display: 'swap',
 });
 
 const geistMono = Geist_Mono({
   subsets: ['latin'],
-  variable: '--font-mono',
+  variable: '--font-mono-raw',
   display: 'swap',
 });
 
 export const metadata: Metadata = {
   title: { default: 'Executive Match', template: '%s | Executive Match' },
-  description: 'Next-generation executive talent acquisition, AI semantic matching & hiring intelligence.',
+  description:
+    'Evidence-driven executive talent acquisition, structured ATS workflows, and transparent hiring intelligence.',
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html
       lang="en"
-      className={`${plusJakartaSans.variable} ${inter.variable} ${geistMono.variable}`}
+      className={`${instrumentSerif.variable} ${manrope.variable} ${geistMono.variable}`}
     >
-      <body>{children}</body>
+      <body className="antialiased selection:bg-emerald-900/15 selection:text-emerald-950">
+        {children}
+      </body>
     </html>
   );
 }
-

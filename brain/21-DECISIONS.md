@@ -375,3 +375,15 @@ Reasoning: Automatically resolving `SameSite=None; Secure` when `NODE_ENV=produc
 Alternatives: Hardcoding `SameSite=None` in local development (rejected by non-HTTPS `localhost`); forcing a reverse proxy in front of every staging deployment.
 
 Consequence: Both split-domain (`*.vercel.app` ↔ `*.up.railway.app`) and shared-subdomain (`executivematch.com` ↔ `api.executivematch.com`) production rollouts handle `HttpOnly` sessions, rate-limit IPs, and SSE streams out of the box, verifiable in one step via `pnpm smoke:preflight` and `pnpm smoke:check`.
+
+## ADR-033 — Editorial Precision UI Redesign, Instrument Serif Pairing & Interactive Workbench
+
+Decision: Overhaul the public-facing web experience (`apps/web/src/app/layout.tsx`, `globals.css`, `interactive-hero-3d.tsx`, `editorial-showcase.tsx`, and `(public)/page.tsx`) around an editorial-grade design system combining `Instrument Serif` (weight 400 + italic accents) for display titles, `Manrope` (400–800) for UI/body copy, and `Geist Mono` (`tabular-nums`) for quantitative alignment readouts, paired with warm alabaster surfaces (`#f8f7f3`), forest obsidian ink (`#141e1a`), a single emerald accent (`#1f5b46`), and Emil-style GPU motion physics (`cubic-bezier(0.23, 1, 0.32, 1)` + `framer-motion` `layoutId` shared-element transitions).
+
+Context: The previous public landing page used generic SaaS gradient text, pulsing status badges, static mockup pills, and dense stacked sections that diluted Executive Match's positioning as a precision leadership search platform.
+
+Reasoning: Replacing static marketing blocks with an interactive 4-tab `EditorialShowcase` workbench (live ATS stage advancement, structured AI Interview Copilot tracks, interactive 1x/3x/5x/10x equity modeling, and the 3D `TalentRadar3D` visualization) alongside an interactive Hiring Team / Executive audience switcher lets visitors test the product's actual depth directly on `/` while keeping the DOM clean, scannable, and compliant with `prefers-reduced-motion`.
+
+Alternatives: Keeping static feature grids and generic sans-serif display headings (rejected as visually indistinguishable from standard AI-generated templates).
+
+Consequence: Public routes now carry a cohesive, bespoke editorial identity with deterministic, unit-tested client state helpers (`editorial-showcase.test.ts`) and zero runtime regressions across protected workspace or candidate portals.

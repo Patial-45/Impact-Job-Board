@@ -2,16 +2,14 @@
 
 import React, { useState, useRef, useCallback } from 'react';
 import Link from 'next/link';
+import { motion, AnimatePresence } from 'framer-motion';
 import {
-  Sparkles,
-  BrainCircuit,
   CheckCircle2,
   ShieldCheck,
-  Layers,
   Briefcase,
   ChevronRight,
-  TrendingUp,
   Cpu,
+  SlidersHorizontal,
 } from 'lucide-react';
 import { LogoMark } from '@executive-match/ui';
 
@@ -100,199 +98,198 @@ export function InteractiveHero3D() {
   }, []);
 
   return (
-    <div className="relative w-full max-w-[580px] mx-auto select-none perspective-[1200px]">
-      {/* Ambient Radial Background Glow */}
+    <div className="relative w-full max-w-[560px] mx-auto select-none perspective-[1200px]">
+      {/* Subtle Paper Elevation Shadow */}
       <div
-        className="absolute -inset-4 rounded-3xl bg-gradient-to-r from-emerald-500/15 via-teal-500/10 to-emerald-600/15 blur-2xl transition-opacity duration-700 pointer-events-none"
-        style={{ opacity: isHovered ? 0.9 : 0.55 }}
-      />
-
-      {/* Main 3D Card Container */}
-      <div
+        className="relative rounded-2xl bg-[#fefdfb]/95 backdrop-blur-md border border-[#e2dfd7] transition-transform duration-200 ease-out overflow-hidden"
         ref={cardRef}
         onMouseEnter={() => setIsHovered(true)}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
-        className="relative rounded-2xl bg-white/90 backdrop-blur-xl border border-white/60 shadow-2xl transition-transform duration-200 ease-out"
         style={{
-          transform: `perspective(1000px) rotateX(${mouseOffset.y}deg) rotateY(${mouseOffset.x}deg) translateZ(${isHovered ? 8 : 0}px)`,
+          transform: `perspective(1100px) rotateX(${mouseOffset.y * 0.65}deg) rotateY(${mouseOffset.x * 0.65}deg) translateZ(${isHovered ? 6 : 0}px)`,
           transformStyle: 'preserve-3d',
           boxShadow: isHovered
-            ? '0 24px 48px -12px rgba(24, 45, 36, 0.18), 0 0 32px -4px rgba(49, 95, 77, 0.2), inset 0 1px 0 rgba(255, 255, 255, 1)'
-            : '0 16px 36px -8px rgba(18, 30, 26, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.95)',
+            ? '0 28px 56px -14px rgba(20, 30, 26, 0.14), 0 4px 12px -2px rgba(20, 30, 26, 0.05), inset 0 1px 0 rgba(255, 255, 255, 1)'
+            : '0 18px 40px -12px rgba(20, 30, 26, 0.08), 0 2px 6px -1px rgba(20, 30, 26, 0.04), inset 0 1px 0 rgba(255, 255, 255, 1)',
         }}
       >
-        {/* Top Floating Badge Bar */}
-        <div className="p-5 pb-3 border-b border-gray-100/80 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5">
-            <div className="p-1.5 rounded-lg bg-emerald-50 border border-emerald-200/60 shadow-sm">
+        {/* Top Calibration Header */}
+        <div className="px-5 py-4 border-b border-[#ebe8e1] flex items-center justify-between gap-3 bg-[#f8f7f3]/70">
+          <div className="flex items-center gap-3">
+            <div className="p-1.5 rounded-lg bg-[#fefdfb] border border-[#e2dfd7]">
               <LogoMark size="sm" />
             </div>
             <div>
-              <div className="flex items-center gap-1.5 text-xs font-bold text-gray-900 tracking-tight">
-                <BrainCircuit className="w-3.5 h-3.5 text-emerald-600" />
-                EXECUTIVE MATCH ENGINE
+              <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.09em] text-[#141e1a]">
+                <SlidersHorizontal className="w-3.5 h-3.5 text-[#1f5b46]" />
+                Match Evidence Dossier
               </div>
-              <div className="text-[11px] text-gray-500 flex items-center gap-1 font-mono">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                Live Hybrid Evaluation (v2.4)
+              <div className="text-[11px] text-[#6a7771] flex items-center gap-1.5 font-mono">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#1f5b46]" />
+                Hybrid Evaluation · v2.4
               </div>
             </div>
           </div>
 
-          {/* Dynamic Match Score Meter */}
-          <div className="flex items-center gap-2 bg-emerald-50/80 border border-emerald-200/70 px-3 py-1.5 rounded-xl shadow-inner">
+          {/* Tabular Match Score Readout */}
+          <div className="flex items-center gap-2.5 bg-[#fefdfb] border border-[#d9e5df] px-3 py-1.5 rounded-xl">
             <div className="text-right">
-              <div className="text-[10px] uppercase font-bold tracking-wider text-emerald-800">Match Evidence</div>
-              <div className="text-base font-extrabold text-emerald-700 tracking-tight leading-none">
-                {selectedRole.matchScore}%
+              <div className="text-[9px] uppercase font-semibold tracking-[0.12em] text-[#4c5b54]">
+                Fit Index
               </div>
-            </div>
-            <div className="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold text-xs shadow-md">
-              <Sparkles className="w-4 h-4 text-emerald-100" />
+              <motion.div
+                key={selectedRole.id}
+                initial={{ opacity: 0, y: 4 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.25, ease: [0.23, 1, 0.32, 1] }}
+                className="text-lg font-mono font-bold text-[#1f5b46] tabular-nums leading-none mt-0.5"
+              >
+                {selectedRole.matchScore}%
+              </motion.div>
             </div>
           </div>
         </div>
 
-        {/* Interactive Role Selector Pills */}
-        <div className="px-5 pt-3 pb-2">
-          <div className="text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-2 flex items-center justify-between">
-            <span>Select Target Requisition</span>
-            <span className="text-emerald-700 font-semibold lowercase">click to preview evidence</span>
+        {/* Interactive Role Switcher with Framer Motion layoutId */}
+        <div className="px-5 pt-4 pb-3">
+          <div className="text-[10px] font-semibold text-[#6a7771] uppercase tracking-[0.11em] mb-2 flex items-center justify-between">
+            <span>Target Requisition</span>
+            <span className="text-[#1f5b46] font-medium normal-case tracking-normal">
+              Select to inspect calibration
+            </span>
           </div>
-          <div className="grid grid-cols-3 gap-2">
+          <div className="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-[#f3f1eb] border border-[#e6e3da]">
             {DEMO_ROLES.map((role) => {
               const active = role.id === selectedRole.id;
               return (
                 <button
                   key={role.id}
+                  type="button"
                   onClick={() => setSelectedRole(role)}
-                  className={`text-left p-2.5 rounded-xl border transition-all duration-150 relative overflow-hidden group ${
-                    active
-                      ? 'bg-emerald-800 text-white border-emerald-900 shadow-md translate-y-[-1px]'
-                      : 'bg-gray-50/80 text-gray-700 border-gray-200/80 hover:bg-emerald-50/50 hover:border-emerald-300'
+                  className={`relative text-left px-2.5 py-2 rounded-lg transition-transform duration-150 active:scale-[0.975] cursor-pointer ${
+                    active ? 'text-[#fefdfb]' : 'text-[#4c5b54] hover:text-[#141e1a]'
                   }`}
-                  style={{
-                    transform: active ? 'scale(1.02)' : 'scale(1)',
-                  }}
                 >
-                  <div className="text-[11px] font-bold truncate leading-tight">{role.title}</div>
+                  {active && (
+                    <motion.div
+                      layoutId="hero-role-active-bg"
+                      transition={{ duration: 0.28, ease: [0.23, 1, 0.32, 1] }}
+                      className="absolute inset-0 rounded-lg bg-[#141e1a] shadow-sm"
+                    />
+                  )}
+                  <div className="relative z-10 text-[11px] font-semibold truncate leading-tight">
+                    {role.title}
+                  </div>
                   <div
-                    className={`text-[10px] mt-0.5 truncate ${
-                      active ? 'text-emerald-200' : 'text-gray-500'
+                    className={`relative z-10 text-[10px] font-mono tabular-nums mt-0.5 truncate ${
+                      active ? 'text-[#b7d6c8]' : 'text-[#73817a]'
                     }`}
                   >
                     {role.matchScore}% Match
                   </div>
-                  {active && (
-                    <div className="absolute top-1 right-1 w-1.5 h-1.5 rounded-full bg-emerald-300" />
-                  )}
                 </button>
               );
             })}
           </div>
         </div>
 
-        {/* Selected Role Meta Header */}
-        <div className="px-5 py-3 bg-gradient-to-r from-gray-50/60 to-emerald-50/30 border-y border-gray-100/90 flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <div className="font-bold text-sm text-gray-900 flex items-center gap-1.5">
-              <Briefcase className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
-              {selectedRole.title}
-              <span className="text-gray-400 font-normal">·</span>
-              <span className="text-gray-600 text-xs font-normal">{selectedRole.company}</span>
-            </div>
-            <div className="text-xs text-gray-500 mt-0.5 font-mono">
-              {selectedRole.salary} · {selectedRole.location}
-            </div>
-          </div>
-          <div className="flex flex-wrap gap-1">
-            {selectedRole.tags.slice(0, 3).map((tag) => (
-              <span
-                key={tag}
-                className="text-[10px] font-semibold bg-white border border-gray-200 text-gray-700 px-2 py-0.5 rounded-md shadow-2xs"
-              >
-                {tag}
-              </span>
-            ))}
-          </div>
-        </div>
-
-        {/* Evidence Breakdown Alignment Bars */}
-        <div className="p-5 space-y-3">
-          <div className="flex items-center justify-between text-xs font-bold text-gray-800">
-            <span className="flex items-center gap-1.5">
-              <Cpu className="w-3.5 h-3.5 text-emerald-700" />
-              Explainable Competency Alignment
-            </span>
-            <span className="text-[11px] font-mono text-emerald-700 font-semibold">
-              Deterministic + Semantic Cosine
-            </span>
-          </div>
-
-          <div className="space-y-2.5">
-            {selectedRole.evidence.map((item, idx) => (
-              <div key={idx} className="bg-gray-50/70 p-2.5 rounded-xl border border-gray-100">
-                <div className="flex justify-between items-center text-xs mb-1">
-                  <span className="font-semibold text-gray-800 flex items-center gap-1.5">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                    {item.category}
-                  </span>
-                  <span className="font-mono font-bold text-emerald-700">{item.percentage}%</span>
+        {/* Selected Role Editorial Header */}
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={selectedRole.id}
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -4 }}
+            transition={{ duration: 0.24, ease: [0.23, 1, 0.32, 1] }}
+          >
+            <div className="px-5 py-3.5 bg-[#f8f7f3]/60 border-y border-[#ebe8e1] flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <div className="font-serif-display text-2xl text-[#141e1a] leading-none tracking-[-0.02em]">
+                  {selectedRole.title}
                 </div>
-                {/* Visual Progress Bar */}
-                <div className="w-full bg-gray-200/70 h-2 rounded-full overflow-hidden">
-                  <div
-                    className="h-full bg-gradient-to-r from-emerald-600 to-teal-500 rounded-full transition-all duration-500 ease-out"
-                    style={{ width: `${item.percentage}%` }}
-                  />
+                <div className="text-xs text-[#4c5b54] mt-1.5 flex items-center gap-1.5">
+                  <Briefcase className="w-3.5 h-3.5 text-[#1f5b46] shrink-0" />
+                  <span className="font-medium text-[#141e1a]">{selectedRole.company}</span>
+                  <span className="text-[#a0aba6]">·</span>
+                  <span className="font-mono text-[11px] tabular-nums">{selectedRole.salary}</span>
                 </div>
-                <div className="text-[11px] text-gray-500 mt-1 leading-snug">{item.highlight}</div>
               </div>
-            ))}
-          </div>
-        </div>
+              <div className="flex flex-wrap gap-1.5">
+                {selectedRole.tags.slice(0, 3).map((tag) => (
+                  <span
+                    key={tag}
+                    className="text-[10px] font-medium bg-[#fefdfb] border border-[#e2dfd7] text-[#35443d] px-2 py-0.5 rounded-full"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            {/* Evidence Breakdown Alignment Bars */}
+            <div className="p-5 space-y-3">
+              <div className="flex items-center justify-between text-[11px] font-semibold text-[#141e1a]">
+                <span className="flex items-center gap-1.5 uppercase tracking-[0.06em]">
+                  <Cpu className="w-3.5 h-3.5 text-[#1f5b46]" />
+                  Competency Alignment
+                </span>
+                <span className="text-[10px] font-mono text-[#6a7771]">
+                  Deterministic + Semantic
+                </span>
+              </div>
+
+              <div className="space-y-2.5">
+                {selectedRole.evidence.map((item, idx) => (
+                  <div
+                    key={item.category}
+                    className="bg-[#f8f7f3]/75 p-3 rounded-xl border border-[#ebe8e1]"
+                  >
+                    <div className="flex justify-between items-center text-xs mb-1.5">
+                      <span className="font-semibold text-[#141e1a] flex items-center gap-1.5">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#1f5b46] shrink-0" />
+                        {item.category}
+                      </span>
+                      <span className="font-mono font-semibold text-[#1f5b46] tabular-nums">
+                        {item.percentage}%
+                      </span>
+                    </div>
+                    <div className="w-full bg-[#e6e3da] h-1.5 rounded-full overflow-hidden">
+                      <motion.div
+                        initial={{ width: 0 }}
+                        animate={{ width: `${item.percentage}%` }}
+                        transition={{
+                          duration: 0.45,
+                          delay: idx * 0.06,
+                          ease: [0.23, 1, 0.32, 1],
+                        }}
+                        className="h-full bg-[#1f5b46] rounded-full"
+                      />
+                    </div>
+                    <div className="text-[11px] text-[#55635c] mt-1.5 leading-snug">
+                      {item.highlight}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </motion.div>
+        </AnimatePresence>
 
         {/* Bottom Interactive Proof Bar */}
-        <div className="p-4 px-5 bg-gray-50/90 rounded-b-2xl border-t border-gray-200/70 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2 text-xs text-gray-600 font-medium">
-            <ShieldCheck className="w-4 h-4 text-emerald-700 shrink-0" />
-            <span>Cryptographic workspace isolation & explainable audit log</span>
+        <div className="px-5 py-3.5 bg-[#f8f7f3] border-t border-[#ebe8e1] flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2 text-[11px] text-[#4c5b54] font-medium">
+            <ShieldCheck className="w-4 h-4 text-[#1f5b46] shrink-0" />
+            <span>Tenant-isolated scoring &amp; audit trail</span>
           </div>
           <Link
             href="/jobs"
-            className="inline-flex items-center gap-1 text-xs font-bold text-emerald-800 hover:text-emerald-950 transition-colors group shrink-0"
+            className="inline-flex items-center gap-1 text-xs font-semibold text-[#1f5b46] hover:text-[#141e1a] transition-colors group shrink-0"
           >
             <span>Explore Roles</span>
-            <ChevronRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+            <ChevronRight className="w-3.5 h-3.5 transition-transform duration-150 group-hover:translate-x-0.5" />
           </Link>
         </div>
-      </div>
-
-      {/* Floating 3D Accent Pill 1 (Top Left) */}
-      <div
-        className="hidden sm:flex absolute -top-4 -left-6 bg-white/95 backdrop-blur-md border border-white/80 shadow-lg rounded-xl px-3 py-2 items-center gap-2 text-xs font-bold text-gray-800 transition-transform duration-300"
-        style={{
-          transform: `translate3d(${mouseOffset.x * -1.5}px, ${mouseOffset.y * -1.5}px, 30px)`,
-        }}
-      >
-        <div className="w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
-        <TrendingUp className="w-3.5 h-3.5 text-emerald-600" />
-        <span>Evidence-Driven Recruitment</span>
-      </div>
-
-      {/* Floating 3D Accent Pill 2 (Bottom Right) */}
-      <div
-        className="hidden sm:flex absolute -bottom-5 -right-6 bg-white/95 backdrop-blur-md border border-white/80 shadow-xl rounded-xl px-3.5 py-2 items-center gap-2 text-xs font-bold text-gray-800 transition-transform duration-300"
-        style={{
-          transform: `translate3d(${mouseOffset.x * 2}px, ${mouseOffset.y * 2}px, 40px)`,
-        }}
-      >
-        <Layers className="w-4 h-4 text-emerald-600" />
-        <span>ATS Kanban + Semantic Search</span>
-        <span className="text-[10px] bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded font-mono font-bold">
-          LIVE
-        </span>
       </div>
     </div>
   );
