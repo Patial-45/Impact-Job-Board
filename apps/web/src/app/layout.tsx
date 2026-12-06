@@ -1,24 +1,28 @@
 import type { Metadata } from 'next';
-import { Instrument_Serif, Manrope, Geist_Mono } from 'next/font/google';
+import localFont from 'next/font/local';
 import './globals.css';
 
-const instrumentSerif = Instrument_Serif({
-  subsets: ['latin'],
-  weight: '400',
-  style: ['normal', 'italic'],
+const instrumentSerif = localFont({
+  src: [
+    { path: './fonts/instrument-serif-400.woff2', weight: '400', style: 'normal' },
+    { path: './fonts/instrument-serif-400-italic.woff2', weight: '400', style: 'italic' },
+  ],
   variable: '--font-serif-raw',
   display: 'swap',
 });
 
-const manrope = Manrope({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
+const manrope = localFont({
+  src: './fonts/manrope-var.woff2',
+  weight: '200 800',
+  style: 'normal',
   variable: '--font-sans-raw',
   display: 'swap',
 });
 
-const geistMono = Geist_Mono({
-  subsets: ['latin'],
+const geistMono = localFont({
+  src: './fonts/geist-mono-var.woff2',
+  weight: '100 900',
+  style: 'normal',
   variable: '--font-mono-raw',
   display: 'swap',
 });
