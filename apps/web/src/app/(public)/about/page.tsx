@@ -13,28 +13,28 @@ export default function AboutPage() {
   const principles = [
     {
       index: '01',
-      icon: <BrainCircuit className="w-5 h-5 text-[#6d1b30]" />,
+      icon: <BrainCircuit className="w-5 h-5 text-[#f5d08a]" />,
       title: 'Evidence over Algorithmic Hype',
       description:
         'We reject black-box scores that rank candidates without explanations. AI should extract and present structured evidence; people retain full ownership of every hiring decision.',
     },
     {
       index: '02',
-      icon: <ShieldCheck className="w-5 h-5 text-[#6d1b30]" />,
+      icon: <ShieldCheck className="w-5 h-5 text-[#f5d08a]" />,
       title: 'Tenant Isolation by Design',
       description:
         'Every employer workspace is isolated at the database layer. Candidate notes, pipeline stages, and requisition details are never mixed across company boundaries.',
     },
     {
       index: '03',
-      icon: <Award className="w-5 h-5 text-[#6d1b30]" />,
+      icon: <Award className="w-5 h-5 text-[#f5d08a]" />,
       title: 'Respect for Candidate Craft',
       description:
         'Resumes are often over-condensed reflections of years of craft. We structure experience, architecture scale, and growth direction so senior talent is evaluated accurately.',
     },
     {
       index: '04',
-      icon: <Code2 className="w-5 h-5 text-[#6d1b30]" />,
+      icon: <Code2 className="w-5 h-5 text-[#f5d08a]" />,
       title: 'Solo Developer Clarity',
       description:
         'Built with a disciplined modular monolith: TypeScript, Next.js, NestJS, PostgreSQL, and Prisma. Clean abstractions, strong types, and low operational overhead.',
@@ -53,21 +53,21 @@ export default function AboutPage() {
         {principles.map((p) => (
           <div
             key={p.index}
-            className="card-3d rounded-2xl p-7 bg-white/95 border border-gray-200/80 shadow-md hover:shadow-xl transition-all duration-200 group"
+            className="card-3d rounded-2xl p-7 bg-[#120d10]/95 border border-white/10 shadow-md hover:shadow-xl transition-all duration-200 group"
           >
             <div className="flex items-center justify-between mb-4">
-              <div className="w-10 h-10 rounded-xl bg-[#f7ebee] border border-[#e9d2d8] flex items-center justify-center shadow-xs group-hover:scale-105 transition-transform">
+              <div className="w-10 h-10 rounded-xl bg-[#2a141b] border border-[#9e2a47]/40 flex items-center justify-center shadow-xs group-hover:scale-105 transition-transform">
                 {p.icon}
               </div>
-              <span className="font-mono text-xs font-bold text-[#6d1b30] bg-[#f7ebee]/80 px-2.5 py-1 rounded-md border border-emerald-200/50">
+              <span className="font-mono text-xs font-bold text-[#f5d08a] bg-[#2a141b]/80 px-2.5 py-1 rounded-md border border-emerald-200/50">
                 {p.index}
               </span>
             </div>
 
-            <h3 className="font-display font-bold text-lg text-gray-900 mb-2.5 tracking-tight group-hover:text-emerald-950 transition-colors">
+            <h3 className="font-display font-bold text-lg text-white mb-2.5 tracking-tight group-hover:text-emerald-950 transition-colors">
               {p.title}
             </h3>
-            <p className="text-sm text-gray-600 leading-relaxed m-0">
+            <p className="text-sm text-[#a1a1aa] leading-relaxed m-0">
               {p.description}
             </p>
           </div>
@@ -76,7 +76,7 @@ export default function AboutPage() {
 
       {/* Callout Banner with 3D styling */}
       <div className="mt-14 p-8 rounded-2xl bg-gradient-to-r from-[#4a0f1f] to-teal-950 text-white shadow-2xl relative overflow-hidden flex flex-col md:flex-row justify-between items-center gap-6">
-        <div className="absolute top-0 right-0 -mt-10 -mr-10 w-48 h-48 bg-[#f7ebee]0/10 rounded-full blur-2xl pointer-events-none" />
+        <div className="absolute top-0 right-0 -mt-10 -mr-10 w-48 h-48 bg-[#2a141b]0/10 rounded-full blur-2xl pointer-events-none" />
 
         <div className="relative z-10">
           <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-300 mb-2">
@@ -93,7 +93,7 @@ export default function AboutPage() {
 
         <div className="relative z-10 shrink-0">
           <Link href="/register">
-            <Button size="lg" className="bg-white text-emerald-950 hover:bg-[#f7ebee] font-bold shadow-lg flex items-center gap-2">
+            <Button size="lg" className="bg-[#120d10] text-emerald-950 hover:bg-[#2a141b] font-bold shadow-lg flex items-center gap-2">
               <span>Get Started Today</span>
               <ArrowRight className="w-4 h-4" />
             </Button>

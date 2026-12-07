@@ -42,7 +42,7 @@ const TIERS: PricingTier[] = [
     description: 'For boutique agencies and early-stage companies making critical senior hires.',
     monthlyPrice: 0,
     annualPrice: 0,
-    icon: <Zap className="w-5 h-5 text-[#6d1b30]" />,
+    icon: <Zap className="w-5 h-5 text-[#f5d08a]" />,
     specs: {
       jobs: 'Up to 3 Active Jobs',
       searches: '50 Candidate Searches/mo',
@@ -93,7 +93,7 @@ const TIERS: PricingTier[] = [
     description: 'For multi-entity organizations requiring dedicated telemetry and custom governance.',
     monthlyPrice: 'Custom',
     annualPrice: 'Custom',
-    icon: <Building className="w-5 h-5 text-[#6d1b30]" />,
+    icon: <Building className="w-5 h-5 text-[#f5d08a]" />,
     specs: {
       jobs: 'Custom Job Volume',
       searches: 'Unlimited Searches',
@@ -120,13 +120,13 @@ export function PricingTable() {
     <div className="w-full">
       {/* Billing Cycle Toggle Pill */}
       <div className="flex flex-col sm:flex-row items-center justify-center gap-3 my-8">
-        <div className="inline-flex p-1 rounded-full bg-gray-100/90 border border-gray-200/80 shadow-inner">
+        <div className="inline-flex p-1 rounded-full bg-gray-100/90 border border-white/10 shadow-inner">
           <button
             onClick={() => setBillingCycle('monthly')}
             className={`px-5 py-2 rounded-full text-xs font-bold transition-all duration-150 ${
               billingCycle === 'monthly'
-                ? 'bg-white text-gray-900 shadow-sm'
-                : 'text-gray-600 hover:text-gray-900'
+                ? 'bg-[#120d10] text-white shadow-sm'
+                : 'text-[#a1a1aa] hover:text-white'
             }`}
           >
             Monthly Billing
@@ -135,12 +135,12 @@ export function PricingTable() {
             onClick={() => setBillingCycle('annual')}
             className={`px-5 py-2 rounded-full text-xs font-bold transition-all duration-150 flex items-center gap-1.5 ${
               billingCycle === 'annual'
-                ? 'bg-[#6d1b30] text-white shadow-md'
-                : 'text-gray-600 hover:text-gray-900'
+                ? 'bg-[#9e2a47] text-white shadow-md'
+                : 'text-[#a1a1aa] hover:text-white'
             }`}
           >
             <span>Annual Billing</span>
-            <span className="text-[10px] bg-[#6d1b30] text-[#e9d2d8] px-1.5 py-0.5 rounded-full font-bold">
+            <span className="text-[10px] bg-[#9e2a47] text-[#e9d2d8] px-1.5 py-0.5 rounded-full font-bold">
               Save 20%
             </span>
           </button>
@@ -163,8 +163,8 @@ export function PricingTable() {
               key={tier.id}
               className={`relative rounded-2xl flex flex-col justify-between transition-all duration-200 ${
                 tier.popular
-                  ? 'bg-white border-2 border-[#6d1b30] shadow-2xl scale-[1.03] z-10'
-                  : 'bg-white/90 border border-gray-200/90 shadow-md hover:shadow-xl hover:translate-y-[-2px]'
+                  ? 'bg-[#120d10] border-2 border-[#6d1b30] shadow-2xl scale-[1.03] z-10'
+                  : 'bg-[#120d10]/90 border border-white/10/90 shadow-md hover:shadow-xl hover:translate-y-[-2px]'
               }`}
               style={{
                 boxShadow: tier.popular
@@ -186,17 +186,17 @@ export function PricingTable() {
                   <div className="flex items-center gap-2.5">
                     <div
                       className={`w-9 h-9 rounded-xl flex items-center justify-center shadow-xs ${
-                        tier.popular ? 'bg-[#6d1b30] text-white' : 'bg-[#f7ebee] text-[#6d1b30]'
+                        tier.popular ? 'bg-[#9e2a47] text-white' : 'bg-[#2a141b] text-[#f5d08a]'
                       }`}
                     >
                       {tier.icon}
                     </div>
                     <div>
-                      <h3 className="font-display font-bold text-base text-gray-900 leading-tight">
+                      <h3 className="font-display font-bold text-base text-white leading-tight">
                         {tier.name}
                       </h3>
                       {tier.badge && (
-                        <span className="text-[10px] font-semibold text-[#6d1b30] uppercase tracking-wide">
+                        <span className="text-[10px] font-semibold text-[#f5d08a] uppercase tracking-wide">
                           {tier.badge}
                         </span>
                       )}
@@ -207,7 +207,7 @@ export function PricingTable() {
                 {/* Price Display */}
                 <div className="mt-4 mb-2">
                   <div className="flex items-baseline gap-1.5">
-                    <span className="font-display text-4xl font-extrabold text-gray-900 tracking-tight">
+                    <span className="font-display text-4xl font-extrabold text-white tracking-tight">
                       {displayPrice}
                     </span>
                     {typeof tier.monthlyPrice === 'number' && (
@@ -218,35 +218,35 @@ export function PricingTable() {
                   </div>
                 </div>
 
-                <p className="text-xs text-gray-600 leading-relaxed min-h-[38px] mb-5">
+                <p className="text-xs text-[#a1a1aa] leading-relaxed min-h-[38px] mb-5">
                   {tier.description}
                 </p>
 
                 {/* Quick Limits Bar */}
-                <div className="p-3 bg-gray-50/80 rounded-xl border border-gray-100/90 text-xs text-gray-700 space-y-1.5 font-medium">
+                <div className="p-3 bg-gray-50/80 rounded-xl border border-white/10/90 text-xs text-[#d4d4d8] space-y-1.5 font-medium">
                   <div className="flex items-center gap-2">
-                    <Bot className="w-3.5 h-3.5 text-[#6d1b30] shrink-0" />
+                    <Bot className="w-3.5 h-3.5 text-[#f5d08a] shrink-0" />
                     <span>{tier.specs.jobs}</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <Users className="w-3.5 h-3.5 text-[#6d1b30] shrink-0" />
+                    <Users className="w-3.5 h-3.5 text-[#f5d08a] shrink-0" />
                     <span>{tier.specs.members}</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <ShieldCheck className="w-3.5 h-3.5 text-[#6d1b30] shrink-0" />
+                    <ShieldCheck className="w-3.5 h-3.5 text-[#f5d08a] shrink-0" />
                     <span>{tier.specs.searches}</span>
                   </div>
                 </div>
 
                 {/* Features List */}
-                <div className="mt-6 pt-5 border-t border-gray-100">
-                  <div className="text-[11px] font-bold uppercase tracking-wider text-[#6d1b30] mb-3">
+                <div className="mt-6 pt-5 border-t border-white/10">
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-[#f5d08a] mb-3">
                     Included Capabilities
                   </div>
                   <ul className="space-y-2.5">
                     {tier.features.map((feature, i) => (
-                      <li key={i} className="flex items-start gap-2.5 text-xs text-gray-700 leading-snug">
-                        <CheckCircle2 className="w-4 h-4 text-[#6d1b30] shrink-0 mt-0.5" />
+                      <li key={i} className="flex items-start gap-2.5 text-xs text-[#d4d4d8] leading-snug">
+                        <CheckCircle2 className="w-4 h-4 text-[#f5d08a] shrink-0 mt-0.5" />
                         <span>{feature}</span>
                       </li>
                     ))}

@@ -82,8 +82,8 @@ export function AuthForm({ mode }: { mode: 'login' | 'register' }) {
       <form className="auth-form space-y-4" onSubmit={submit}>
         {mode === 'register' && (
           <div className="space-y-1.5">
-            <label className="text-xs font-semibold text-[#432f35] flex items-center gap-1.5">
-              <User className="w-3.5 h-3.5 text-[#6d1b30]" />
+            <label className="text-xs font-semibold text-[#e4e4e7] flex items-center gap-1.5">
+              <User className="w-3.5 h-3.5 text-[#f5d08a]" />
               <span>Full Name</span>
             </label>
             <Input
@@ -98,8 +98,8 @@ export function AuthForm({ mode }: { mode: 'login' | 'register' }) {
         )}
 
         <div className="space-y-1.5">
-          <label className="text-xs font-semibold text-[#432f35] flex items-center gap-1.5">
-            <Mail className="w-3.5 h-3.5 text-[#6d1b30]" />
+          <label className="text-xs font-semibold text-[#e4e4e7] flex items-center gap-1.5">
+            <Mail className="w-3.5 h-3.5 text-[#f5d08a]" />
             <span>Email Address</span>
           </label>
           <Input
@@ -115,14 +115,14 @@ export function AuthForm({ mode }: { mode: 'login' | 'register' }) {
 
         <div className="space-y-1.5">
           <div className="flex items-center justify-between gap-2">
-            <label className="text-xs font-semibold text-[#432f35] flex items-center gap-1.5">
-              <Lock className="w-3.5 h-3.5 text-[#6d1b30]" />
+            <label className="text-xs font-semibold text-[#e4e4e7] flex items-center gap-1.5">
+              <Lock className="w-3.5 h-3.5 text-[#f5d08a]" />
               <span>Password</span>
             </label>
             {mode === 'login' && (
               <Link
                 href="/reset-password"
-                className="text-[11px] font-semibold text-[#6d1b30] hover:text-[#4a0f1f] hover:underline transition-colors"
+                className="text-[11px] font-semibold text-[#f5d08a] hover:text-white hover:underline transition-colors"
               >
                 Forgot password?
               </Link>
@@ -141,14 +141,14 @@ export function AuthForm({ mode }: { mode: 'login' | 'register' }) {
             <button
               type="button"
               onClick={() => setShowPassword(!showPassword)}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-[#8d767d] hover:text-[#1b1114] p-1 transition-transform active:scale-90 cursor-pointer"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-[#a1a1aa] hover:text-white p-1 transition-transform active:scale-90 cursor-pointer"
               aria-label={showPassword ? 'Hide password' : 'Show password'}
             >
               {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
             </button>
           </div>
           {mode === 'register' && (
-            <p className="text-[11px] text-[#665157] font-mono">
+            <p className="text-[11px] text-[#d4d4d8] font-mono">
               Must be at least 12 characters.
             </p>
           )}
@@ -173,7 +173,7 @@ export function AuthForm({ mode }: { mode: 'login' | 'register' }) {
         <Button
           disabled={busy}
           type="submit"
-          className="w-full flex items-center justify-center gap-2 font-semibold bg-[#6d1b30] hover:bg-[#4a0f1f] text-[#faf7f2] rounded-xl py-3 transition-all duration-150 active:scale-[0.975] shadow-sm cursor-pointer"
+          className="w-full flex items-center justify-center gap-2 font-semibold bg-[#9e2a47] hover:bg-[#b83254] text-[#faf7f2] rounded-xl py-3 transition-all duration-150 active:scale-[0.975] shadow-sm cursor-pointer"
         >
           {busy ? (
             <>
@@ -189,18 +189,18 @@ export function AuthForm({ mode }: { mode: 'login' | 'register' }) {
         </Button>
       </form>
 
-      <div className="mt-6 pt-4 border-t border-[#efe7e4] text-center text-xs text-[#665157]">
+      <div className="mt-6 pt-4 border-t border-white/10 text-center text-xs text-[#d4d4d8]">
         {mode === 'login' ? (
           <div>
             <span>Don&apos;t have an account yet? </span>
-            <Link href="/register" className="font-semibold text-[#6d1b30] hover:text-[#4a0f1f] underline">
+            <Link href="/register" className="font-semibold text-[#f5d08a] hover:text-white underline">
               Create an account
             </Link>
           </div>
         ) : (
           <div>
             <span>Already have an account? </span>
-            <Link href="/login" className="font-semibold text-[#6d1b30] hover:text-[#4a0f1f] underline">
+            <Link href="/login" className="font-semibold text-[#f5d08a] hover:text-white underline">
               Sign in
             </Link>
           </div>

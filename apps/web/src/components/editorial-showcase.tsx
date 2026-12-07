@@ -160,23 +160,23 @@ export function EditorialShowcase() {
       <section id="matching" className="container scroll-mt-24">
         <div id="features" className="scroll-mt-24" />
         <div className="max-w-3xl mb-10 sm:mb-12">
-          <div className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.14em] text-[#6d1b30] mb-3">
-            <span className="w-5 h-px bg-[#6d1b30]" />
+          <div className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.14em] text-[#f5d08a] mb-3">
+            <span className="w-5 h-px bg-[#9e2a47]" />
             02 · Interactive Platform Workbench
           </div>
-          <h2 className="font-serif-display text-4xl sm:text-5xl text-[#1b1114] leading-[1.08] tracking-[-0.025em] text-balance">
-            Built for how executive search <em className="italic text-[#6d1b30]">actually</em> operates.
+          <h2 className="font-serif-display text-4xl sm:text-5xl text-white leading-[1.08] tracking-[-0.025em] text-balance">
+            Built for how executive search <em className="italic text-[#f5d08a]">actually</em> operates.
           </h2>
-          <p className="mt-4 text-base sm:text-lg text-[#665157] leading-relaxed max-w-2xl">
+          <p className="mt-4 text-base sm:text-lg text-[#d4d4d8] leading-relaxed max-w-2xl">
             Inspect the four core engines inside every Executive Match workspace—no slideware, no black-box
             scores. Click through live pipeline stages, structured interview rubrics, and equity scenarios.
           </p>
         </div>
 
         {/* Workbench Frame */}
-        <div className="rounded-3xl bg-[#ffffff] border border-[#e7dedb] shadow-[0_20px_50px_-16px_rgba(27,17,20,0.08)] overflow-hidden">
+        <div className="rounded-3xl bg-[#120d10] border border-white/10 shadow-[0_20px_50px_-16px_rgba(27,17,20,0.08)] overflow-hidden">
           {/* Tab Bar */}
-          <div className="px-4 sm:px-6 py-3.5 bg-[#f4eeea] border-b border-[#e7dedb] flex flex-wrap items-center justify-between gap-3">
+          <div className="px-4 sm:px-6 py-3.5 bg-[#191216] border-b border-white/10 flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Platform capabilities">
               {WORKBENCH_TABS.map((tab) => {
                 const Icon = tab.icon;
@@ -189,14 +189,14 @@ export function EditorialShowcase() {
                     aria-selected={isActive}
                     onClick={() => setActiveTab(tab.id)}
                     className={`relative inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors duration-150 active:scale-[0.975] cursor-pointer ${
-                      isActive ? 'text-[#ffffff]' : 'text-[#665157] hover:text-[#1b1114]'
+                      isActive ? 'text-[#ffffff]' : 'text-[#d4d4d8] hover:text-white'
                     }`}
                   >
                     {isActive && (
                       <motion.div
                         layoutId="workbench-active-tab"
                         transition={{ duration: 0.28, ease: EASE_OUT }}
-                        className="absolute inset-0 rounded-xl bg-[#1b1114]"
+                        className="absolute inset-0 rounded-xl bg-[#9e2a47]"
                       />
                     )}
                     <Icon className="relative z-10 w-3.5 h-3.5" />
@@ -206,8 +206,8 @@ export function EditorialShowcase() {
               })}
             </div>
 
-            <div className="hidden md:flex items-center gap-2 text-[11px] font-mono text-[#665157]">
-              <Activity className="w-3.5 h-3.5 text-[#6d1b30]" />
+            <div className="hidden md:flex items-center gap-2 text-[11px] font-mono text-[#d4d4d8]">
+              <Activity className="w-3.5 h-3.5 text-[#f5d08a]" />
               <span>Workspace Sandbox · Interactive Preview</span>
             </div>
           </div>
@@ -225,25 +225,25 @@ export function EditorialShowcase() {
                   className="grid lg:grid-cols-12 gap-8 items-start"
                 >
                   <div className="lg:col-span-4 space-y-4">
-                    <div className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-[0.12em] text-[#6d1b30] bg-[#f7ebee] border border-[#e9d2d8] px-2.5 py-1 rounded-full">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#6d1b30]" />
+                    <div className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-[0.12em] text-[#f5d08a] bg-[#2a141b] border border-[#9e2a47]/40 px-2.5 py-1 rounded-full">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#9e2a47]" />
                       Real-Time SSE Stream
                     </div>
-                    <h3 className="font-serif-display text-3xl text-[#1b1114] leading-tight">
+                    <h3 className="font-serif-display text-3xl text-white leading-tight">
                       Zero-latency Kanban with immutable audit trails.
                     </h3>
-                    <p className="text-sm text-[#665157] leading-relaxed">
+                    <p className="text-sm text-[#d4d4d8] leading-relaxed">
                       Every stage transition broadcasts over Server-Sent Events to your hiring committee
                       and logs tenant-isolated reviewer rationale.
                     </p>
-                    <div className="pt-2 border-t border-[#efe7e4] grid grid-cols-2 gap-4">
+                    <div className="pt-2 border-t border-white/10 grid grid-cols-2 gap-4">
                       <div>
-                        <div className="font-mono text-2xl font-bold text-[#1b1114] tabular-nums">14ms</div>
-                        <div className="text-xs text-[#8d767d]">Median SSE broadcast</div>
+                        <div className="font-mono text-2xl font-bold text-white tabular-nums">14ms</div>
+                        <div className="text-xs text-[#a1a1aa]">Median SSE broadcast</div>
                       </div>
                       <div>
-                        <div className="font-mono text-2xl font-bold text-[#6d1b30] tabular-nums">100%</div>
-                        <div className="text-xs text-[#8d767d]">Workspace isolation</div>
+                        <div className="font-mono text-2xl font-bold text-[#f5d08a] tabular-nums">100%</div>
+                        <div className="text-xs text-[#a1a1aa]">Workspace isolation</div>
                       </div>
                     </div>
                   </div>
@@ -254,29 +254,29 @@ export function EditorialShowcase() {
                       return (
                         <div
                           key={cand.id}
-                          className="p-4 rounded-2xl bg-[#faf7f2] border border-[#e7dedb] flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-colors hover:border-[#d4b2ba]"
+                          className="p-4 rounded-2xl bg-[#191216] border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-colors hover:border-[#d4b2ba]"
                         >
                           <div className="space-y-1">
                             <div className="flex items-center gap-2.5 flex-wrap">
-                              <span className="font-serif-display text-xl text-[#1b1114]">
+                              <span className="font-serif-display text-xl text-white">
                                 {cand.name}
                               </span>
-                              <span className="text-xs text-[#665157] font-medium">· {cand.role}</span>
-                              <span className="font-mono text-[11px] font-semibold text-[#6d1b30] bg-[#f7ebee] border border-[#e9d2d8] px-2 py-0.5 rounded-full tabular-nums">
+                              <span className="text-xs text-[#d4d4d8] font-medium">· {cand.role}</span>
+                              <span className="font-mono text-[11px] font-semibold text-[#f5d08a] bg-[#2a141b] border border-[#9e2a47]/40 px-2 py-0.5 rounded-full tabular-nums">
                                 {cand.score}% Match
                               </span>
                             </div>
-                            <p className="text-xs text-[#665157]">{cand.signal}</p>
+                            <p className="text-xs text-[#d4d4d8]">{cand.signal}</p>
                           </div>
 
                           <div className="flex items-center gap-3 shrink-0">
-                            <span className="text-xs font-mono font-semibold text-[#1b1114] bg-[#ffffff] border border-[#d0c0c4] px-3 py-1.5 rounded-lg">
+                            <span className="text-xs font-mono font-semibold text-white bg-[#120d10] border border-white/15 px-3 py-1.5 rounded-lg">
                               {stageName}
                             </span>
                             <button
                               type="button"
                               onClick={() => handleAdvanceStage(cand.id)}
-                              className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg bg-[#1b1114] text-[#ffffff] hover:bg-[#6d1b30] transition-colors active:scale-[0.975] cursor-pointer"
+                              className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg bg-[#9e2a47] text-[#ffffff] hover:bg-[#9e2a47] transition-colors active:scale-[0.975] cursor-pointer"
                             >
                               <span>Advance</span>
                               <ChevronRight className="w-3.5 h-3.5" />
@@ -299,14 +299,14 @@ export function EditorialShowcase() {
                   className="grid lg:grid-cols-12 gap-8 items-start"
                 >
                   <div className="lg:col-span-5 space-y-4">
-                    <div className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-[0.12em] text-[#6d1b30] bg-[#f7ebee] border border-[#e9d2d8] px-2.5 py-1 rounded-full">
+                    <div className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-[0.12em] text-[#f5d08a] bg-[#2a141b] border border-[#9e2a47]/40 px-2.5 py-1 rounded-full">
                       <Sparkles className="w-3 h-3" />
                       Structured Interview Copilot
                     </div>
-                    <h3 className="font-serif-display text-3xl text-[#1b1114] leading-tight">
+                    <h3 className="font-serif-display text-3xl text-white leading-tight">
                       Signal-calibrated questions, zero generic trivia.
                     </h3>
-                    <p className="text-sm text-[#665157] leading-relaxed">
+                    <p className="text-sm text-[#d4d4d8] leading-relaxed">
                       Choose a leadership dimension to see how Executive Match equips panels with
                       evidence-backed prompts and verifiable scoring rubrics.
                     </p>
@@ -320,8 +320,8 @@ export function EditorialShowcase() {
                             onClick={() => setCopilotTrackId(track.id)}
                             className={`w-full text-left px-4 py-3 rounded-xl border text-xs font-semibold transition-all duration-150 active:scale-[0.985] flex items-center justify-between cursor-pointer ${
                               selected
-                                ? 'bg-[#1b1114] text-[#ffffff] border-[#1b1114]'
-                                : 'bg-[#faf7f2] text-[#432f35] border-[#e7dedb] hover:border-[#6d1b30]/40'
+                                ? 'bg-[#9e2a47] text-[#ffffff] border-[#1b1114]'
+                                : 'bg-[#191216] text-[#e4e4e7] border-white/10 hover:border-[#6d1b30]/40'
                             }`}
                           >
                             <span>{track.label}</span>
@@ -332,26 +332,26 @@ export function EditorialShowcase() {
                     </div>
                   </div>
 
-                  <div className="lg:col-span-7 p-6 rounded-2xl bg-[#faf7f2] border border-[#e7dedb] space-y-5">
+                  <div className="lg:col-span-7 p-6 rounded-2xl bg-[#191216] border border-white/10 space-y-5">
                     <div>
-                      <div className="text-[10px] font-mono uppercase tracking-[0.12em] text-[#8d767d] mb-2">
+                      <div className="text-[10px] font-mono uppercase tracking-[0.12em] text-[#a1a1aa] mb-2">
                         Generated Panel Prompt · {activeCopilot.label}
                       </div>
-                      <blockquote className="font-serif-display text-2xl sm:text-[26px] text-[#1b1114] leading-[1.28]">
+                      <blockquote className="font-serif-display text-2xl sm:text-[26px] text-white leading-[1.28]">
                         &ldquo;{activeCopilot.question}&rdquo;
                       </blockquote>
                     </div>
 
-                    <div className="pt-4 border-t border-[#e7dedb] space-y-2.5">
-                      <div className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#6d1b30]">
+                    <div className="pt-4 border-t border-white/10 space-y-2.5">
+                      <div className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#f5d08a]">
                         Calibration Rubric Signals
                       </div>
                       {activeCopilot.rubric.map((signal) => (
                         <div
                           key={signal}
-                          className="flex items-start gap-2.5 text-sm text-[#432f35] bg-[#ffffff] p-3 rounded-xl border border-[#efe7e4]"
+                          className="flex items-start gap-2.5 text-sm text-[#e4e4e7] bg-[#120d10] p-3 rounded-xl border border-white/10"
                         >
-                          <CheckCircle2 className="w-4 h-4 text-[#6d1b30] shrink-0 mt-0.5" />
+                          <CheckCircle2 className="w-4 h-4 text-[#f5d08a] shrink-0 mt-0.5" />
                           <span>{signal}</span>
                         </div>
                       ))}
@@ -370,20 +370,20 @@ export function EditorialShowcase() {
                   className="grid lg:grid-cols-12 gap-8 items-center"
                 >
                   <div className="lg:col-span-5 space-y-5">
-                    <div className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-[0.12em] text-[#6d1b30] bg-[#f7ebee] border border-[#e9d2d8] px-2.5 py-1 rounded-full">
+                    <div className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-[0.12em] text-[#f5d08a] bg-[#2a141b] border border-[#9e2a47]/40 px-2.5 py-1 rounded-full">
                       <TrendingUp className="w-3 h-3" />
                       Executive Offer Modeler
                     </div>
-                    <h3 className="font-serif-display text-3xl text-[#1b1114] leading-tight">
+                    <h3 className="font-serif-display text-3xl text-white leading-tight">
                       Model total compensation &amp; equity upside transparently.
                     </h3>
-                    <p className="text-sm text-[#665157] leading-relaxed">
+                    <p className="text-sm text-[#d4d4d8] leading-relaxed">
                       Candidates compare base, performance bonus, and vesting equity across realistic
                       exit scenarios before signing.
                     </p>
 
                     <div className="space-y-2">
-                      <div className="text-[11px] font-mono uppercase tracking-[0.1em] text-[#8d767d]">
+                      <div className="text-[11px] font-mono uppercase tracking-[0.1em] text-[#a1a1aa]">
                         Select Exit Valuation Scenario
                       </div>
                       <div className="grid grid-cols-4 gap-2">
@@ -396,8 +396,8 @@ export function EditorialShowcase() {
                               onClick={() => setEquityIndex(idx)}
                               className={`py-2.5 rounded-xl font-mono text-xs font-bold border transition-all duration-150 active:scale-[0.975] cursor-pointer ${
                                 active
-                                  ? 'bg-[#1b1114] text-[#ffffff] border-[#1b1114]'
-                                  : 'bg-[#faf7f2] text-[#432f35] border-[#e7dedb] hover:border-[#6d1b30]'
+                                  ? 'bg-[#9e2a47] text-[#ffffff] border-[#1b1114]'
+                                  : 'bg-[#191216] text-[#e4e4e7] border-white/10 hover:border-[#6d1b30]'
                               }`}
                             >
                               {item.label}
@@ -405,39 +405,39 @@ export function EditorialShowcase() {
                           );
                         })}
                       </div>
-                      <div className="text-xs text-[#665157] pt-1">
+                      <div className="text-xs text-[#d4d4d8] pt-1">
                         {selectedMultiplier.valuation} valuation · {selectedMultiplier.note}
                       </div>
                     </div>
                   </div>
 
-                  <div className="lg:col-span-7 p-6 rounded-2xl bg-[#faf7f2] border border-[#e7dedb] space-y-5">
-                    <div className="flex flex-wrap items-baseline justify-between gap-2 pb-4 border-b border-[#e7dedb]">
+                  <div className="lg:col-span-7 p-6 rounded-2xl bg-[#191216] border border-white/10 space-y-5">
+                    <div className="flex flex-wrap items-baseline justify-between gap-2 pb-4 border-b border-white/10">
                       <div>
-                        <div className="text-[11px] font-mono uppercase tracking-[0.1em] text-[#8d767d]">
+                        <div className="text-[11px] font-mono uppercase tracking-[0.1em] text-[#a1a1aa]">
                           Projected Annualized Package
                         </div>
-                        <div className="font-serif-display text-4xl sm:text-5xl text-[#1b1114] tabular-nums mt-1">
+                        <div className="font-serif-display text-4xl sm:text-5xl text-white tabular-nums mt-1">
                           ${comp.totalAnnualComp.toLocaleString()}
                         </div>
                       </div>
-                      <span className="font-mono text-xs font-semibold text-[#6d1b30] bg-[#f7ebee] border border-[#e9d2d8] px-3 py-1 rounded-full">
+                      <span className="font-mono text-xs font-semibold text-[#f5d08a] bg-[#2a141b] border border-[#9e2a47]/40 px-3 py-1 rounded-full">
                         {selectedMultiplier.label} Exit Scenario
                       </span>
                     </div>
 
                     <div className="space-y-3">
                       {[
-                        { label: 'Base Cash Salary', value: comp.baseSalary, max: 2250000, tone: 'bg-[#1b1114]' },
+                        { label: 'Base Cash Salary', value: comp.baseSalary, max: 2250000, tone: 'bg-[#9e2a47]' },
                         { label: 'Target Performance Bonus', value: comp.targetBonus, max: 2250000, tone: 'bg-[#b88b4a]' },
-                        { label: `Annualized Equity (${selectedMultiplier.label})`, value: comp.projectedEquity, max: 2250000, tone: 'bg-[#6d1b30]' },
+                        { label: `Annualized Equity (${selectedMultiplier.label})`, value: comp.projectedEquity, max: 2250000, tone: 'bg-[#9e2a47]' },
                       ].map((row) => {
                         const pct = Math.min(100, Math.max(4, Math.round((row.value / row.max) * 100)));
                         return (
                           <div key={row.label} className="space-y-1.5">
                             <div className="flex justify-between text-xs">
-                              <span className="font-medium text-[#432f35]">{row.label}</span>
-                              <span className="font-mono font-bold text-[#1b1114] tabular-nums">
+                              <span className="font-medium text-[#e4e4e7]">{row.label}</span>
+                              <span className="font-mono font-bold text-white tabular-nums">
                                 ${row.value.toLocaleString()}
                               </span>
                             </div>
@@ -466,19 +466,19 @@ export function EditorialShowcase() {
                   className="grid lg:grid-cols-12 gap-8 items-center"
                 >
                   <div className="lg:col-span-5 space-y-4">
-                    <div className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-[0.12em] text-[#6d1b30] bg-[#f7ebee] border border-[#e9d2d8] px-2.5 py-1 rounded-full">
+                    <div className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-[0.12em] text-[#f5d08a] bg-[#2a141b] border border-[#9e2a47]/40 px-2.5 py-1 rounded-full">
                       <Compass className="w-3 h-3" />
                       5-Axis Competency Radar
                     </div>
-                    <h3 className="font-serif-display text-3xl text-[#1b1114] leading-tight">
+                    <h3 className="font-serif-display text-3xl text-white leading-tight">
                       Deterministic + semantic alignment in one view.
                     </h3>
-                    <p className="text-sm text-[#665157] leading-relaxed">
+                    <p className="text-sm text-[#d4d4d8] leading-relaxed">
                       Move beyond keyword matching. Compare domain mastery, leadership scale, and
                       systems depth side by side with interactive 3D inspection.
                     </p>
-                    <div className="p-3.5 rounded-xl bg-[#faf7f2] border border-[#e7dedb] flex items-center gap-2.5 text-xs text-[#432f35]">
-                      <ShieldCheck className="w-4 h-4 text-[#6d1b30] shrink-0" />
+                    <div className="p-3.5 rounded-xl bg-[#191216] border border-white/10 flex items-center gap-2.5 text-xs text-[#e4e4e7]">
+                      <ShieldCheck className="w-4 h-4 text-[#f5d08a] shrink-0" />
                       <span>Explainable score breakdown attached to every candidate dossier.</span>
                     </div>
                   </div>
@@ -499,16 +499,16 @@ export function EditorialShowcase() {
         <div id="candidates" className="scroll-mt-24" />
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.14em] text-[#6d1b30] mb-3">
-              <span className="w-5 h-px bg-[#6d1b30]" />
+            <div className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.14em] text-[#f5d08a] mb-3">
+              <span className="w-5 h-px bg-[#9e2a47]" />
               03 · Two-Sided Precision
             </div>
-            <h2 className="font-serif-display text-4xl sm:text-5xl text-[#1b1114] leading-[1.08] tracking-[-0.025em]">
-              One workspace, tailored to <em className="italic text-[#6d1b30]">both</em> sides of the table.
+            <h2 className="font-serif-display text-4xl sm:text-5xl text-white leading-[1.08] tracking-[-0.025em]">
+              One workspace, tailored to <em className="italic text-[#f5d08a]">both</em> sides of the table.
             </h2>
           </div>
 
-          <div className="inline-flex p-1 rounded-xl bg-[#f4eeea] border border-[#e7dedb] self-start">
+          <div className="inline-flex p-1 rounded-xl bg-[#191216] border border-white/10 self-start">
             {(
               [
                 { id: 'employers', label: 'For Hiring Teams' },
@@ -522,14 +522,14 @@ export function EditorialShowcase() {
                   type="button"
                   onClick={() => setAudience(opt.id)}
                   className={`relative px-4 py-2 rounded-lg text-xs font-semibold transition-colors duration-150 active:scale-[0.975] cursor-pointer ${
-                    active ? 'text-[#ffffff]' : 'text-[#665157] hover:text-[#1b1114]'
+                    active ? 'text-[#ffffff]' : 'text-[#d4d4d8] hover:text-white'
                   }`}
                 >
                   {active && (
                     <motion.div
                       layoutId="audience-toggle-pill"
                       transition={{ duration: 0.26, ease: EASE_OUT }}
-                      className="absolute inset-0 rounded-lg bg-[#1b1114]"
+                      className="absolute inset-0 rounded-lg bg-[#9e2a47]"
                     />
                   )}
                   <span className="relative z-10">{opt.label}</span>
@@ -549,15 +549,15 @@ export function EditorialShowcase() {
               transition={{ duration: 0.25, ease: EASE_OUT }}
               className="grid md:grid-cols-12 gap-5"
             >
-              <div className="md:col-span-7 p-7 sm:p-8 rounded-3xl bg-[#ffffff] border border-[#e7dedb] flex flex-col justify-between gap-6">
+              <div className="md:col-span-7 p-7 sm:p-8 rounded-3xl bg-[#120d10] border border-white/10 flex flex-col justify-between gap-6">
                 <div>
-                  <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#6d1b30]">
+                  <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#f5d08a]">
                     Workspace Architecture
                   </span>
-                  <h3 className="font-serif-display text-3xl text-[#1b1114] mt-2">
+                  <h3 className="font-serif-display text-3xl text-white mt-2">
                     Cryptographically isolated multi-tenant pipelines.
                   </h3>
-                  <p className="text-sm text-[#665157] mt-3 leading-relaxed max-w-xl">
+                  <p className="text-sm text-[#d4d4d8] mt-3 leading-relaxed max-w-xl">
                     Every hiring organization operates inside an isolated workspace with role-based
                     committee permissions, custom scoring weights, and zero cross-tenant data leakage.
                   </p>
@@ -566,7 +566,7 @@ export function EditorialShowcase() {
                   {['RBAC Permissions', 'Custom Competency Weights', 'Audit Logs'].map((tag) => (
                     <span
                       key={tag}
-                      className="text-xs font-medium px-3 py-1 rounded-full bg-[#f4eeea] text-[#432f35] border border-[#e7dedb]"
+                      className="text-xs font-medium px-3 py-1 rounded-full bg-[#191216] text-[#e4e4e7] border border-white/10"
                     >
                       {tag}
                     </span>
@@ -574,7 +574,7 @@ export function EditorialShowcase() {
                 </div>
               </div>
 
-              <div className="md:col-span-5 p-7 sm:p-8 rounded-3xl bg-[#1b1114] text-[#faf7f2] flex flex-col justify-between gap-6">
+              <div className="md:col-span-5 p-7 sm:p-8 rounded-3xl bg-[#9e2a47] text-[#faf7f2] flex flex-col justify-between gap-6">
                 <div>
                   <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#e3c389]">
                     Calibration Speed
@@ -598,15 +598,15 @@ export function EditorialShowcase() {
               transition={{ duration: 0.25, ease: EASE_OUT }}
               className="grid md:grid-cols-12 gap-5"
             >
-              <div className="md:col-span-7 p-7 sm:p-8 rounded-3xl bg-[#ffffff] border border-[#e7dedb] flex flex-col justify-between gap-6">
+              <div className="md:col-span-7 p-7 sm:p-8 rounded-3xl bg-[#120d10] border border-white/10 flex flex-col justify-between gap-6">
                 <div>
-                  <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#6d1b30]">
+                  <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#f5d08a]">
                     Confidential Career Dossier
                   </span>
-                  <h3 className="font-serif-display text-3xl text-[#1b1114] mt-2">
+                  <h3 className="font-serif-display text-3xl text-white mt-2">
                     Your career evidence, never sold to resume brokers.
                   </h3>
-                  <p className="text-sm text-[#665157] mt-3 leading-relaxed max-w-xl">
+                  <p className="text-sm text-[#d4d4d8] mt-3 leading-relaxed max-w-xl">
                     Parse your executive track record once, review exact match rationales before
                     applying, and track every stage transition live in your candidate portal.
                   </p>
@@ -615,7 +615,7 @@ export function EditorialShowcase() {
                   {['Instant Resume Parsing', 'Transparent Match Score', 'Live Stage Tracker'].map((tag) => (
                     <span
                       key={tag}
-                      className="text-xs font-medium px-3 py-1 rounded-full bg-[#f4eeea] text-[#432f35] border border-[#e7dedb]"
+                      className="text-xs font-medium px-3 py-1 rounded-full bg-[#191216] text-[#e4e4e7] border border-white/10"
                     >
                       {tag}
                     </span>
@@ -623,17 +623,17 @@ export function EditorialShowcase() {
                 </div>
               </div>
 
-              <div className="md:col-span-5 p-7 sm:p-8 rounded-3xl bg-[#f7ebee] border border-[#e9d2d8] text-[#1b1114] flex flex-col justify-between gap-6">
+              <div className="md:col-span-5 p-7 sm:p-8 rounded-3xl bg-[#2a141b] border border-[#9e2a47]/40 text-white flex flex-col justify-between gap-6">
                 <div>
-                  <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#6d1b30]">
+                  <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#f5d08a]">
                     Offer Clarity
                   </span>
                   <div className="font-serif-display text-5xl mt-3 tabular-nums">100%</div>
-                  <p className="text-sm text-[#432f35] mt-2 leading-relaxed">
+                  <p className="text-sm text-[#e4e4e7] mt-2 leading-relaxed">
                     Upfront compensation bands and interactive equity modeling on every curated executive mandate.
                   </p>
                 </div>
-                <div className="text-xs font-mono text-[#6d1b30]">
+                <div className="text-xs font-mono text-[#f5d08a]">
                   No opaque &ldquo;competitive salary&rdquo; guesswork
                 </div>
               </div>

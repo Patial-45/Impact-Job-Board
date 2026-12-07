@@ -76,9 +76,11 @@ export function Logo({ size = 'md', showText = true, className = '' }: LogoProps
     <div className={`inline-flex items-center gap-2.5 select-none min-w-0 ${className}`}>
       <LogoMark size={size} />
       {showText && (
-        <span className={`font-semibold tracking-tight text-[#1b1114] flex items-baseline whitespace-nowrap ${textClass}`}>
+        <span className={`font-semibold tracking-tight text-[var(--ink)] flex items-baseline whitespace-nowrap ${textClass}`}>
           <span>Executive</span>
-          <span className="text-[#6d1b30] ml-1 font-extrabold">Match</span>
+          <span className="text-[#f5d08a] ml-1.5 font-extrabold">
+            Match
+          </span>
         </span>
       )}
     </div>

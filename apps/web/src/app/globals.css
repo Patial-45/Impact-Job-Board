@@ -1,38 +1,42 @@
-:root {
-  /* Surfaces & Backgrounds (Warm Champagne Ivory) */
-  --bg: #faf7f2;
-  --paper: #ffffff;
-  --surface: #ffffff;
-  --surface-subtle: #f4eeea;
-  --surface-card: #ffffff;
-  --surface-elevated: #ffffff;
+@import "tailwindcss";
+@source "../../../../packages/ui/src";
 
-  /* Typography Colors (Deep Espresso Burgundy-Ink) */
-  --ink: #1b1114;
-  --ink-secondary: #432f35;
-  --muted: #665157;
-  --muted-light: #8d767d;
+:root {
+  /* Surfaces & Backgrounds (21st.dev Obsidian Terminal) */
+  --bg: #090608;
+  --paper: #120d10;
+  --surface: #120d10;
+  --surface-subtle: #191216;
+  --surface-card: #120d10;
+  --surface-elevated: #1b1318;
+
+  /* Typography Colors (High-Contrast Silver-White & Zinc) */
+  --ink: #fafafa;
+  --ink-secondary: #e4e4e7;
+  --muted: #a1a1aa;
+  --muted-light: #71717a;
 
   /* Borders & Lines */
-  --line: #e7dedb;
-  --line-strong: #d0c0c4;
-  --line-subtle: #f0e8e6;
+  --line: rgba(255, 255, 255, 0.09);
+  --line-strong: rgba(255, 255, 255, 0.18);
+  --line-subtle: rgba(255, 255, 255, 0.05);
 
-  /* Accent Palette (Rich Burgundy + Champagne Gold) */
-  --accent: #6d1b30;
-  --accent-dark: #4a0f1f;
-  --accent-light: #8f2842;
-  --accent-subtle: #f7ebee;
-  --accent-gold: #b88b4a;
-  --accent-gold-subtle: #fbf5ea;
-  --soft: #f2e8eb;
+  /* Accent Palette (Luminous Burgundy-Wine + Champagne Gold) */
+  --accent: #9e2a47;
+  --accent-dark: #6d1b30;
+  --accent-light: #e11d48;
+  --accent-subtle: rgba(158, 42, 71, 0.16);
+  --accent-gold: #f5d08a;
+  --accent-gold-subtle: rgba(245, 208, 138, 0.12);
+  --soft: rgba(158, 42, 71, 0.14);
 
   /* Status Colors */
-  --success: #21664c;
-  --success-subtle: #eaf4ef;
-  --warning: #a86419;
-  --warning-subtle: #fdf5ea;
-  --danger: #9e2a2b;
+  --success: #34d399;
+  --success-subtle: rgba(52, 211, 153, 0.12);
+  --warning: #fbbf24;
+  --warning-subtle: rgba(251, 191, 36, 0.12);
+  --danger: #fb7185;
+  --danger-subtle: rgba(251, 113, 133, 0.14);
   --danger-subtle: #fbeeee;
 
   /* Emil Kowalski Motion Curves */
@@ -133,11 +137,28 @@ button:active:not(:disabled), .btn:active:not(:disabled), [role="button"]:active
   transform: scale(0.975) translateY(1px);
 }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+  html {
+    scroll-behavior: auto;
   }
+}
+
+/* 21st.dev Dark Grid & Animated Gradient Shimmer */
+.bg-grid-obsidian {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+@keyframes gradient-shimmer {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animate-gradient {
+  background-size: 200% auto;
+  animation: gradient-shimmer 6s ease infinite;
 }
 
 /* 3D Depth Utilities */
@@ -235,9 +256,9 @@ button:active:not(:disabled), .btn:active:not(:disabled), [role="button"]:active
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(248, 247, 243, 0.86);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: rgba(9, 6, 8, 0.82);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   border-bottom: 1px solid var(--line);
 }
 .site-header-inner {
@@ -280,14 +301,17 @@ button:active:not(:disabled), .btn:active:not(:disabled), [role="button"]:active
 }
 .site-nav a,
 .site-actions > a:first-child {
-  color: #43514a;
+  color: #d4d4d8;
+  transition: color 160ms ease;
 }
 .site-nav a:hover,
 .site-actions a:hover {
-  color: var(--accent);
+  color: #f5d08a;
 }
 .nav-cta {
-  background: linear-gradient(135deg, #182320 0%, #224e3e 100%);
+  background: linear-gradient(135deg, #9e2a47 0%, #6d1b30 100%);
+  color: #fafafa;
+  border: 1px solid rgba(245, 208, 138, 0.25);
   color: #fff;
   padding: 11px 18px;
   border-radius: var(--radius-md);
@@ -757,7 +781,8 @@ p {
 .site-footer {
   border-top: 1px solid var(--line);
   padding: 56px 0;
-  background: #f3ece8;
+  background: #0c080a;
+  color: #a1a1aa;
 }
 .footer-inner {
   display: flex;

@@ -101,7 +101,7 @@ export function InteractiveHero3D() {
     <div className="relative w-full max-w-[560px] mx-auto select-none perspective-[1200px]">
       {/* Subtle Paper Elevation Shadow */}
       <div
-        className="relative rounded-2xl bg-[#ffffff]/95 backdrop-blur-md border border-[#e7dedb] transition-transform duration-200 ease-out overflow-hidden"
+        className="relative rounded-2xl bg-[#120d10]/95 backdrop-blur-md border border-white/10 transition-transform duration-200 ease-out overflow-hidden"
         ref={cardRef}
         onMouseEnter={() => setIsHovered(true)}
         onMouseMove={handleMouseMove}
@@ -115,27 +115,27 @@ export function InteractiveHero3D() {
         }}
       >
         {/* Top Calibration Header */}
-        <div className="px-5 py-4 border-b border-[#efe7e4] flex items-center justify-between gap-3 bg-[#faf7f2]/70">
+        <div className="px-5 py-4 border-b border-white/10 flex items-center justify-between gap-3 bg-[#191216]">
           <div className="flex items-center gap-3">
-            <div className="p-1.5 rounded-lg bg-[#ffffff] border border-[#e7dedb]">
+            <div className="p-1.5 rounded-lg bg-[#1b1318] border border-white/10">
               <LogoMark size="sm" />
             </div>
             <div>
-              <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.09em] text-[#1b1114]">
-                <SlidersHorizontal className="w-3.5 h-3.5 text-[#6d1b30]" />
+              <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.09em] text-white">
+                <SlidersHorizontal className="w-3.5 h-3.5 text-[#f5d08a]" />
                 Match Evidence Dossier
               </div>
-              <div className="text-[11px] text-[#8d767d] flex items-center gap-1.5 font-mono">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#6d1b30]" />
+              <div className="text-[11px] text-[#a1a1aa] flex items-center gap-1.5 font-mono">
+                <span className="w-1.5 h-1.5 rounded-full bg-gradient-to-r from-[#9e2a47] to-[#f5d08a]" />
                 Hybrid Evaluation · v2.4
               </div>
             </div>
           </div>
 
           {/* Tabular Match Score Readout */}
-          <div className="flex items-center gap-2.5 bg-[#ffffff] border border-[#e9d2d8] px-3 py-1.5 rounded-xl">
+          <div className="flex items-center gap-2.5 bg-[#1b1318] border border-[#9e2a47]/40 px-3 py-1.5 rounded-xl">
             <div className="text-right">
-              <div className="text-[9px] uppercase font-semibold tracking-[0.12em] text-[#665157]">
+              <div className="text-[9px] uppercase font-semibold tracking-[0.12em] text-[#d4d4d8]">
                 Fit Index
               </div>
               <motion.div
@@ -143,7 +143,7 @@ export function InteractiveHero3D() {
                 initial={{ opacity: 0, y: 4 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.25, ease: [0.23, 1, 0.32, 1] }}
-                className="text-lg font-mono font-bold text-[#6d1b30] tabular-nums leading-none mt-0.5"
+                className="text-lg font-mono font-bold text-[#f5d08a] tabular-nums leading-none mt-0.5"
               >
                 {selectedRole.matchScore}%
               </motion.div>
@@ -153,13 +153,13 @@ export function InteractiveHero3D() {
 
         {/* Interactive Role Switcher with Framer Motion layoutId */}
         <div className="px-5 pt-4 pb-3">
-          <div className="text-[10px] font-semibold text-[#8d767d] uppercase tracking-[0.11em] mb-2 flex items-center justify-between">
+          <div className="text-[10px] font-semibold text-[#a1a1aa] uppercase tracking-[0.11em] mb-2 flex items-center justify-between">
             <span>Target Requisition</span>
-            <span className="text-[#6d1b30] font-medium normal-case tracking-normal">
+            <span className="text-[#f5d08a] font-medium normal-case tracking-normal">
               Select to inspect calibration
             </span>
           </div>
-          <div className="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-[#f4eeea] border border-[#e7dedb]">
+          <div className="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-[#191216] border border-white/10">
             {DEMO_ROLES.map((role) => {
               const active = role.id === selectedRole.id;
               return (
@@ -168,14 +168,14 @@ export function InteractiveHero3D() {
                   type="button"
                   onClick={() => setSelectedRole(role)}
                   className={`relative text-left px-2.5 py-2 rounded-lg transition-transform duration-150 active:scale-[0.975] cursor-pointer ${
-                    active ? 'text-[#ffffff]' : 'text-[#665157] hover:text-[#1b1114]'
+                    active ? 'text-[#ffffff]' : 'text-[#d4d4d8] hover:text-white'
                   }`}
                 >
                   {active && (
                     <motion.div
                       layoutId="hero-role-active-bg"
                       transition={{ duration: 0.28, ease: [0.23, 1, 0.32, 1] }}
-                      className="absolute inset-0 rounded-lg bg-[#1b1114] shadow-sm"
+                      className="absolute inset-0 rounded-lg bg-[#9e2a47] shadow-sm"
                     />
                   )}
                   <div className="relative z-10 text-[11px] font-semibold truncate leading-tight">
@@ -183,7 +183,7 @@ export function InteractiveHero3D() {
                   </div>
                   <div
                     className={`relative z-10 text-[10px] font-mono tabular-nums mt-0.5 truncate ${
-                      active ? 'text-[#e3c389]' : 'text-[#8d767d]'
+                      active ? 'text-[#e3c389]' : 'text-[#a1a1aa]'
                     }`}
                   >
                     {role.matchScore}% Match
@@ -203,14 +203,14 @@ export function InteractiveHero3D() {
             exit={{ opacity: 0, y: -4 }}
             transition={{ duration: 0.24, ease: [0.23, 1, 0.32, 1] }}
           >
-            <div className="px-5 py-3.5 bg-[#faf7f2]/60 border-y border-[#efe7e4] flex flex-wrap items-center justify-between gap-2">
+            <div className="px-5 py-3.5 bg-[#161013] border-y border-white/10 flex flex-wrap items-center justify-between gap-2">
               <div>
-                <div className="font-serif-display text-2xl text-[#1b1114] leading-none tracking-[-0.02em]">
+                <div className="font-serif-display text-2xl text-white leading-none tracking-[-0.02em]">
                   {selectedRole.title}
                 </div>
-                <div className="text-xs text-[#665157] mt-1.5 flex items-center gap-1.5">
-                  <Briefcase className="w-3.5 h-3.5 text-[#6d1b30] shrink-0" />
-                  <span className="font-medium text-[#1b1114]">{selectedRole.company}</span>
+                <div className="text-xs text-[#d4d4d8] mt-1.5 flex items-center gap-1.5">
+                  <Briefcase className="w-3.5 h-3.5 text-[#f5d08a] shrink-0" />
+                  <span className="font-medium text-white">{selectedRole.company}</span>
                   <span className="text-[#a0aba6]">·</span>
                   <span className="font-mono text-[11px] tabular-nums">{selectedRole.salary}</span>
                 </div>
@@ -219,7 +219,7 @@ export function InteractiveHero3D() {
                 {selectedRole.tags.slice(0, 3).map((tag) => (
                   <span
                     key={tag}
-                    className="text-[10px] font-medium bg-[#ffffff] border border-[#e7dedb] text-[#432f35] px-2 py-0.5 rounded-full"
+                    className="text-[10px] font-medium bg-[#1b1318] border border-white/10 text-[#e4e4e7] px-2 py-0.5 rounded-full"
                   >
                     {tag}
                   </span>
@@ -229,12 +229,12 @@ export function InteractiveHero3D() {
 
             {/* Evidence Breakdown Alignment Bars */}
             <div className="p-5 space-y-3">
-              <div className="flex items-center justify-between text-[11px] font-semibold text-[#1b1114]">
+              <div className="flex items-center justify-between text-[11px] font-semibold text-white">
                 <span className="flex items-center gap-1.5 uppercase tracking-[0.06em]">
-                  <Cpu className="w-3.5 h-3.5 text-[#6d1b30]" />
+                  <Cpu className="w-3.5 h-3.5 text-[#f5d08a]" />
                   Competency Alignment
                 </span>
-                <span className="text-[10px] font-mono text-[#8d767d]">
+                <span className="text-[10px] font-mono text-[#a1a1aa]">
                   Deterministic + Semantic
                 </span>
               </div>
@@ -243,14 +243,14 @@ export function InteractiveHero3D() {
                 {selectedRole.evidence.map((item, idx) => (
                   <div
                     key={item.category}
-                    className="bg-[#faf7f2]/75 p-3 rounded-xl border border-[#efe7e4]"
+                    className="bg-[#191216] p-3 rounded-xl border border-white/10"
                   >
                     <div className="flex justify-between items-center text-xs mb-1.5">
-                      <span className="font-semibold text-[#1b1114] flex items-center gap-1.5">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#6d1b30] shrink-0" />
+                      <span className="font-semibold text-white flex items-center gap-1.5">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#f5d08a] shrink-0" />
                         {item.category}
                       </span>
-                      <span className="font-mono font-semibold text-[#6d1b30] tabular-nums">
+                      <span className="font-mono font-semibold text-[#f5d08a] tabular-nums">
                         {item.percentage}%
                       </span>
                     </div>
@@ -263,10 +263,10 @@ export function InteractiveHero3D() {
                           delay: idx * 0.06,
                           ease: [0.23, 1, 0.32, 1],
                         }}
-                        className="h-full bg-[#6d1b30] rounded-full"
+                        className="h-full bg-gradient-to-r from-[#9e2a47] to-[#f5d08a] rounded-full"
                       />
                     </div>
-                    <div className="text-[11px] text-[#665157] mt-1.5 leading-snug">
+                    <div className="text-[11px] text-[#d4d4d8] mt-1.5 leading-snug">
                       {item.highlight}
                     </div>
                   </div>
@@ -277,14 +277,14 @@ export function InteractiveHero3D() {
         </AnimatePresence>
 
         {/* Bottom Interactive Proof Bar */}
-        <div className="px-5 py-3.5 bg-[#faf7f2] border-t border-[#efe7e4] flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2 text-[11px] text-[#665157] font-medium">
-            <ShieldCheck className="w-4 h-4 text-[#6d1b30] shrink-0" />
+        <div className="px-5 py-3.5 bg-[#120d10] border-t border-white/10 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2 text-[11px] text-[#d4d4d8] font-medium">
+            <ShieldCheck className="w-4 h-4 text-[#f5d08a] shrink-0" />
             <span>Tenant-isolated scoring &amp; audit trail</span>
           </div>
           <Link
             href="/jobs"
-            className="inline-flex items-center gap-1 text-xs font-semibold text-[#6d1b30] hover:text-[#1b1114] transition-colors group shrink-0"
+            className="inline-flex items-center gap-1 text-xs font-semibold text-[#f5d08a] hover:text-white transition-colors group shrink-0"
           >
             <span>Explore Roles</span>
             <ChevronRight className="w-3.5 h-3.5 transition-transform duration-150 group-hover:translate-x-0.5" />

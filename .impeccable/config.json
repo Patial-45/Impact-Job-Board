@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "apps/web/src/app/(public)/page.tsx"
+        ],
+        "createdAt": "2026-12-07T07:30:10.766Z",
+        "reason": "user confirmed: requested 21st.dev dark gradient text accents"
+      }
+    ]
+  }
+}

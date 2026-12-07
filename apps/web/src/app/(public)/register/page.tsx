@@ -12,15 +12,15 @@ export default function RegisterPage() {
       <div className="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch">
         {/* Left Form Panel */}
         <ScrollReveal className="lg:col-span-6 flex">
-          <section className="w-full rounded-3xl p-7 sm:p-10 bg-white border border-[#e7dedb] shadow-[0_18px_42px_-16px_rgba(27,17,20,0.08)] flex flex-col justify-center">
+          <section className="w-full rounded-3xl p-7 sm:p-10 bg-[#120d10] border border-white/10 shadow-[0_18px_42px_-16px_rgba(27,17,20,0.08)] flex flex-col justify-center">
             <div className="mb-7">
-              <span className="text-[11px] font-mono font-semibold uppercase tracking-[0.14em] text-[#6d1b30] bg-[#f7ebee] px-3 py-1 rounded-full border border-[#e9d2d8] inline-block mb-3">
+              <span className="text-[11px] font-mono font-semibold uppercase tracking-[0.14em] text-[#f5d08a] bg-[#2a141b] px-3 py-1 rounded-full border border-[#9e2a47]/40 inline-block mb-3">
                 Get Started
               </span>
-              <h1 className="font-serif-display text-3xl sm:text-4xl text-[#1b1114] tracking-[-0.025em] leading-tight">
-                Make your <em className="italic text-[#6d1b30]">next</em> leadership move.
+              <h1 className="font-serif-display text-3xl sm:text-4xl text-white tracking-[-0.025em] leading-tight">
+                Make your <em className="italic text-[#f5d08a]">next</em> leadership move.
               </h1>
-              <p className="text-sm text-[#665157] mt-2 leading-relaxed">
+              <p className="text-sm text-[#d4d4d8] mt-2 leading-relaxed">
                 Create an account to join the Executive Match network or launch a hiring workspace.
               </p>
             </div>

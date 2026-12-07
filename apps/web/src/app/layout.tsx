@@ -39,7 +39,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       lang="en"
       className={`${instrumentSerif.variable} ${manrope.variable} ${geistMono.variable}`}
     >
-      <body className="antialiased selection:bg-[#6d1b30]/15 selection:text-[#4a0f1f]">
+      <body className="antialiased bg-[#090608] text-[#fafafa] selection:bg-[#9e2a47]/35 selection:text-[#f5d08a]">
         {children}
       </body>
     </html>
