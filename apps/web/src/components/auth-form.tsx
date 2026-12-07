@@ -68,7 +68,39 @@ export function AuthForm({ mode }: { mode: 'login' | 'register' }) {
         throw new Error('Could not sign in with those credentials.');
       }
 
-      router.push('/candidate');
+      const params = new URLSearchParams(window.location.search);
+      const nextParam = params.get('next') || '';
+      let destination = '/candidate';
+
+      if (nextParam.startsWith('/') && !nextParam.startsWith('//')) {
+        destination = nextParam;
+      } else {
+        try {
+          const meRes = await fetch(`${apiUrl}/auth/me`, { credentials: 'include' });
+          if (meRes.ok) {
+            const me = (await meRes.json()) as { platformRole?: string; role?: string };
+            const role = me.platformRole || me.role;
+            if (role === 'PLATFORM_ADMIN' || role === 'ADMIN') {
+              destination = '/admin';
+            } else {
+              const wsRes = await fetch(`${apiUrl}/workspaces`, { credentials: 'include' });
+              if (wsRes.ok) {
+                const wsData = (await wsRes.json()) as { items?: { slug?: string }[] } | { slug?: string }[];
+                const firstSlug = Array.isArray(wsData)
+                  ? wsData[0]?.slug
+                  : wsData.items?.[0]?.slug;
+                if (firstSlug) {
+                  destination = `/workspace/${firstSlug}`;
+                }
+              }
+            }
+          }
+        } catch {
+          destination = '/candidate';
+        }
+      }
+
+      router.push(destination);
       router.refresh();
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : 'Something went wrong. Please try again.');

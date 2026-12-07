@@ -135,7 +135,7 @@ export function applyWorkspaceEventToApplications<
 function getEventVisual(type: WorkspaceEventType) {
   switch (type) {
     case 'application.created':
-      return { icon: UserPlus, tone: 'text-emerald-500 bg-emerald-500/10 border-emerald-500/25' };
+      return { icon: UserPlus, tone: 'text-[#f5d08a] bg-[#9e2a47]/10 border-[#9e2a47]/40' };
     case 'application.stage_changed':
     case 'application.status_changed':
       return { icon: ArrowRight, tone: 'text-primary bg-primary/10 border-primary/25' };
@@ -148,7 +148,7 @@ function getEventVisual(type: WorkspaceEventType) {
     case 'interview.cancelled':
       return { icon: XCircle, tone: 'text-red-500 bg-red-500/10 border-red-500/25' };
     case 'offer.accepted':
-      return { icon: CheckCircle2, tone: 'text-emerald-500 bg-emerald-500/15 border-emerald-500/30' };
+      return { icon: CheckCircle2, tone: 'text-[#f5d08a] bg-[#9e2a47]/15 border-[#9e2a47]/40' };
     case 'offer.declined':
       return { icon: XCircle, tone: 'text-red-500 bg-red-500/10 border-red-500/25' };
     default:
@@ -263,7 +263,7 @@ export function WorkspaceActivityFeed({
       <button
         type="button"
         onClick={handleOpenDrawer}
-        className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 hover:bg-emerald-500/20 text-xs font-semibold text-foreground transition-all shadow-xs relative shrink-0"
+        className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-[#9e2a47]/40 bg-[#9e2a47]/10 hover:bg-[#9e2a47]/20 text-xs font-semibold text-foreground transition-all shadow-xs relative shrink-0"
         title="Open Live Workspace Pipeline Feed"
       >
         <span className="relative flex h-2 w-2">
@@ -272,14 +272,14 @@ export function WorkspaceActivityFeed({
           )}
           <span
             className={`relative inline-flex rounded-full h-2 w-2 ${
-              connected ? 'bg-emerald-500' : 'bg-amber-500'
+              connected ? 'bg-[#9e2a47]' : 'bg-amber-500'
             }`}
           />
         </span>
-        <Radio className="w-3.5 h-3.5 text-emerald-500" />
+        <Radio className="w-3.5 h-3.5 text-[#f5d08a]" />
         <span>Live Feed</span>
         {unreadCount > 0 && (
-          <span className="px-1.5 py-0.5 text-[10px] font-black rounded-full bg-emerald-500 text-white leading-none">
+          <span className="px-1.5 py-0.5 text-[10px] font-black rounded-full bg-[#9e2a47] text-white leading-none">
             {unreadCount}
           </span>
         )}
@@ -292,9 +292,9 @@ export function WorkspaceActivityFeed({
             initial={{ opacity: 0, y: 16, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.96 }}
-            className="fixed bottom-5 right-5 z-40 max-w-sm card-3d p-3.5 bg-card/95 backdrop-blur-md border border-emerald-500/40 shadow-2xl flex items-start gap-3"
+            className="fixed bottom-5 right-5 z-40 max-w-sm card-3d p-3.5 bg-card/95 backdrop-blur-md border border-[#9e2a47]/40 shadow-2xl flex items-start gap-3"
           >
-            <div className="w-8 h-8 rounded-lg bg-emerald-500/15 text-emerald-500 flex items-center justify-center shrink-0">
+            <div className="w-8 h-8 rounded-lg bg-[#9e2a47]/15 text-[#f5d08a] flex items-center justify-center shrink-0">
               <Sparkles className="w-4 h-4" />
             </div>
             <div className="min-w-0 flex-1 text-xs">
@@ -330,7 +330,7 @@ export function WorkspaceActivityFeed({
               <div className="p-5 border-b border-border flex items-center justify-between gap-3 bg-muted/20">
                 <div>
                   <div className="flex items-center gap-2">
-                    <Activity className="w-4 h-4 text-emerald-500" />
+                    <Activity className="w-4 h-4 text-[#f5d08a]" />
                     <h3 className="text-sm font-extrabold text-foreground tracking-tight">
                       Live Workspace Pipeline Stream
                     </h3>
@@ -338,7 +338,7 @@ export function WorkspaceActivityFeed({
                   <p className="text-[11px] text-muted-foreground mt-0.5 flex items-center gap-1.5">
                     <span
                       className={`inline-block w-1.5 h-1.5 rounded-full ${
-                        connected ? 'bg-emerald-500' : 'bg-amber-500'
+                        connected ? 'bg-[#9e2a47]' : 'bg-amber-500'
                       }`}
                     />
                     <span>

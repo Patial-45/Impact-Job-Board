@@ -95,7 +95,7 @@ export function CandidateApplicationsList({
         <Card className="card-3d p-4 space-y-1 hover:translate-y-[-2px] transition-all duration-200">
           <div className="flex items-center justify-between text-muted-foreground">
             <span className="text-xs uppercase tracking-wider font-semibold">Total Applied</span>
-            <div className="w-7 h-7 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+            <div className="w-7 h-7 rounded-lg bg-[#9e2a47]/10 text-[#f5d08a] dark:text-[#f5d08a] flex items-center justify-center">
               <FileText className="w-3.5 h-3.5" />
             </div>
           </div>
@@ -141,7 +141,7 @@ export function CandidateApplicationsList({
 
       {applications.length === 0 ? (
         <Card className="card-3d p-12 text-center space-y-4 border-dashed border-border/80">
-          <div className="w-14 h-14 rounded-2xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto shadow-xs">
+          <div className="w-14 h-14 rounded-2xl bg-[#9e2a47]/10 text-[#f5d08a] dark:text-[#f5d08a] flex items-center justify-center mx-auto shadow-xs">
             <Sparkles className="w-6 h-6" />
           </div>
           <div className="space-y-1">
@@ -170,7 +170,7 @@ export function CandidateApplicationsList({
                 <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
                   <div className="space-y-1">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <span className="text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+                      <span className="text-xs font-semibold text-[#f5d08a] dark:text-[#f5d08a]">
                         {app.job?.workspace?.company?.name || 'Hiring Organization'}
                       </span>
                       <span className="text-xs text-muted-foreground">•</span>
@@ -239,7 +239,7 @@ export function CandidateApplicationsList({
                               isTerminal
                                 ? 'bg-muted'
                                 : isComplete
-                                ? 'bg-emerald-500 shadow-xs'
+                                ? 'bg-[#9e2a47] shadow-xs'
                                 : 'bg-muted/60'
                             } ${isCurrent ? 'ring-2 ring-emerald-500/40 animate-pulse' : ''}`}
                           />

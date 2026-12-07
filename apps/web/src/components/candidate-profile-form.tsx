@@ -265,12 +265,12 @@ export function CandidateProfileForm({ initialProfile }: { initialProfile: Candi
           <div
             className={`p-4 rounded-xl text-xs font-semibold flex items-center gap-2 shadow-sm ${
               profileMessage.type === 'success'
-                ? 'bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400'
+                ? 'bg-[#9e2a47]/10 border border-[#9e2a47]/40 text-[#f5d08a] dark:text-[#f5d08a]'
                 : 'bg-red-500/10 border border-red-500/30 text-red-600 dark:text-red-400'
             }`}
           >
             {profileMessage.type === 'success' ? (
-              <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
+              <CheckCircle2 className="w-4 h-4 text-[#f5d08a] shrink-0" />
             ) : (
               <AlertCircle className="w-4 h-4 text-red-500 shrink-0" />
             )}

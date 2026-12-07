@@ -59,12 +59,12 @@ export default function AboutPage() {
               <div className="w-10 h-10 rounded-xl bg-[#2a141b] border border-[#9e2a47]/40 flex items-center justify-center shadow-xs group-hover:scale-105 transition-transform">
                 {p.icon}
               </div>
-              <span className="font-mono text-xs font-bold text-[#f5d08a] bg-[#2a141b]/80 px-2.5 py-1 rounded-md border border-emerald-200/50">
+              <span className="font-mono text-xs font-bold text-[#f5d08a] bg-[#2a141b]/80 px-2.5 py-1 rounded-md border border-[#9e2a47]/40">
                 {p.index}
               </span>
             </div>
 
-            <h3 className="font-display font-bold text-lg text-white mb-2.5 tracking-tight group-hover:text-emerald-950 transition-colors">
+            <h3 className="font-display font-bold text-lg text-white mb-2.5 tracking-tight group-hover:text-[#f5d08a] transition-colors">
               {p.title}
             </h3>
             <p className="text-sm text-[#a1a1aa] leading-relaxed m-0">
@@ -75,11 +75,11 @@ export default function AboutPage() {
       </div>
 
       {/* Callout Banner with 3D styling */}
-      <div className="mt-14 p-8 rounded-2xl bg-gradient-to-r from-[#4a0f1f] to-teal-950 text-white shadow-2xl relative overflow-hidden flex flex-col md:flex-row justify-between items-center gap-6">
+      <div className="mt-14 p-8 rounded-2xl bg-gradient-to-r from-[#4a0f1f] to-[#f5d08a] text-white shadow-2xl relative overflow-hidden flex flex-col md:flex-row justify-between items-center gap-6">
         <div className="absolute top-0 right-0 -mt-10 -mr-10 w-48 h-48 bg-[#2a141b]0/10 rounded-full blur-2xl pointer-events-none" />
 
         <div className="relative z-10">
-          <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-300 mb-2">
+          <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#f5d08a] mb-2">
             <Sparkles className="w-3.5 h-3.5" />
             Join the Network
           </div>
@@ -93,7 +93,7 @@ export default function AboutPage() {
 
         <div className="relative z-10 shrink-0">
           <Link href="/register">
-            <Button size="lg" className="bg-[#120d10] text-emerald-950 hover:bg-[#2a141b] font-bold shadow-lg flex items-center gap-2">
+            <Button size="lg" className="bg-[#120d10] text-[#f5d08a] hover:bg-[#2a141b] font-bold shadow-lg flex items-center gap-2">
               <span>Get Started Today</span>
               <ArrowRight className="w-4 h-4" />
             </Button>

@@ -227,8 +227,8 @@ export function WorkspaceTeam({ workspaceSlug }: { workspaceSlug: string }) {
         </form>
 
         {inviteSuccess && (
-          <div className="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs text-emerald-600 dark:text-emerald-400 flex items-center gap-2">
-            <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
+          <div className="p-3.5 rounded-xl bg-[#9e2a47]/10 border border-[#9e2a47]/40 text-xs text-[#f5d08a] dark:text-[#f5d08a] flex items-center gap-2">
+            <CheckCircle2 className="w-4 h-4 text-[#f5d08a] shrink-0" />
             <span>{inviteSuccess}</span>
           </div>
         )}

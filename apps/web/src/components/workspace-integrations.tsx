@@ -423,11 +423,11 @@ export function WorkspaceIntegrations({
                 <span className="text-xs text-muted font-normal">endpoints</span>
               </div>
             </div>
-            <div className="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shadow-xs">
+            <div className="w-12 h-12 rounded-xl bg-[#2a141b] text-[#f5d08a] flex items-center justify-center shadow-xs">
               <Webhook size={22} />
             </div>
           </div>
-          <div className="mt-4 flex items-center gap-1.5 text-xs text-emerald-600 font-medium">
+          <div className="mt-4 flex items-center gap-1.5 text-xs text-[#f5d08a] font-medium">
             <Radio size={13} className="animate-pulse" />
             <span>HMAC-SHA256 Signed Deliveries</span>
           </div>
@@ -474,24 +474,24 @@ export function WorkspaceIntegrations({
 
       {/* Secret Generation Alerts */}
       {createdSecretAlert && (
-        <div className="p-5 rounded-xl border border-emerald-300 bg-emerald-50/90 shadow-3d space-y-3">
+        <div className="p-5 rounded-xl border border-[#9e2a47]/40 bg-[#2a141b] shadow-3d space-y-3">
           <div className="flex items-start justify-between">
-            <div className="flex items-center gap-2 text-emerald-900 font-bold">
-              <CheckCircle2 size={18} className="text-emerald-600" />
+            <div className="flex items-center gap-2 text-[#f5d08a] font-bold">
+              <CheckCircle2 size={18} className="text-[#f5d08a]" />
               <span>Webhook Endpoint Created Successfully</span>
             </div>
             <button
               onClick={() => setCreatedSecretAlert(null)}
-              className="text-emerald-700 hover:text-emerald-900 p-1"
+              className="text-[#f5d08a] hover:text-[#f5d08a] p-1"
             >
               <X size={16} />
             </button>
           </div>
-          <p className="text-xs text-emerald-800">
+          <p className="text-xs text-[#f5d08a]">
             Please copy your signing secret now. You will need it to verify HMAC-SHA256 signatures in your receiver:
           </p>
           <div className="flex items-center gap-2">
-            <code className="flex-1 p-2.5 rounded-lg bg-white border border-emerald-200 font-mono text-xs text-emerald-950 font-semibold select-all break-all">
+            <code className="flex-1 p-2.5 rounded-lg bg-[#120d10] border border-[#9e2a47]/40 font-mono text-xs text-[#f5d08a] font-semibold select-all break-all">
               {createdSecretAlert.secret}
             </code>
             <Button
@@ -526,7 +526,7 @@ export function WorkspaceIntegrations({
             <span>Store this secret immediately. For security, it will NEVER be displayed again!</span>
           </div>
           <div className="flex items-center gap-2">
-            <code className="flex-1 p-2.5 rounded-lg bg-white border border-teal-200 font-mono text-xs text-teal-950 font-semibold select-all break-all">
+            <code className="flex-1 p-2.5 rounded-lg bg-[#120d10] border border-teal-200 font-mono text-xs text-teal-950 font-semibold select-all break-all">
               {createdRawKeyAlert.rawKey}
             </code>
             <Button
@@ -548,7 +548,7 @@ export function WorkspaceIntegrations({
           onClick={() => setActiveTab('webhooks')}
           className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold transition-all ${
             activeTab === 'webhooks'
-              ? 'bg-white text-foreground shadow-3d-sm'
+              ? 'bg-[#120d10] text-foreground shadow-3d-sm'
               : 'text-muted hover:text-foreground'
           }`}
         >
@@ -563,7 +563,7 @@ export function WorkspaceIntegrations({
           onClick={() => setActiveTab('apikeys')}
           className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold transition-all ${
             activeTab === 'apikeys'
-              ? 'bg-white text-foreground shadow-3d-sm'
+              ? 'bg-[#120d10] text-foreground shadow-3d-sm'
               : 'text-muted hover:text-foreground'
           }`}
         >
@@ -578,7 +578,7 @@ export function WorkspaceIntegrations({
           onClick={() => setActiveTab('ats')}
           className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold transition-all ${
             activeTab === 'ats'
-              ? 'bg-white text-foreground shadow-3d-sm'
+              ? 'bg-[#120d10] text-foreground shadow-3d-sm'
               : 'text-muted hover:text-foreground'
           }`}
         >
@@ -612,19 +612,19 @@ export function WorkspaceIntegrations({
 
           {/* Test Ping Live Result */}
           {testResult && (
-            <div className="p-4 rounded-xl border border-emerald-200 bg-emerald-50/80 shadow-3d flex items-center justify-between gap-4">
+            <div className="p-4 rounded-xl border border-[#9e2a47]/40 bg-[#2a141b] shadow-3d flex items-center justify-between gap-4">
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold text-xs">
+                <div className="w-8 h-8 rounded-full bg-[#9e2a47] text-white flex items-center justify-center font-bold text-xs">
                   200
                 </div>
                 <div>
-                  <div className="text-xs font-bold text-emerald-950 flex items-center gap-2">
+                  <div className="text-xs font-bold text-[#f5d08a] flex items-center gap-2">
                     <span>Ping Signature Computed & Verified</span>
-                    <span className="text-[10px] font-mono bg-white px-2 py-0.5 rounded border border-emerald-300">
+                    <span className="text-[10px] font-mono bg-[#120d10] px-2 py-0.5 rounded border border-[#9e2a47]/40">
                       {testResult.durationMs}ms
                     </span>
                   </div>
-                  <div className="text-[11px] font-mono text-emerald-800 truncate max-w-xl mt-0.5">
+                  <div className="text-[11px] font-mono text-[#f5d08a] truncate max-w-xl mt-0.5">
                     {testResult.signature}
                   </div>
                 </div>
@@ -934,7 +934,7 @@ export function WorkspaceIntegrations({
       {/* MODAL 1: ADD WEBHOOK */}
       {isAddWebhookOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/45 backdrop-blur-xs">
-          <Card className="card-3d p-6 max-w-lg w-full space-y-5 bg-white">
+          <Card className="card-3d p-6 max-w-lg w-full space-y-5 bg-[#120d10]">
             <div className="flex items-center justify-between border-b border-line pb-3">
               <h3 className="font-bold text-base text-foreground flex items-center gap-2">
                 <Webhook size={18} className="text-accent" />
@@ -978,7 +978,7 @@ export function WorkspaceIntegrations({
                       <label
                         key={evt.id}
                         className={`flex items-start gap-2 p-2 rounded-lg border text-xs cursor-pointer transition-all ${
-                          isChecked ? 'border-accent bg-emerald-50/50 text-emerald-950 font-semibold' : 'border-line text-muted'
+                          isChecked ? 'border-accent bg-[#2a141b] text-[#f5d08a] font-semibold' : 'border-line text-muted'
                         }`}
                       >
                         <input
@@ -1013,7 +1013,7 @@ export function WorkspaceIntegrations({
       {/* MODAL 2: ADD API KEY */}
       {isAddKeyOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/45 backdrop-blur-xs">
-          <Card className="card-3d p-6 max-w-md w-full space-y-5 bg-white">
+          <Card className="card-3d p-6 max-w-md w-full space-y-5 bg-[#120d10]">
             <div className="flex items-center justify-between border-b border-line pb-3">
               <h3 className="font-bold text-base text-foreground flex items-center gap-2">
                 <Key size={18} className="text-teal-600" />
@@ -1042,7 +1042,7 @@ export function WorkspaceIntegrations({
                 <select
                   value={newKeyExpiry || 'never'}
                   onChange={(e) => setNewKeyExpiry(e.target.value === 'never' ? undefined : Number(e.target.value))}
-                  className="w-full px-3 py-2 rounded-lg border border-line text-xs bg-white focus:border-accent focus:outline-hidden"
+                  className="w-full px-3 py-2 rounded-lg border border-line text-xs bg-[#120d10] focus:border-accent focus:outline-hidden"
                 >
                   <option value="30">30 Days</option>
                   <option value="90">90 Days (Recommended)</option>
@@ -1099,7 +1099,7 @@ export function WorkspaceIntegrations({
       {/* MODAL 3: CONFIGURE ATS */}
       {selectedAtsForConfig && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/45 backdrop-blur-xs">
-          <Card className="card-3d p-6 max-w-md w-full space-y-5 bg-white">
+          <Card className="card-3d p-6 max-w-md w-full space-y-5 bg-[#120d10]">
             <div className="flex items-center justify-between border-b border-line pb-3">
               <h3 className="font-bold text-base text-foreground flex items-center gap-2">
                 <PlugZap size={18} style={{ color: ATS_PROVIDERS_META[selectedAtsForConfig].color }} />
@@ -1152,7 +1152,7 @@ export function WorkspaceIntegrations({
       {/* MODAL 4: DELIVERIES LOG */}
       {viewDeliveriesFor && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/45 backdrop-blur-xs">
-          <Card className="card-3d p-6 max-w-2xl w-full space-y-4 bg-white max-h-[85vh] flex flex-col">
+          <Card className="card-3d p-6 max-w-2xl w-full space-y-4 bg-[#120d10] max-h-[85vh] flex flex-col">
             <div className="flex items-center justify-between border-b border-line pb-3">
               <div>
                 <h3 className="font-bold text-base text-foreground flex items-center gap-2">
@@ -1181,7 +1181,7 @@ export function WorkspaceIntegrations({
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
                         <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
-                          del.responseStatus === 200 ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-800'
+                          del.responseStatus === 200 ? 'bg-[#2a141b] text-[#f5d08a]' : 'bg-red-100 text-red-800'
                         }`}>
                           HTTP {del.responseStatus || 'ERR'}
                         </span>
@@ -1192,7 +1192,7 @@ export function WorkspaceIntegrations({
                       </span>
                     </div>
 
-                    <pre className="p-2.5 rounded bg-white border border-line font-mono text-[11px] text-ink-secondary overflow-x-auto">
+                    <pre className="p-2.5 rounded bg-[#120d10] border border-line font-mono text-[11px] text-ink-secondary overflow-x-auto">
                       {JSON.stringify(del.payload, null, 2)}
                     </pre>
                   </div>

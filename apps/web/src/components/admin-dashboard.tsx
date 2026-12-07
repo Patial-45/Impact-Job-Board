@@ -86,7 +86,7 @@ export function AdminDashboard({ stats, health }: AdminDashboardProps) {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2 mb-1">
-              <span className="ui-eyebrow text-xs font-semibold tracking-wider text-emerald-600 dark:text-emerald-400">
+              <span className="ui-eyebrow text-xs font-semibold tracking-wider text-[#f5d08a] dark:text-[#f5d08a]">
                 SYSTEM TELEMETRY
               </span>
             </div>
@@ -109,7 +109,7 @@ export function AdminDashboard({ stats, health }: AdminDashboardProps) {
           <Card className="card-3d p-4 space-y-2 hover:translate-y-[-2px] transition-all duration-200">
             <div className="flex items-center justify-between text-muted-foreground">
               <span className="text-xs uppercase tracking-wider font-semibold">Total Users</span>
-              <div className="w-7 h-7 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+              <div className="w-7 h-7 rounded-lg bg-[#9e2a47]/10 text-[#f5d08a] dark:text-[#f5d08a] flex items-center justify-center">
                 <Users className="w-3.5 h-3.5" />
               </div>
             </div>
@@ -177,11 +177,11 @@ export function AdminDashboard({ stats, health }: AdminDashboardProps) {
           <Card className="card-3d p-4 space-y-2 hover:translate-y-[-2px] transition-all duration-200">
             <div className="flex items-center justify-between text-muted-foreground">
               <span className="text-xs uppercase tracking-wider font-semibold">Accepted Offers</span>
-              <div className="w-7 h-7 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+              <div className="w-7 h-7 rounded-lg bg-[#9e2a47]/10 text-[#f5d08a] dark:text-[#f5d08a] flex items-center justify-center">
                 <CheckCircle2 className="w-3.5 h-3.5" />
               </div>
             </div>
-            <div className="text-2xl font-black text-emerald-600 dark:text-emerald-400">
+            <div className="text-2xl font-black text-[#f5d08a] dark:text-[#f5d08a]">
               {stats?.acceptedOffers?.toLocaleString() ?? '—'}
             </div>
             <p className="text-xs text-muted-foreground">Completed e-signatures</p>
@@ -203,14 +203,14 @@ export function AdminDashboard({ stats, health }: AdminDashboardProps) {
           <Card className="card-3d p-4 space-y-2 hover:translate-y-[-2px] transition-all duration-200">
             <div className="flex items-center justify-between text-muted-foreground">
               <span className="text-xs uppercase tracking-wider font-semibold">System Status</span>
-              <div className="w-7 h-7 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+              <div className="w-7 h-7 rounded-lg bg-[#9e2a47]/10 text-[#f5d08a] dark:text-[#f5d08a] flex items-center justify-center">
                 <Activity className="w-3.5 h-3.5" />
               </div>
             </div>
             <div className="flex items-center space-x-2 pt-0.5">
               <span
                 className={`w-2.5 h-2.5 rounded-full ${
-                  health?.status === 'HEALTHY' ? 'bg-emerald-500 animate-pulse' : 'bg-amber-500'
+                  health?.status === 'HEALTHY' ? 'bg-[#9e2a47] animate-pulse' : 'bg-amber-500'
                 }`}
               />
               <span className="text-base font-bold text-foreground">
@@ -228,14 +228,14 @@ export function AdminDashboard({ stats, health }: AdminDashboardProps) {
       {health && (
         <section className="space-y-4">
           <div className="flex items-center gap-2">
-            <Server className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+            <Server className="w-4 h-4 text-[#f5d08a] dark:text-[#f5d08a]" />
             <h2 className="text-xl font-bold tracking-tight text-foreground">Infrastructure Diagnostics</h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <Card className="card-3d p-5 space-y-3">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <Database className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                  <Database className="w-4 h-4 text-[#f5d08a] dark:text-[#f5d08a]" />
                   <span className="text-sm font-semibold text-foreground">Database Engine</span>
                 </div>
                 <Badge variant={health.database.status === 'CONNECTED' ? 'success' : 'danger'}>
@@ -289,7 +289,7 @@ export function AdminDashboard({ stats, health }: AdminDashboardProps) {
       <section className="space-y-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <History className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+            <History className="w-4 h-4 text-[#f5d08a] dark:text-[#f5d08a]" />
             <div>
               <h2 className="text-xl font-bold tracking-tight text-foreground">Recent Security & Audit Logs</h2>
               <p className="text-sm text-muted-foreground">
@@ -426,7 +426,7 @@ export function AdminDashboard({ stats, health }: AdminDashboardProps) {
               )}
 
               {successMessage && (
-                <div className="p-3 text-xs text-emerald-600 bg-emerald-50 dark:bg-emerald-950/50 rounded-md flex items-center gap-2">
+                <div className="p-3 text-xs text-[#f5d08a] bg-[#2a141b] dark:bg-[#9e2a47]/50 rounded-md flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 shrink-0" />
                   <span>{successMessage}</span>
                 </div>

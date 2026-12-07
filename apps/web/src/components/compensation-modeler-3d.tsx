@@ -268,13 +268,13 @@ export function CompensationModeler3DModal({
         className="card-3d w-full max-w-4xl bg-card border-primary/30 shadow-2xl relative max-h-[92vh] flex flex-col overflow-hidden"
       >
         {/* Top Luminous Gradient Bar */}
-        <div className="h-1 w-full bg-gradient-to-r from-emerald-500 via-primary to-cyan-500 shrink-0" />
+        <div className="h-1 w-full bg-gradient-to-r from-[#9e2a47] via-primary to-cyan-500 shrink-0" />
 
         {/* Header */}
         <div className="p-5 sm:p-6 border-b border-border flex items-start justify-between gap-4 bg-muted/20 shrink-0">
           <div className="space-y-1.5">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-500 border border-emerald-500/30">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#9e2a47]/15 text-[#f5d08a] border border-[#9e2a47]/40">
                 <Sparkles className="w-3 h-3" />
                 3D COMPENSATION & EQUITY MODELER
               </span>
@@ -309,8 +309,8 @@ export function CompensationModeler3DModal({
         <div className="p-5 sm:p-6 space-y-6 overflow-y-auto flex-1">
           {/* Top KPI Highlight Strip */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-            <div className="p-4 rounded-xl bg-gradient-to-br from-emerald-500/15 via-emerald-500/5 to-transparent border border-emerald-500/30 space-y-1">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-500 flex items-center gap-1">
+            <div className="p-4 rounded-xl bg-gradient-to-br from-[#9e2a47]/15 via-emerald-500/5 to-transparent border border-[#9e2a47]/40 space-y-1">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-[#f5d08a] flex items-center gap-1">
                 <TrendingUp className="w-3 h-3" />
                 4-Year Total Value
               </span>
@@ -444,7 +444,7 @@ export function CompensationModeler3DModal({
                   <label htmlFor="slider-equity" className="font-semibold text-foreground">
                     Equity Ownership Grant
                   </label>
-                  <span className="font-mono font-bold text-emerald-500">
+                  <span className="font-mono font-bold text-[#f5d08a]">
                     {equityPercent.toFixed(2)}%
                   </span>
                 </div>
@@ -520,7 +520,7 @@ export function CompensationModeler3DModal({
                   <span className="text-xs font-extrabold uppercase tracking-wider text-muted-foreground">
                     Exit / Valuation Growth Scenario
                   </span>
-                  <span className="text-[11px] font-semibold text-emerald-500 flex items-center gap-1">
+                  <span className="text-[11px] font-semibold text-[#f5d08a] flex items-center gap-1">
                     <ArrowUpRight className="w-3.5 h-3.5" />
                     Implied Valuation: ${(valuationMillions * exitMultiplier).toLocaleString()}M
                   </span>
@@ -533,7 +533,7 @@ export function CompensationModeler3DModal({
                       onClick={() => setExitMultiplier(preset.multiplier)}
                       className={`p-2.5 rounded-xl border text-left transition-all ${
                         exitMultiplier === preset.multiplier
-                          ? 'border-emerald-500 bg-emerald-500/15 shadow-sm'
+                          ? 'border-[#9e2a47]/40 bg-[#9e2a47]/15 shadow-sm'
                           : 'border-border bg-card/70 hover:border-primary/40'
                       }`}
                     >
@@ -560,7 +560,7 @@ export function CompensationModeler3DModal({
                       Bonus & Sign-On
                     </span>
                     <span className="flex items-center gap-1.5 text-muted-foreground">
-                      <span className="w-2.5 h-2.5 rounded-xs bg-emerald-500" />
+                      <span className="w-2.5 h-2.5 rounded-xs bg-[#9e2a47]" />
                       Vested Equity
                     </span>
                   </div>
@@ -620,7 +620,7 @@ export function CompensationModeler3DModal({
                               animate={{ width: `${equityPct}%` }}
                               transition={{ type: 'spring', stiffness: 220, damping: 24 }}
                               title={`Vested Equity: ${formatCompactCurrency(yr.vestedEquity, currency)}`}
-                              className="h-full rounded-r-md bg-gradient-to-r from-emerald-500 to-emerald-400 shadow-[0_0_12px_rgba(16,185,129,0.35)]"
+                              className="h-full rounded-r-md bg-gradient-to-r from-[#9e2a47] to-[#6d1b30] shadow-[0_0_12px_rgba(16,185,129,0.35)]"
                             />
                           )}
                         </div>

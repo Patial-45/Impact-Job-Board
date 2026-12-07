@@ -2,35 +2,13 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { Logo } from '@executive-match/ui';
 import { ScrollProgressBar } from '@/components/motion-primitives';
+import { PublicHeader } from '@/components/public-header';
 
 export default function PublicLayout({ children }: { children: ReactNode }) {
   return (
     <>
       <ScrollProgressBar />
-      <header className="site-header">
-        <div className="container site-header-inner">
-          <Link href="/" aria-label="Executive Match Home" className="transition-transform hover:opacity-95">
-            <Logo size="md" showText={true} />
-          </Link>
-
-          <nav className="site-nav" aria-label="Main navigation">
-            <Link href="/#product">Product</Link>
-            <Link href="/#candidates">For Candidates</Link>
-            <Link href="/#employers">For Employers</Link>
-            <Link href="/jobs">Explore Jobs</Link>
-            <Link href="/pricing">Pricing</Link>
-          </nav>
-
-          <div className="site-actions">
-            <Link href="/login" className="nav-login">
-              Sign In
-            </Link>
-            <Link className="nav-cta" href="/register">
-              Get Started <span aria-hidden="true">↗</span>
-            </Link>
-          </div>
-        </div>
-      </header>
+      <PublicHeader />
 
       {children}
 

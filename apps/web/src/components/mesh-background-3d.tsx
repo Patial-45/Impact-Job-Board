@@ -20,7 +20,7 @@ export function MeshBackground3D({ className = '' }: { className?: string }) {
           repeat: Infinity,
           ease: 'easeInOut',
         }}
-        className="absolute top-1/4 left-1/5 w-[500px] h-[500px] rounded-full bg-emerald-500/12 blur-[120px] dark:bg-emerald-500/18"
+        className="absolute top-1/4 left-1/5 w-[500px] h-[500px] rounded-full bg-[#9e2a47]/12 blur-[120px] dark:bg-[#9e2a47]/18"
       />
 
       {/* Orb 2: Electric Indigo glow */}

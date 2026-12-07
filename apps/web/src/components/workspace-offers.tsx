@@ -315,13 +315,13 @@ export function WorkspaceOffers({
         <div
           className={`p-4 rounded-xl text-xs font-semibold flex items-center justify-between shadow-sm ${
             feedbackMsg.type === 'success'
-              ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30'
+              ? 'bg-[#9e2a47]/10 text-[#f5d08a] dark:text-[#f5d08a] border border-[#9e2a47]/40'
               : 'bg-red-500/10 text-red-600 dark:text-red-400 border border-red-500/30'
           }`}
         >
           <div className="flex items-center gap-2">
             {feedbackMsg.type === 'success' ? (
-              <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
+              <CheckCircle2 className="w-4 h-4 text-[#f5d08a] shrink-0" />
             ) : (
               <AlertCircle className="w-4 h-4 text-red-500 shrink-0" />
             )}
@@ -438,7 +438,7 @@ export function WorkspaceOffers({
                       }
                       className="text-xs"
                     >
-                      {isAccepted && <CheckCircle2 className="w-3 h-3 mr-1 text-emerald-500 inline" />}
+                      {isAccepted && <CheckCircle2 className="w-3 h-3 mr-1 text-[#f5d08a] inline" />}
                       {isSent && <Clock className="w-3 h-3 mr-1 text-primary inline" />}
                       {item.status === 'RESCINDED' && <XCircle className="w-3 h-3 mr-1 text-muted-foreground inline" />}
                       {item.status}
@@ -451,7 +451,7 @@ export function WorkspaceOffers({
                         Base Salary
                       </span>
                       <span className="font-bold text-foreground flex items-center gap-0.5 mt-0.5">
-                        <DollarSign className="w-3.5 h-3.5 text-emerald-500" />
+                        <DollarSign className="w-3.5 h-3.5 text-[#f5d08a]" />
                         {item.currency} ${item.baseSalary.toLocaleString()}
                       </span>
                     </div>
@@ -483,9 +483,9 @@ export function WorkspaceOffers({
                   </div>
 
                   {item.signature && (
-                    <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-xs text-emerald-600 dark:text-emerald-400 flex items-center justify-between">
+                    <div className="p-3 rounded-xl bg-[#9e2a47]/10 border border-[#9e2a47]/40 text-xs text-[#f5d08a] dark:text-[#f5d08a] flex items-center justify-between">
                       <span className="flex items-center gap-1.5 font-semibold">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#f5d08a]" />
                         Signed by: {item.signature.signerName}
                       </span>
                       <span className="text-[10px] opacity-80">
@@ -514,7 +514,7 @@ export function WorkspaceOffers({
 
                   <Button
                     variant="secondary"
-                    className="btn-3d text-xs h-9 px-3 flex items-center gap-1.5 border border-emerald-500/30 bg-emerald-500/10 text-emerald-500 hover:bg-emerald-500/20"
+                    className="btn-3d text-xs h-9 px-3 flex items-center gap-1.5 border border-[#9e2a47]/40 bg-[#9e2a47]/10 text-[#f5d08a] hover:bg-[#9e2a47]/20"
                     onClick={() => setModelingOffer(item)}
                   >
                     <PieChart className="w-3.5 h-3.5" />
@@ -566,7 +566,7 @@ export function WorkspaceOffers({
             <div className="flex items-center justify-between pb-3 border-b border-border">
               <div>
                 <h2 className="text-lg font-bold text-foreground flex items-center gap-2">
-                  <Sparkles className="w-5 h-5 text-emerald-400" />
+                  <Sparkles className="w-5 h-5 text-[#f5d08a]" />
                   Draft Official Job Offer
                 </h2>
                 <p className="text-xs text-muted-foreground mt-0.5">
@@ -744,7 +744,7 @@ export function WorkspaceOffers({
                   type="button"
                   variant="secondary"
                   onClick={() => setIsModelingDraft(true)}
-                  className="btn-3d text-xs h-9 px-3.5 flex items-center gap-1.5 border border-emerald-500/30 bg-emerald-500/10 text-emerald-500 hover:bg-emerald-500/20"
+                  className="btn-3d text-xs h-9 px-3.5 flex items-center gap-1.5 border border-[#9e2a47]/40 bg-[#9e2a47]/10 text-[#f5d08a] hover:bg-[#9e2a47]/20"
                 >
                   <PieChart className="w-3.5 h-3.5" />
                   <span>Simulate 4-Yr Package</span>
@@ -824,10 +824,10 @@ export function WorkspaceOffers({
 
             {/* Signature Certificate if Accepted */}
             {activeOffer.signature && (
-              <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 space-y-2 text-xs">
+              <div className="p-4 rounded-xl bg-[#9e2a47]/10 border border-[#9e2a47]/40 space-y-2 text-xs">
                 <div className="flex items-center justify-between">
-                  <span className="font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
-                    <ShieldCheck className="w-4 h-4 text-emerald-500" />
+                  <span className="font-bold text-[#f5d08a] dark:text-[#f5d08a] flex items-center gap-1.5">
+                    <ShieldCheck className="w-4 h-4 text-[#f5d08a]" />
                     Legally Executed E-Signature (ESIGN Compliant)
                   </span>
                   <span className="text-[10px] text-muted-foreground font-mono">
@@ -837,7 +837,7 @@ export function WorkspaceOffers({
                 <div className="text-muted-foreground">
                   Signer: <strong className="text-foreground">{activeOffer.signature.signerName}</strong> ({activeOffer.signature.signerEmail})
                 </div>
-                <div className="font-serif italic text-base text-foreground pl-3 border-l-2 border-emerald-500 py-0.5">
+                <div className="font-serif italic text-base text-foreground pl-3 border-l-2 border-[#9e2a47]/40 py-0.5">
                   &ldquo;{activeOffer.signature.signatureText}&rdquo;
                 </div>
               </div>

@@ -119,13 +119,13 @@ export function WorkspaceBilling({ workspaceSlug, initialBilling }: WorkspaceBil
         <div
           className={`p-4 rounded-xl text-xs font-semibold flex items-center justify-between shadow-sm ${
             statusMessage.type === 'success'
-              ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30'
+              ? 'bg-[#9e2a47]/10 text-[#f5d08a] dark:text-[#f5d08a] border border-[#9e2a47]/40'
               : 'bg-red-500/10 text-red-600 dark:text-red-400 border border-red-500/30'
           }`}
         >
           <div className="flex items-center gap-2">
             {statusMessage.type === 'success' ? (
-              <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
+              <CheckCircle2 className="w-4 h-4 text-[#f5d08a] shrink-0" />
             ) : (
               <AlertCircle className="w-4 h-4 text-red-500 shrink-0" />
             )}
@@ -277,7 +277,7 @@ export function WorkspaceBilling({ workspaceSlug, initialBilling }: WorkspaceBil
               }`}
             >
               <span>Annual</span>
-              <span className="text-emerald-500 font-black text-[11px] bg-emerald-500/10 px-1.5 py-0.2 rounded">
+              <span className="text-[#f5d08a] font-black text-[11px] bg-[#9e2a47]/10 px-1.5 py-0.2 rounded">
                 -16%
               </span>
             </button>
@@ -298,7 +298,7 @@ export function WorkspaceBilling({ workspaceSlug, initialBilling }: WorkspaceBil
               >
                 {isCurrent && (
                   <div className="absolute -top-3 right-4">
-                    <Badge variant="success" className="text-xs shadow-sm bg-emerald-500 text-white font-bold">
+                    <Badge variant="success" className="text-xs shadow-sm bg-[#9e2a47] text-white font-bold">
                       Current Active Plan
                     </Badge>
                   </div>
@@ -307,7 +307,7 @@ export function WorkspaceBilling({ workspaceSlug, initialBilling }: WorkspaceBil
                 <div className="space-y-4">
                   <div className="space-y-1">
                     <h3 className="text-lg font-bold text-foreground flex items-center gap-1.5">
-                      {plan.name === 'Enterprise' && <Sparkles className="w-4 h-4 text-emerald-400" />}
+                      {plan.name === 'Enterprise' && <Sparkles className="w-4 h-4 text-[#f5d08a]" />}
                       {plan.name}
                     </h3>
                     <div className="flex items-baseline gap-1 pt-1">
@@ -324,7 +324,7 @@ export function WorkspaceBilling({ workspaceSlug, initialBilling }: WorkspaceBil
                   <ul className="space-y-2.5 text-xs text-muted-foreground pt-2">
                     {plan.features.map((feat) => (
                       <li key={feat} className="flex items-start gap-2">
-                        <Check className="w-3.5 h-3.5 text-emerald-500 shrink-0 mt-0.5" />
+                        <Check className="w-3.5 h-3.5 text-[#f5d08a] shrink-0 mt-0.5" />
                         <span className="text-foreground">{feat}</span>
                       </li>
                     ))}

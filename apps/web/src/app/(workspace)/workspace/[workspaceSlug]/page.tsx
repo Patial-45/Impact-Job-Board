@@ -38,20 +38,20 @@ export default async function WorkspaceHome({
   return (
     <main className="shell-page space-y-8 max-w-7xl pb-16">
       {/* Header Banner */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-gray-200/80">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-white/10">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="text-[11px] font-extrabold uppercase tracking-wider text-emerald-800 bg-emerald-50 px-2.5 py-0.5 rounded-md border border-emerald-200/60 font-mono">
+            <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#f5d08a] bg-[#2a141b] px-2.5 py-0.5 rounded-md border border-[#9e2a47]/40 font-mono">
               EMPLOYER WORKSPACE
             </span>
             <Badge variant="outline" size="sm" className="font-mono text-[10px]">
               ROLE: {workspace?.role || 'MEMBER'}
             </Badge>
           </div>
-          <h1 className="font-display text-3xl font-extrabold text-gray-900 tracking-tight">
+          <h1 className="font-display text-3xl font-extrabold text-white tracking-tight">
             {workspace?.name || 'Workspace Overview'}
           </h1>
-          <p className="text-sm text-gray-600 mt-1">
+          <p className="text-sm text-[#a1a1aa] mt-1">
             Coordinate hiring workflows, evaluate candidate evidence, and manage team requisitions.
           </p>
         </div>
@@ -59,7 +59,7 @@ export default async function WorkspaceHome({
         <div className="flex items-center gap-3">
           <Link href={`${base}/jobs`}>
             <Button variant="secondary" size="md" className="flex items-center gap-1.5 font-semibold">
-              <Briefcase className="w-4 h-4 text-gray-600" />
+              <Briefcase className="w-4 h-4 text-[#a1a1aa]" />
               <span>All Roles</span>
             </Button>
           </Link>
@@ -107,27 +107,27 @@ export default async function WorkspaceHome({
       {/* High-Impact 3D Action Cards */}
       <div className="space-y-4">
         <div className="flex items-center justify-between">
-          <h2 className="font-display text-lg font-bold text-gray-900 tracking-tight flex items-center gap-2">
-            <TrendingUp className="w-4 h-4 text-emerald-700" />
+          <h2 className="font-display text-lg font-bold text-white tracking-tight flex items-center gap-2">
+            <TrendingUp className="w-4 h-4 text-[#f5d08a]" />
             Recruitment Command Center
           </h2>
-          <span className="text-xs text-gray-500 font-mono">Isolated Workspace Boundary</span>
+          <span className="text-xs text-[#a1a1aa] font-mono">Isolated Workspace Boundary</span>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {/* Card 1: ATS Kanban Pipeline */}
-          <div className="card-3d rounded-2xl p-6 bg-white border border-gray-200/80 shadow-md hover:shadow-xl transition-all duration-200 flex flex-col justify-between group">
+          <div className="card-3d rounded-2xl p-6 bg-[#120d10] border border-white/10 shadow-md hover:shadow-xl transition-all duration-200 flex flex-col justify-between group">
             <div>
               <div className="flex items-center justify-between mb-4">
-                <div className="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-emerald-700 group-hover:scale-105 transition-transform">
+                <div className="w-10 h-10 rounded-xl bg-[#2a141b] border border-[#9e2a47]/40 flex items-center justify-center text-[#f5d08a] group-hover:scale-105 transition-transform">
                   <Kanban className="w-5 h-5" />
                 </div>
                 <Badge variant="accent" size="sm">Pipeline</Badge>
               </div>
-              <h3 className="font-display font-bold text-base text-gray-900 mb-1.5 group-hover:text-emerald-950 transition-colors">
+              <h3 className="font-display font-bold text-base text-white mb-1.5 group-hover:text-[#f5d08a] transition-colors">
                 Candidate Pipeline
               </h3>
-              <p className="text-xs text-gray-600 leading-relaxed mb-4">
+              <p className="text-xs text-[#a1a1aa] leading-relaxed mb-4">
                 Move applicants across customized stages with internal collaboration notes and feedback scorecards.
               </p>
             </div>
@@ -140,18 +140,18 @@ export default async function WorkspaceHome({
           </div>
 
           {/* Card 2: AI Matching & Semantic Search */}
-          <div className="card-3d rounded-2xl p-6 bg-white border border-gray-200/80 shadow-md hover:shadow-xl transition-all duration-200 flex flex-col justify-between group">
+          <div className="card-3d rounded-2xl p-6 bg-[#120d10] border border-white/10 shadow-md hover:shadow-xl transition-all duration-200 flex flex-col justify-between group">
             <div>
               <div className="flex items-center justify-between mb-4">
-                <div className="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-emerald-700 group-hover:scale-105 transition-transform">
+                <div className="w-10 h-10 rounded-xl bg-[#2a141b] border border-[#9e2a47]/40 flex items-center justify-center text-[#f5d08a] group-hover:scale-105 transition-transform">
                   <Sparkles className="w-5 h-5" />
                 </div>
                 <Badge variant="success" size="sm">AI Semantic</Badge>
               </div>
-              <h3 className="font-display font-bold text-base text-gray-900 mb-1.5 group-hover:text-emerald-950 transition-colors">
+              <h3 className="font-display font-bold text-base text-white mb-1.5 group-hover:text-[#f5d08a] transition-colors">
                 Candidate Discovery
               </h3>
-              <p className="text-xs text-gray-600 leading-relaxed mb-4">
+              <p className="text-xs text-[#a1a1aa] leading-relaxed mb-4">
                 Discover qualified talent using 1536-dimensional hybrid embeddings and transparent evidence scoring.
               </p>
             </div>
@@ -164,18 +164,18 @@ export default async function WorkspaceHome({
           </div>
 
           {/* Card 3: Interviews & Scorecards */}
-          <div className="card-3d rounded-2xl p-6 bg-white border border-gray-200/80 shadow-md hover:shadow-xl transition-all duration-200 flex flex-col justify-between group">
+          <div className="card-3d rounded-2xl p-6 bg-[#120d10] border border-white/10 shadow-md hover:shadow-xl transition-all duration-200 flex flex-col justify-between group">
             <div>
               <div className="flex items-center justify-between mb-4">
-                <div className="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-emerald-700 group-hover:scale-105 transition-transform">
+                <div className="w-10 h-10 rounded-xl bg-[#2a141b] border border-[#9e2a47]/40 flex items-center justify-center text-[#f5d08a] group-hover:scale-105 transition-transform">
                   <Calendar className="w-5 h-5" />
                 </div>
                 <Badge variant="outline" size="sm">Coordination</Badge>
               </div>
-              <h3 className="font-display font-bold text-base text-gray-900 mb-1.5 group-hover:text-emerald-950 transition-colors">
+              <h3 className="font-display font-bold text-base text-white mb-1.5 group-hover:text-[#f5d08a] transition-colors">
                 Interviews & Scorecards
               </h3>
-              <p className="text-xs text-gray-600 leading-relaxed mb-4">
+              <p className="text-xs text-[#a1a1aa] leading-relaxed mb-4">
                 Schedule technical rounds, assign interviewer rubrics, and collect standardized ratings.
               </p>
             </div>
@@ -188,18 +188,18 @@ export default async function WorkspaceHome({
           </div>
 
           {/* Card 4: Analytics & Funnel */}
-          <div className="card-3d rounded-2xl p-6 bg-white border border-gray-200/80 shadow-md hover:shadow-xl transition-all duration-200 flex flex-col justify-between group">
+          <div className="card-3d rounded-2xl p-6 bg-[#120d10] border border-white/10 shadow-md hover:shadow-xl transition-all duration-200 flex flex-col justify-between group">
             <div>
               <div className="flex items-center justify-between mb-4">
-                <div className="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-emerald-700 group-hover:scale-105 transition-transform">
+                <div className="w-10 h-10 rounded-xl bg-[#2a141b] border border-[#9e2a47]/40 flex items-center justify-center text-[#f5d08a] group-hover:scale-105 transition-transform">
                   <BarChart3 className="w-5 h-5" />
                 </div>
                 <Badge variant="neutral" size="sm">Insights</Badge>
               </div>
-              <h3 className="font-display font-bold text-base text-gray-900 mb-1.5 group-hover:text-emerald-950 transition-colors">
+              <h3 className="font-display font-bold text-base text-white mb-1.5 group-hover:text-[#f5d08a] transition-colors">
                 Recruitment Analytics
               </h3>
-              <p className="text-xs text-gray-600 leading-relaxed mb-4">
+              <p className="text-xs text-[#a1a1aa] leading-relaxed mb-4">
                 Track stage conversion rates, average time-to-hire, interviewer calibration, and offer metrics.
               </p>
             </div>
@@ -212,18 +212,18 @@ export default async function WorkspaceHome({
           </div>
 
           {/* Card 5: Offers & E-Signatures */}
-          <div className="card-3d rounded-2xl p-6 bg-white border border-gray-200/80 shadow-md hover:shadow-xl transition-all duration-200 flex flex-col justify-between group">
+          <div className="card-3d rounded-2xl p-6 bg-[#120d10] border border-white/10 shadow-md hover:shadow-xl transition-all duration-200 flex flex-col justify-between group">
             <div>
               <div className="flex items-center justify-between mb-4">
-                <div className="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-emerald-700 group-hover:scale-105 transition-transform">
+                <div className="w-10 h-10 rounded-xl bg-[#2a141b] border border-[#9e2a47]/40 flex items-center justify-center text-[#f5d08a] group-hover:scale-105 transition-transform">
                   <Award className="w-5 h-5" />
                 </div>
                 <Badge variant="neutral" size="sm">Closing</Badge>
               </div>
-              <h3 className="font-display font-bold text-base text-gray-900 mb-1.5 group-hover:text-emerald-950 transition-colors">
+              <h3 className="font-display font-bold text-base text-white mb-1.5 group-hover:text-[#f5d08a] transition-colors">
                 Offers & Digital Signatures
               </h3>
-              <p className="text-xs text-gray-600 leading-relaxed mb-4">
+              <p className="text-xs text-[#a1a1aa] leading-relaxed mb-4">
                 Generate compensation letters, route approvals, and collect verifiable digital signatures.
               </p>
             </div>
@@ -236,18 +236,18 @@ export default async function WorkspaceHome({
           </div>
 
           {/* Card 6: Integrations, Webhooks & ATS */}
-          <div className="card-3d rounded-2xl p-6 bg-white border border-gray-200/80 shadow-md hover:shadow-xl transition-all duration-200 flex flex-col justify-between group">
+          <div className="card-3d rounded-2xl p-6 bg-[#120d10] border border-white/10 shadow-md hover:shadow-xl transition-all duration-200 flex flex-col justify-between group">
             <div>
               <div className="flex items-center justify-between mb-4">
-                <div className="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-emerald-700 group-hover:scale-105 transition-transform">
+                <div className="w-10 h-10 rounded-xl bg-[#2a141b] border border-[#9e2a47]/40 flex items-center justify-center text-[#f5d08a] group-hover:scale-105 transition-transform">
                   <Key className="w-5 h-5" />
                 </div>
                 <Badge variant="outline" size="sm">Enterprise</Badge>
               </div>
-              <h3 className="font-display font-bold text-base text-gray-900 mb-1.5 group-hover:text-emerald-950 transition-colors">
+              <h3 className="font-display font-bold text-base text-white mb-1.5 group-hover:text-[#f5d08a] transition-colors">
                 Integrations & Webhooks
               </h3>
-              <p className="text-xs text-gray-600 leading-relaxed mb-4">
+              <p className="text-xs text-[#a1a1aa] leading-relaxed mb-4">
                 Connect external ATS systems (Greenhouse, Lever, Workday) and manage live webhook event feeds.
               </p>
             </div>
@@ -262,12 +262,12 @@ export default async function WorkspaceHome({
       </div>
 
       {/* Security & Tenant Isolation Notice */}
-      <div className="p-4 px-6 rounded-xl bg-gray-50/80 border border-gray-200/70 flex items-center justify-between gap-4 text-xs text-gray-600">
+      <div className="p-4 px-6 rounded-xl bg-[#191216] border border-white/10 flex items-center justify-between gap-4 text-xs text-[#a1a1aa]">
         <div className="flex items-center gap-2">
-          <ShieldCheck className="w-4 h-4 text-emerald-700 shrink-0" />
+          <ShieldCheck className="w-4 h-4 text-[#f5d08a] shrink-0" />
           <span>All data strictly isolated to workspace &apos;{workspace?.name}&apos; ({workspaceSlug})</span>
         </div>
-        <Link href={`${base}/team`} className="font-semibold text-emerald-800 hover:text-emerald-950">
+        <Link href={`${base}/team`} className="font-semibold text-[#f5d08a] hover:text-[#f5d08a]">
           Manage Team Permissions →
         </Link>
       </div>

@@ -76,19 +76,19 @@ export function AdminSystemTable({
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
-            <div className="card-3d p-5 space-y-2 group hover:border-emerald-500/50 transition-all">
+            <div className="card-3d p-5 space-y-2 group hover:border-[#9e2a47]/40 transition-all">
               <div className="flex items-center justify-between">
                 <span className="text-[11px] uppercase font-bold tracking-wider text-muted-foreground">
                   Platform State
                 </span>
                 <span
                   className={`w-2.5 h-2.5 rounded-full ${
-                    health.status === 'HEALTHY' ? 'bg-emerald-500' : 'bg-amber-500'
+                    health.status === 'HEALTHY' ? 'bg-[#9e2a47]' : 'bg-amber-500'
                   }`}
                 />
               </div>
               <div className="text-2xl font-black text-foreground mt-1 flex items-center gap-2">
-                <CheckCircle2 className="w-5 h-5 text-emerald-500" />
+                <CheckCircle2 className="w-5 h-5 text-[#f5d08a]" />
                 <span>{health.status}</span>
               </div>
               <p className="text-xs text-muted-foreground">Core service cluster healthy</p>

@@ -42,7 +42,7 @@ export default function ErrorPage({
 
         {error.digest && (
           <div className="inline-block px-3 py-1.5 rounded-lg bg-[var(--surface-subtle)] border border-[var(--border)] text-xs font-mono text-[var(--muted)] mb-6">
-            Error Digest: <span className="text-emerald-400 font-semibold">{error.digest}</span>
+            Error Digest: <span className="text-[#f5d08a] font-semibold">{error.digest}</span>
           </div>
         )}
 

@@ -399,3 +399,15 @@ Reasoning: Centralizing the palette in CSS custom properties (`globals.css`), us
 Alternatives: Retaining emerald SaaS colors or relying on ungrouped ad-hoc animations per component.
 
 Consequence: Every public, authentication, and workspace surface shares a unified Burgundy & Champagne editorial identity with verified accessibility (`prefers-reduced-motion`) and clean Vercel Turbopack builds.
+
+## ADR-035 — Responsive Mobile Navigation, Portal-Wide Obsidian Theme Unification & Smart Auth Redirect
+
+Decision: Add a responsive `PublicHeader` mobile navigation drawer (`apps/web/src/components/public-header.tsx`), unify all remaining internal portal, modal, and detail components (`workspace-*`, `candidate-*`, `admin-*`, `/jobs/[slug]`, `/reset-password`, `/verify-email`, `/not-found`) to the Obsidian Terminal (`#090608` / `#120d10` / `#fafafa` / `#9e2a47` / `#f5d08a`) palette, implement safe `?next=` + role/workspace-aware post-login routing in `AuthForm`, and configure OpenGraph/Twitter social card metadata in `apps/web/src/app/layout.tsx`.
+
+Context: While the public landing, job discovery, and auth pages adopted the Obsidian Terminal dark theme, mobile viewports hid header navigation links without a drawer, internal portals still contained legacy light/emerald utility classes, and `AuthForm` always redirected to `/candidate`.
+
+Reasoning: Providing a Framer Motion mobile drawer preserves full navigation on phones, batch-unifying all portal components prevents jarring light/dark contrast clashes, and validating `?next=` paths (`startsWith('/') && !startsWith('//')`) alongside `/auth/me` & `/workspaces` lookup routes employers, admins, and candidates directly to their active surfaces without open-redirect risk.
+
+Alternatives: Keeping separate light themes inside workspace portals (causes jarring transitions from dark public pages); hardcoding `/candidate` redirect after login.
+
+Consequence: Visitors on all screen sizes have full navigation access, authenticated and public portals share one cohesive dark editorial design system, and shared links render rich preview cards.

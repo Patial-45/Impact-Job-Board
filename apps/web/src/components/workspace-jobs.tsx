@@ -176,7 +176,7 @@ export function WorkspaceJobs({
         <div className="card-3d p-6 sm:p-7 space-y-6">
           <div className="flex items-center justify-between pb-4 border-b border-border">
             <h3 className="text-lg font-bold text-foreground flex items-center gap-2">
-              <Sparkles className="w-5 h-5 text-emerald-400" />
+              <Sparkles className="w-5 h-5 text-[#f5d08a]" />
               Create Executive Requisition
             </h3>
             <button
@@ -420,7 +420,7 @@ export function WorkspaceJobs({
                     }
                     className="text-xs"
                   >
-                    {job.status === 'PUBLISHED' && <CheckCircle2 className="w-3 h-3 mr-1 text-emerald-500 inline" />}
+                    {job.status === 'PUBLISHED' && <CheckCircle2 className="w-3 h-3 mr-1 text-[#f5d08a] inline" />}
                     {job.status === 'DRAFT' && <Clock className="w-3 h-3 mr-1 text-amber-500 inline" />}
                     {job.status}
                   </Badge>
@@ -446,7 +446,7 @@ export function WorkspaceJobs({
                     <>
                       <span>•</span>
                       <span className="flex items-center gap-1 font-semibold text-foreground">
-                        <DollarSign className="w-3.5 h-3.5 text-emerald-500" />
+                        <DollarSign className="w-3.5 h-3.5 text-[#f5d08a]" />
                         ${job.minSalary.toLocaleString()} - ${job.maxSalary.toLocaleString()}
                       </span>
                     </>
@@ -486,7 +486,7 @@ export function WorkspaceJobs({
                     variant="outline"
                     size="sm"
                     onClick={() => handleStatusChange(job.slug, 'PUBLISHED')}
-                    className="btn-3d-secondary text-xs h-9 px-3 text-emerald-600 dark:text-emerald-400"
+                    className="btn-3d-secondary text-xs h-9 px-3 text-[#f5d08a] dark:text-[#f5d08a]"
                   >
                     Publish
                   </Button>

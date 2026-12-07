@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-07 — Mobile Drawer, Full Portal Theme Unification, Smart Auth Redirect & Input Contrast Fix
+
+- Responsive Mobile Navigation (`apps/web/src/components/public-header.tsx`, `apps/web/src/app/(public)/layout.tsx`):
+  - Added `PublicHeader` with Framer Motion slide-down mobile menu drawer exposing all navigation links, Sign In, and Get Started on `< 1024px` viewports.
+- Full Portal & Modal Theme Unification (`apps/web/src/app`, `apps/web/src/components`):
+  - Unified 30 portal, modal, detail, and error components (`workspace-*`, `candidate-*`, `admin-*`, `/jobs/[slug]`, `/reset-password`, `/verify-email`, `/not-found`) onto the Obsidian Terminal (`#090608` / `#120d10`) + Burgundy (`#9e2a47`) + Champagne Gold (`#f5d08a`) palette.
+  - Fixed `.ui-input`, `.ui-select option`, and `-webkit-autofill` contrast in `apps/web/src/app/globals.css`.
+- Smart Post-Login Routing & Social Metadata (`apps/web/src/components/auth-form.tsx`, `apps/web/src/app/layout.tsx`):
+  - Added safe `?next=` redirect validation and automatic `/admin` / `/workspace/[slug]` / `/candidate` routing after login.
+  - Added OpenGraph and Twitter `summary_large_image` metadata referencing `/images/hero-boardroom.jpg`.
+
 ## 2026-12-06 (Part 2) — Burgundy & Champagne Gold Redesign, New Logo/Favicon, Scroll Motion & Auth Overhaul
 
 - New Brand Logo & Favicon (`packages/ui/src/logo.tsx`, `apps/web/src/app/icon.svg`):

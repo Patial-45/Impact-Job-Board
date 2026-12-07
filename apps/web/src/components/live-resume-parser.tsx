@@ -140,7 +140,7 @@ export function LiveResumeParser({
             AI TALENT INTELLIGENCE
           </span>
           <h2 className="text-xl font-bold text-foreground flex items-center gap-2 mt-1">
-            <Sparkles className="w-5 h-5 text-emerald-500" />
+            <Sparkles className="w-5 h-5 text-[#f5d08a]" />
             Live AI Resume Parser & Analyzer
           </h2>
           <p className="text-xs text-muted-foreground mt-0.5">
@@ -218,7 +218,7 @@ export function LiveResumeParser({
               </div>
               <div className="w-full max-w-md h-2 rounded-full bg-muted overflow-hidden">
                 <motion.div
-                  className="h-full bg-gradient-to-r from-primary to-emerald-500 rounded-full"
+                  className="h-full bg-gradient-to-r from-primary to-[#6d1b30] rounded-full"
                   initial={{ width: '0%' }}
                   animate={{ width: `${progress}%` }}
                   transition={{ duration: 0.3 }}
@@ -311,7 +311,7 @@ export function LiveResumeParser({
                         {s.isPrimary ? 'Primary Core' : 'Secondary'}
                       </span>
                     </div>
-                    <span className="font-mono text-xs font-black text-emerald-500">
+                    <span className="font-mono text-xs font-black text-[#f5d08a]">
                       {s.score}%
                     </span>
                   </div>
@@ -371,7 +371,7 @@ export function LiveResumeParser({
 
             {/* Privacy & R2 Vault Guarantee */}
             <div className="p-3.5 rounded-xl bg-muted/30 border border-border text-[11px] text-muted-foreground flex items-center gap-2">
-              <ShieldCheck className="w-4 h-4 text-emerald-500 shrink-0" />
+              <ShieldCheck className="w-4 h-4 text-[#f5d08a] shrink-0" />
               <span>
                 Processed through zero-data-retention inference pipeline. Binaries encrypted with AES-256 before upload.
               </span>

@@ -57,10 +57,10 @@ function VerifyEmailContent() {
     <Card className="card-3d max-w-md w-full mx-auto my-12 border border-border/80 shadow-xl backdrop-blur-xs">
       <CardHeader className="space-y-2 pb-4">
         <div className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+          <div className="w-8 h-8 rounded-lg bg-[#9e2a47]/10 text-[#f5d08a] dark:text-[#f5d08a] flex items-center justify-center">
             <MailCheck className="w-4 h-4" />
           </div>
-          <span className="ui-eyebrow text-xs font-semibold tracking-wider text-emerald-600 dark:text-emerald-400">
+          <span className="ui-eyebrow text-xs font-semibold tracking-wider text-[#f5d08a] dark:text-[#f5d08a]">
             ACCOUNT VERIFICATION
           </span>
         </div>
@@ -79,16 +79,16 @@ function VerifyEmailContent() {
           </div>
         ) : status === 'verifying' ? (
           <div className="p-6 rounded-xl bg-muted/40 border border-border flex flex-col items-center justify-center gap-3 text-center">
-            <Loader2 className="w-8 h-8 animate-spin text-emerald-600 dark:text-emerald-400" />
+            <Loader2 className="w-8 h-8 animate-spin text-[#f5d08a] dark:text-[#f5d08a]" />
             <p className="text-sm font-medium text-foreground">
               Verifying your email token with our secure servers...
             </p>
           </div>
         ) : status === 'success' ? (
-          <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-950 dark:text-emerald-100 flex items-start gap-3">
-            <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
+          <div className="p-4 rounded-xl bg-[#9e2a47]/10 border border-[#9e2a47]/40 text-[#f5d08a] dark:text-[#f5d08a] flex items-start gap-3">
+            <CheckCircle2 className="w-5 h-5 text-[#f5d08a] dark:text-[#f5d08a] shrink-0 mt-0.5" />
             <div className="space-y-1 text-sm">
-              <strong className="font-semibold text-emerald-800 dark:text-emerald-300 block">
+              <strong className="font-semibold text-[#f5d08a] dark:text-[#f5d08a] block">
                 Email verified successfully!
               </strong>
               <p className="text-muted-foreground leading-relaxed text-xs">

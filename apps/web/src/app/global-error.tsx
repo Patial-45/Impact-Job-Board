@@ -32,7 +32,7 @@ export default function GlobalError({
           <button
             type="button"
             onClick={reset}
-            className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-neutral-950 font-semibold text-sm transition-all"
+            className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#9e2a47] hover:bg-emerald-400 text-neutral-950 font-semibold text-sm transition-all"
           >
             <RotateCcw className="w-4 h-4" /> Reload System
           </button>

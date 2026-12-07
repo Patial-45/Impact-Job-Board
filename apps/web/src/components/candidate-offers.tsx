@@ -170,13 +170,13 @@ export function CandidateOffers({
         <div
           className={`p-4 rounded-xl text-xs flex items-center justify-between gap-3 shadow-xs ${
             feedbackMsg.type === 'success'
-              ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30'
+              ? 'bg-[#9e2a47]/10 text-[#f5d08a] dark:text-[#f5d08a] border border-[#9e2a47]/40'
               : 'bg-red-500/10 text-red-600 dark:text-red-400 border border-red-500/30'
           }`}
         >
           <div className="flex items-center gap-2">
             {feedbackMsg.type === 'success' ? (
-              <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-500" />
+              <CheckCircle2 className="w-4 h-4 shrink-0 text-[#f5d08a]" />
             ) : (
               <AlertCircle className="w-4 h-4 shrink-0 text-red-500" />
             )}
@@ -195,12 +195,12 @@ export function CandidateOffers({
 
       {/* Onboarding Checklist Card (if candidate has active onboarding tasks) */}
       {onboardingTasks.length > 0 && (
-        <Card className="card-3d p-6 space-y-4 border-emerald-500/30 bg-emerald-500/5">
+        <Card className="card-3d p-6 space-y-4 border-[#9e2a47]/40 bg-[#9e2a47]/5">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <div className="flex items-center gap-2 mb-1">
-                <Sparkles className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-                <span className="ui-eyebrow text-xs font-semibold tracking-wider text-emerald-600 dark:text-emerald-400">
+                <Sparkles className="w-4 h-4 text-[#f5d08a] dark:text-[#f5d08a]" />
+                <span className="ui-eyebrow text-xs font-semibold tracking-wider text-[#f5d08a] dark:text-[#f5d08a]">
                   NEW HIRE JOURNEY
                 </span>
               </div>
@@ -215,7 +215,7 @@ export function CandidateOffers({
               </span>
               <div className="w-48 h-2 bg-muted rounded-full overflow-hidden mt-1.5 border border-border">
                 <div
-                  className="h-full bg-emerald-500 transition-all duration-300 shadow-xs"
+                  className="h-full bg-[#9e2a47] transition-all duration-300 shadow-xs"
                   style={{ width: `${progressPercent}%` }}
                 />
               </div>
@@ -233,7 +233,7 @@ export function CandidateOffers({
                     type="checkbox"
                     checked={task.status === 'COMPLETED'}
                     onChange={() => handleCompleteTask(task.id)}
-                    className="h-4 w-4 rounded border-input text-emerald-600 focus:ring-emerald-500 cursor-pointer"
+                    className="h-4 w-4 rounded border-input text-[#f5d08a] focus:ring-emerald-500 cursor-pointer"
                   />
                   <div>
                     <span
@@ -260,13 +260,13 @@ export function CandidateOffers({
       {/* Offers Section */}
       <div className="space-y-4">
         <div className="flex items-center gap-2">
-          <Award className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
+          <Award className="w-5 h-5 text-[#f5d08a] dark:text-[#f5d08a]" />
           <h2 className="text-xl font-bold tracking-tight text-foreground">Job Offers</h2>
         </div>
 
         {offers.length === 0 ? (
           <Card className="card-3d p-12 text-center border-dashed border-border/80 space-y-4">
-            <div className="w-14 h-14 rounded-2xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto shadow-xs">
+            <div className="w-14 h-14 rounded-2xl bg-[#9e2a47]/10 text-[#f5d08a] dark:text-[#f5d08a] flex items-center justify-center mx-auto shadow-xs">
               <Award className="w-6 h-6" />
             </div>
             <div className="space-y-1">
@@ -342,8 +342,8 @@ export function CandidateOffers({
                     </div>
 
                     {isAccepted && item.signature && (
-                      <div className="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-xs text-emerald-800 dark:text-emerald-300 flex items-center gap-2">
-                        <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                      <div className="p-3.5 rounded-xl bg-[#9e2a47]/10 border border-[#9e2a47]/40 text-xs text-[#f5d08a] dark:text-[#f5d08a] flex items-center gap-2">
+                        <ShieldCheck className="w-4 h-4 text-[#f5d08a] dark:text-[#f5d08a] shrink-0" />
                         <span>
                           Digitally signed on {new Date(item.signature.signedAt).toLocaleDateString()} by{' '}
                           <strong>{item.signature.signerName}</strong>
@@ -355,7 +355,7 @@ export function CandidateOffers({
                   <div className="flex md:flex-col items-center gap-2 justify-end">
                     <Button
                       variant="secondary"
-                      className="btn-3d text-xs font-semibold w-full gap-1.5 border border-emerald-500/30 bg-emerald-500/10 text-emerald-500 hover:bg-emerald-500/20"
+                      className="btn-3d text-xs font-semibold w-full gap-1.5 border border-[#9e2a47]/40 bg-[#9e2a47]/10 text-[#f5d08a] hover:bg-[#9e2a47]/20"
                       onClick={() => setModelingOffer(item)}
                     >
                       <PieChart className="w-3.5 h-3.5" />
@@ -378,7 +378,7 @@ export function CandidateOffers({
                       </Button>
                     )}
                     {isAccepted && (
-                      <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-semibold text-xs border border-emerald-500/20">
+                      <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#9e2a47]/10 text-[#f5d08a] dark:text-[#f5d08a] font-semibold text-xs border border-[#9e2a47]/40">
                         <CheckCircle2 className="w-3.5 h-3.5" />
                         <span>Offer Accepted</span>
                       </div>
@@ -397,7 +397,7 @@ export function CandidateOffers({
           <Card className="card-3d w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6 space-y-6 bg-background border-border shadow-2xl">
             <div className="flex items-start justify-between pb-3 border-b border-border">
               <div>
-                <span className="ui-eyebrow text-xs font-semibold tracking-wider text-emerald-600 dark:text-emerald-400">
+                <span className="ui-eyebrow text-xs font-semibold tracking-wider text-[#f5d08a] dark:text-[#f5d08a]">
                   OFFICIAL JOB OFFER
                 </span>
                 <h2 className="text-xl font-bold tracking-tight text-foreground">{activeOffer.jobTitle}</h2>
@@ -420,7 +420,7 @@ export function CandidateOffers({
                     setActiveOffer(null);
                     setModelingOffer(current);
                   }}
-                  className="text-[11px] h-8 px-2.5 gap-1 border border-emerald-500/30 bg-emerald-500/10 text-emerald-500 hover:bg-emerald-500/20"
+                  className="text-[11px] h-8 px-2.5 gap-1 border border-[#9e2a47]/40 bg-[#9e2a47]/10 text-[#f5d08a] hover:bg-[#9e2a47]/20"
                 >
                   <PieChart className="w-3.5 h-3.5" />
                   <span>Simulate Equity</span>
@@ -483,7 +483,7 @@ export function CandidateOffers({
             {/* Digital Signature Form */}
             <form onSubmit={handleAccept} className="space-y-4 pt-2 border-t border-border text-xs">
               <div className="flex items-center gap-2">
-                <FileSignature className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                <FileSignature className="w-4 h-4 text-[#f5d08a] dark:text-[#f5d08a]" />
                 <h3 className="font-bold text-foreground text-sm">Digital Acceptance & Signature</h3>
               </div>
 
@@ -516,7 +516,7 @@ export function CandidateOffers({
                   id="consent"
                   checked={consentConfirmed}
                   onChange={(e) => setConsentConfirmed(e.target.checked)}
-                  className="mt-0.5 h-4 w-4 rounded border-input text-emerald-600 focus:ring-emerald-500 cursor-pointer"
+                  className="mt-0.5 h-4 w-4 rounded border-input text-[#f5d08a] focus:ring-emerald-500 cursor-pointer"
                   required
                 />
                 <label htmlFor="consent" className="text-[11px] text-muted-foreground cursor-pointer leading-relaxed">

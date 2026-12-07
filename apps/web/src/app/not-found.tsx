@@ -8,14 +8,14 @@ export default function NotFound() {
     <div className="min-h-[80vh] flex items-center justify-center p-6">
       <div className="card-3d max-w-lg w-full text-center p-8 sm:p-12 border border-[var(--border)] rounded-2xl bg-[var(--surface)] shadow-2xl relative overflow-hidden">
         {/* Subtle decorative glow */}
-        <div className="absolute -top-24 -left-24 w-48 h-48 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute -top-24 -left-24 w-48 h-48 bg-[#9e2a47]/10 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute -bottom-24 -right-24 w-48 h-48 bg-teal-500/10 rounded-full blur-3xl pointer-events-none" />
 
-        <div className="inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-gradient-to-br from-emerald-500/20 to-teal-500/10 border border-emerald-500/30 text-emerald-400 mb-6 shadow-inner">
+        <div className="inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-gradient-to-br from-[#9e2a47]/20 to-[#f5d08a]/10 border border-[#9e2a47]/40 text-[#f5d08a] mb-6 shadow-inner">
           <Compass className="w-10 h-10 animate-pulse" />
         </div>
 
-        <span className="text-xs font-mono uppercase tracking-widest text-emerald-400 font-semibold px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 inline-block mb-3">
+        <span className="text-xs font-mono uppercase tracking-widest text-[#f5d08a] font-semibold px-3 py-1 rounded-full bg-[#9e2a47]/10 border border-[#9e2a47]/40 inline-block mb-3">
           Error 404
         </span>
 
@@ -41,7 +41,7 @@ export default function NotFound() {
         </div>
 
         <div className="pt-6 border-t border-[var(--border)] text-xs text-[var(--muted)] flex items-center justify-center gap-2">
-          <Search className="w-3.5 h-3.5 text-emerald-400" />
+          <Search className="w-3.5 h-3.5 text-[#f5d08a]" />
           <span>Need help? Check our open requisitions or contact platform support.</span>
         </div>
       </div>

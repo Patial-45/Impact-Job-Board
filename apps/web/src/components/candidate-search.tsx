@@ -486,7 +486,7 @@ export function CandidateSearch({
                     : 'text-muted-foreground hover:text-foreground'
                 }`}
               >
-                <Sparkles className="w-3.5 h-3.5 text-emerald-400" />
+                <Sparkles className="w-3.5 h-3.5 text-[#f5d08a]" />
                 <span>AI Semantic Match</span>
               </button>
             </div>
@@ -512,8 +512,8 @@ export function CandidateSearch({
       </div>
 
       {aiRecomputedMsg && (
-        <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs text-emerald-600 dark:text-emerald-400 flex items-center gap-2.5 shadow-sm">
-          <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-500" />
+        <div className="p-4 rounded-xl bg-[#9e2a47]/10 border border-[#9e2a47]/40 text-xs text-[#f5d08a] dark:text-[#f5d08a] flex items-center gap-2.5 shadow-sm">
+          <CheckCircle2 className="w-4 h-4 shrink-0 text-[#f5d08a]" />
           <span>{aiRecomputedMsg}</span>
         </div>
       )}
@@ -576,7 +576,7 @@ export function CandidateSearch({
                     </div>
                     {cand.openToRemote && (
                       <span
-                        className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-emerald-500 border-2 border-background shadow-sm"
+                        className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-[#9e2a47] border-2 border-background shadow-sm"
                         title="Remote Ready"
                       />
                     )}
@@ -594,7 +594,7 @@ export function CandidateSearch({
                         </Badge>
                       )}
                       {cand.openToRemote && (
-                        <Badge variant="success" className="bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20 text-xs">
+                        <Badge variant="success" className="bg-[#9e2a47]/10 text-[#f5d08a] dark:text-[#f5d08a] border-[#9e2a47]/40 text-xs">
                           Remote Ready
                         </Badge>
                       )}
@@ -642,11 +642,11 @@ export function CandidateSearch({
                               key={s.id || s.name}
                               className={`px-2.5 py-1 text-xs rounded-lg font-medium inline-flex items-center gap-1 transition-all ${
                                 isMatchedSkill
-                                  ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30 font-semibold'
+                                  ? 'bg-[#9e2a47]/15 text-[#f5d08a] dark:text-[#f5d08a] border border-[#9e2a47]/40 font-semibold'
                                   : 'bg-muted/70 text-muted-foreground border border-border/50'
                               }`}
                             >
-                              {isMatchedSkill && <CheckCircle2 className="w-3 h-3 text-emerald-500" />}
+                              {isMatchedSkill && <CheckCircle2 className="w-3 h-3 text-[#f5d08a]" />}
                               <span>{s.name}</span>
                             </span>
                           );
@@ -659,7 +659,7 @@ export function CandidateSearch({
                       <div className="mt-3.5 p-3.5 rounded-xl bg-gradient-to-r from-primary/10 via-primary/5 to-transparent border border-primary/20 text-xs space-y-2">
                         <div className="flex items-center justify-between">
                           <span className="font-bold text-foreground flex items-center gap-1.5">
-                            <Sparkles className="w-4 h-4 text-emerald-400" />
+                            <Sparkles className="w-4 h-4 text-[#f5d08a]" />
                             Hybrid AI Fit (70% Skills • 30% Dense Vector)
                           </span>
                           <span className="font-black text-primary text-sm">
@@ -710,13 +710,13 @@ export function CandidateSearch({
                       <div
                         className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-black border shadow-sm ${
                           aiMatch.overallScore >= 80
-                            ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border-emerald-500/40'
+                            ? 'bg-[#9e2a47]/15 text-[#f5d08a] dark:text-[#f5d08a] border-[#9e2a47]/40'
                             : aiMatch.overallScore >= 60
                               ? 'bg-blue-500/15 text-blue-700 dark:text-blue-400 border-blue-500/40'
                               : 'bg-muted text-muted-foreground border-border'
                         }`}
                       >
-                        <Sparkles className="w-3.5 h-3.5 text-emerald-500" />
+                        <Sparkles className="w-3.5 h-3.5 text-[#f5d08a]" />
                         <span>{aiMatch.overallScore}% AI Fit</span>
                       </div>
                       <div className="text-[10px] text-muted-foreground">
@@ -729,7 +729,7 @@ export function CandidateSearch({
                         <div
                           className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-black border shadow-sm ${
                             match.overallScore >= 80
-                              ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border-emerald-500/40'
+                              ? 'bg-[#9e2a47]/15 text-[#f5d08a] dark:text-[#f5d08a] border-[#9e2a47]/40'
                               : match.overallScore >= 60
                                 ? 'bg-blue-500/15 text-blue-700 dark:text-blue-400 border-blue-500/40'
                                 : 'bg-muted text-muted-foreground border-border'
@@ -754,7 +754,7 @@ export function CandidateSearch({
                       {isSaving ? (
                         <Loader2 className="w-3.5 h-3.5 animate-spin" />
                       ) : isSaved ? (
-                        <BookmarkCheck className="w-3.5 h-3.5 text-emerald-400" />
+                        <BookmarkCheck className="w-3.5 h-3.5 text-[#f5d08a]" />
                       ) : (
                         <Bookmark className="w-3.5 h-3.5" />
                       )}
@@ -816,7 +816,7 @@ export function CandidateSearch({
                       </Badge>
                     )}
                     {selectedCandidate.openToRemote && (
-                      <Badge variant="success" className="text-xs bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20">
+                      <Badge variant="success" className="text-xs bg-[#9e2a47]/10 text-[#f5d08a] dark:text-[#f5d08a] border-[#9e2a47]/40">
                         Remote Ready
                       </Badge>
                     )}
@@ -843,7 +843,7 @@ export function CandidateSearch({
                 <div className="flex items-center justify-between">
                   <div>
                     <span className="text-xs font-bold uppercase tracking-wider text-primary flex items-center gap-1.5">
-                      <Sparkles className="w-4 h-4 text-emerald-400" />
+                      <Sparkles className="w-4 h-4 text-[#f5d08a]" />
                       AI Hybrid Semantic Breakdown
                     </span>
                     <div className="text-[11px] text-muted-foreground mt-0.5">
@@ -1111,7 +1111,7 @@ export function CandidateSearch({
               >
                 {selectedCandidate.isSaved ? (
                   <>
-                    <BookmarkCheck className="w-3.5 h-3.5 text-emerald-400" />
+                    <BookmarkCheck className="w-3.5 h-3.5 text-[#f5d08a]" />
                     <span>Saved in Workspace</span>
                   </>
                 ) : (

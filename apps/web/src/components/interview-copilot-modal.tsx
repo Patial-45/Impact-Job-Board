@@ -224,13 +224,13 @@ export function InterviewCopilotModal({
         className="card-3d w-full max-w-4xl bg-card border-primary/30 shadow-2xl relative max-h-[92vh] flex flex-col overflow-hidden"
       >
         {/* Top Luminous Accent Strip */}
-        <div className="h-1 w-full bg-gradient-to-r from-emerald-500 via-primary to-indigo-500 shrink-0" />
+        <div className="h-1 w-full bg-gradient-to-r from-[#9e2a47] via-primary to-indigo-500 shrink-0" />
 
         {/* Modal Header */}
         <div className="p-5 sm:p-6 border-b border-border flex items-start justify-between gap-4 bg-muted/20 shrink-0">
           <div className="space-y-1.5">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-500 border border-emerald-500/30">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#9e2a47]/15 text-[#f5d08a] border border-[#9e2a47]/40">
                 <Sparkles className="w-3 h-3 animate-pulse" />
                 AI EXECUTIVE COPILOT
               </span>
@@ -351,8 +351,8 @@ export function InterviewCopilotModal({
             <>
               {/* Strengths vs Gap Diagnostics Strip */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-                <div className="p-4 rounded-xl bg-emerald-500/5 border border-emerald-500/25 space-y-2">
-                  <div className="flex items-center gap-1.5 text-xs font-bold text-emerald-500 uppercase tracking-wider">
+                <div className="p-4 rounded-xl bg-[#9e2a47]/5 border border-[#9e2a47]/40 space-y-2">
+                  <div className="flex items-center gap-1.5 text-xs font-bold text-[#f5d08a] uppercase tracking-wider">
                     <CheckCircle2 className="w-4 h-4" />
                     <span>Verified Candidate Strengths</span>
                   </div>
@@ -361,7 +361,7 @@ export function InterviewCopilotModal({
                       <Badge
                         key={strength}
                         variant="success"
-                        className="text-[11px] bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/30"
+                        className="text-[11px] bg-[#9e2a47]/10 text-[#f5d08a] dark:text-[#f5d08a] border-[#9e2a47]/40"
                       >
                         {strength}
                       </Badge>
@@ -431,8 +431,8 @@ export function InterviewCopilotModal({
                             >
                               {isCopied ? (
                                 <>
-                                  <Check className="w-3.5 h-3.5 text-emerald-500" />
-                                  <span className="text-emerald-500">Copied</span>
+                                  <Check className="w-3.5 h-3.5 text-[#f5d08a]" />
+                                  <span className="text-[#f5d08a]">Copied</span>
                                 </>
                               ) : (
                                 <>
@@ -523,8 +523,8 @@ export function InterviewCopilotModal({
                                 </p>
                               </div>
 
-                              <div className="p-3 rounded-xl bg-emerald-500/5 border border-emerald-500/25 space-y-1">
-                                <span className="font-bold text-emerald-500 text-[11px] uppercase tracking-wider">
+                              <div className="p-3 rounded-xl bg-[#9e2a47]/5 border border-[#9e2a47]/40 space-y-1">
+                                <span className="font-bold text-[#f5d08a] text-[11px] uppercase tracking-wider">
                                   4–5 • Top 1% Executive
                                 </span>
                                 <p className="text-foreground/90 leading-relaxed">

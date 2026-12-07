@@ -369,7 +369,7 @@ export default async function HomePage() {
               <div className="flex flex-wrap items-center gap-3.5 pt-2">
                 <Link
                   href="/register"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#f5d08a] text-[#120d10] text-sm font-bold hover:bg-white transition-all duration-150 active:scale-[0.975]"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#f5d08a] text-[#120d10] text-sm font-bold hover:bg-[#120d10] transition-all duration-150 active:scale-[0.975]"
                 >
                   <span>Create Account</span>
                   <ArrowUpRight className="w-4 h-4" />

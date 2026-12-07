@@ -20,7 +20,7 @@ export function CandidateInterviews({
     <div className="space-y-6">
       {initialInterviews.length === 0 ? (
         <Card className="card-3d p-12 text-center border-dashed border-border/80 space-y-4">
-          <div className="w-14 h-14 rounded-2xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto shadow-xs">
+          <div className="w-14 h-14 rounded-2xl bg-[#9e2a47]/10 text-[#f5d08a] dark:text-[#f5d08a] flex items-center justify-center mx-auto shadow-xs">
             <Calendar className="w-6 h-6" />
           </div>
           <div className="space-y-1">
@@ -62,7 +62,7 @@ export function CandidateInterviews({
 
                   <div className="flex flex-wrap items-center gap-3 text-xs text-foreground/80 pt-1">
                     <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-muted/60 font-medium">
-                      <Clock className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+                      <Clock className="w-3.5 h-3.5 text-[#f5d08a] dark:text-[#f5d08a]" />
                       <span>
                         {new Date(item.scheduledAt).toLocaleString(undefined, {
                           weekday: 'short',
@@ -79,7 +79,7 @@ export function CandidateInterviews({
                   {/* Preparation Tips */}
                   <div className="mt-2 p-3.5 rounded-xl bg-muted/40 border border-border text-xs text-muted-foreground space-y-1.5">
                     <div className="flex items-center gap-1.5 font-semibold text-foreground">
-                      <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+                      <ShieldCheck className="w-3.5 h-3.5 text-[#f5d08a] dark:text-[#f5d08a]" />
                       <span>Preparation Guideline</span>
                     </div>
                     <p className="leading-relaxed">

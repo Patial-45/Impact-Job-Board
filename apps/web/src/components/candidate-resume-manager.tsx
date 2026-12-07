@@ -204,7 +204,7 @@ export function CandidateResumeManager({
                 : 'text-muted-foreground hover:text-foreground'
             }`}
           >
-            <Sparkles className="w-3.5 h-3.5 text-emerald-300" />
+            <Sparkles className="w-3.5 h-3.5 text-[#f5d08a]" />
             <span>AI Neural Resume Parser</span>
           </button>
         </div>
@@ -242,14 +242,14 @@ export function CandidateResumeManager({
             )}
 
             {successMessage && (
-              <div className="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-800 dark:text-emerald-300 text-xs flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-500" />
+              <div className="p-3.5 rounded-xl bg-[#9e2a47]/10 border border-[#9e2a47]/40 text-[#f5d08a] dark:text-[#f5d08a] text-xs flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 shrink-0 text-[#f5d08a]" />
                 <span>{successMessage}</span>
               </div>
             )}
 
             <div className="border-2 border-dashed border-border/80 hover:border-primary/50 transition-colors rounded-2xl p-8 text-center flex flex-col items-center justify-center bg-card/40 backdrop-blur-xs">
-              <div className="w-14 h-14 rounded-2xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-3 shadow-xs">
+              <div className="w-14 h-14 rounded-2xl bg-[#9e2a47]/10 text-[#f5d08a] dark:text-[#f5d08a] flex items-center justify-center mb-3 shadow-xs">
                 <UploadCloud className="w-7 h-7" />
               </div>
               <p className="text-sm font-semibold text-foreground mb-1">
@@ -293,14 +293,14 @@ export function CandidateResumeManager({
                 {resumes.map((resume) => (
                   <div key={resume.id} className="pt-4 first:pt-0 flex flex-col sm:flex-row justify-between sm:items-center gap-4">
                     <div className="flex items-start gap-3">
-                      <div className="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold text-xs uppercase shrink-0 shadow-xs">
+                      <div className="w-10 h-10 rounded-xl bg-[#9e2a47]/10 text-[#f5d08a] dark:text-[#f5d08a] flex items-center justify-center font-bold text-xs uppercase shrink-0 shadow-xs">
                         <FileText className="w-5 h-5" />
                       </div>
                       <div>
                         <div className="flex items-center gap-2 flex-wrap">
                           <h3 className="font-semibold text-foreground text-sm">{resume.fileName}</h3>
                           {resume.isPrimary && (
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#9e2a47]/10 text-[#f5d08a] dark:text-[#f5d08a] border border-[#9e2a47]/40">
                               <Star className="w-3.5 h-3.5 fill-emerald-500" />
                               <span>Primary</span>
                             </span>

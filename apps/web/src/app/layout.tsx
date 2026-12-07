@@ -28,9 +28,24 @@ const geistMono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: { default: 'Executive Match', template: '%s | Executive Match' },
+  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || 'https://impact-job-board.vercel.app'),
+  title: { default: 'Executive Match · Evidence-Driven Executive Search', template: '%s | Executive Match' },
   description:
     'Evidence-driven executive talent acquisition, structured ATS workflows, and transparent hiring intelligence.',
+  openGraph: {
+    type: 'website',
+    title: 'Executive Match · Evidence-Driven Executive Search',
+    description:
+      'Discover vetted leadership mandates with transparent compensation bands, live committee pipelines, and explainable match evidence.',
+    images: [{ url: '/images/hero-boardroom.jpg', width: 1408, height: 768, alt: 'Executive Match Studio' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Executive Match · Evidence-Driven Executive Search',
+    description:
+      'Evidence-driven executive talent acquisition, structured ATS workflows, and transparent hiring intelligence.',
+    images: ['/images/hero-boardroom.jpg'],
+  },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

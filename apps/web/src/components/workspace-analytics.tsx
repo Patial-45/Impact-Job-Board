@@ -92,7 +92,7 @@ export function WorkspaceAnalytics({ workspaceSlug, initialAnalytics }: Workspac
       count: funnel.hired,
       conversionRate: funnel.conversionRates.overallConversion,
       nextStage: null,
-      color: 'bg-emerald-500',
+      color: 'bg-[#9e2a47]',
     },
   ];
 
@@ -166,16 +166,16 @@ export function WorkspaceAnalytics({ workspaceSlug, initialAnalytics }: Workspac
           <p className="text-xs text-muted-foreground">Under active evaluation / interview</p>
         </div>
 
-        <div className="card-3d p-6 space-y-2 group hover:border-emerald-500/50 transition-all">
+        <div className="card-3d p-6 space-y-2 group hover:border-[#9e2a47]/40 transition-all">
           <div className="flex items-center justify-between">
             <span className="text-[11px] uppercase font-bold tracking-wider text-muted-foreground">
               Avg Time to Hire
             </span>
-            <div className="w-8 h-8 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-500">
+            <div className="w-8 h-8 rounded-xl bg-[#9e2a47]/10 border border-[#9e2a47]/40 flex items-center justify-center text-[#f5d08a]">
               <Clock className="w-4 h-4" />
             </div>
           </div>
-          <div className="text-3xl font-black text-emerald-600 dark:text-emerald-400">
+          <div className="text-3xl font-black text-[#f5d08a] dark:text-[#f5d08a]">
             {summary.averageTimeToHireDays !== null ? `${summary.averageTimeToHireDays}d` : '—'}
           </div>
           <p className="text-xs text-muted-foreground">From submission to offer signing</p>
@@ -231,7 +231,7 @@ export function WorkspaceAnalytics({ workspaceSlug, initialAnalytics }: Workspac
                   <div className="pt-2 border-t border-border/60">
                     <div className="flex items-center justify-between text-xs">
                       <span className="text-muted-foreground text-[11px]">Conversion:</span>
-                      <span className="font-bold text-emerald-600 dark:text-emerald-400">
+                      <span className="font-bold text-[#f5d08a] dark:text-[#f5d08a]">
                         {stage.conversionRate}%
                       </span>
                     </div>
@@ -249,7 +249,7 @@ export function WorkspaceAnalytics({ workspaceSlug, initialAnalytics }: Workspac
 
           <div className="p-4 rounded-xl bg-muted/30 border border-border text-xs text-muted-foreground flex flex-col sm:flex-row items-center justify-between gap-3">
             <span className="flex items-center gap-1.5">
-              <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
+              <CheckCircle2 className="w-4 h-4 text-[#f5d08a] shrink-0" />
               <span>
                 Overall end-to-end applicant-to-hire conversion rate:{' '}
                 <strong className="text-foreground">{funnel.conversionRates.overallConversion}%</strong>
@@ -278,9 +278,9 @@ export function WorkspaceAnalytics({ workspaceSlug, initialAnalytics }: Workspac
           </div>
 
           <div className="grid grid-cols-3 gap-3 pt-2">
-            <div className="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-center">
-              <span className="text-xs text-emerald-700 dark:text-emerald-300 font-semibold">Accepted</span>
-              <div className="text-2xl font-black text-emerald-600 dark:text-emerald-400 mt-1">
+            <div className="p-3.5 rounded-xl bg-[#9e2a47]/10 border border-[#9e2a47]/40 text-center">
+              <span className="text-xs text-[#f5d08a] dark:text-[#f5d08a] font-semibold">Accepted</span>
+              <div className="text-2xl font-black text-[#f5d08a] dark:text-[#f5d08a] mt-1">
                 {offers.accepted}
               </div>
             </div>
@@ -328,7 +328,7 @@ export function WorkspaceAnalytics({ workspaceSlug, initialAnalytics }: Workspac
             <div className="grid grid-cols-2 gap-2 text-xs">
               <div className="p-2.5 rounded-lg bg-muted/40 border border-border/50 flex justify-between">
                 <span>Strong Hire:</span>
-                <strong className="text-emerald-600 dark:text-emerald-400">{interviews.recommendations.STRONG_HIRE}</strong>
+                <strong className="text-[#f5d08a] dark:text-[#f5d08a]">{interviews.recommendations.STRONG_HIRE}</strong>
               </div>
               <div className="p-2.5 rounded-lg bg-muted/40 border border-border/50 flex justify-between">
                 <span>Hire:</span>
@@ -389,7 +389,7 @@ export function WorkspaceAnalytics({ workspaceSlug, initialAnalytics }: Workspac
                       <td className="p-4 text-center font-bold text-blue-600 dark:text-blue-400">
                         {j.activeApplicants}
                       </td>
-                      <td className="p-4 text-center font-bold text-emerald-600 dark:text-emerald-400">
+                      <td className="p-4 text-center font-bold text-[#f5d08a] dark:text-[#f5d08a]">
                         {j.hiresCount}
                       </td>
                     </tr>

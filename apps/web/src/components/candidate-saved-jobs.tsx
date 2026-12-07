@@ -62,7 +62,7 @@ export function CandidateSavedJobs({ initialSavedJobs }: { initialSavedJobs: Sav
 
       {savedJobs.length === 0 ? (
         <Card className="card-3d p-12 text-center border-dashed border-border/80 space-y-4">
-          <div className="w-14 h-14 rounded-2xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto shadow-xs">
+          <div className="w-14 h-14 rounded-2xl bg-[#9e2a47]/10 text-[#f5d08a] dark:text-[#f5d08a] flex items-center justify-center mx-auto shadow-xs">
             <Bookmark className="w-6 h-6" />
           </div>
           <div className="space-y-1">
@@ -94,7 +94,7 @@ export function CandidateSavedJobs({ initialSavedJobs }: { initialSavedJobs: Sav
               >
                 <div className="space-y-2.5 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="flex items-center gap-1.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider">
+                    <span className="flex items-center gap-1.5 text-xs font-semibold text-[#f5d08a] dark:text-[#f5d08a] uppercase tracking-wider">
                       <Building2 className="w-3.5 h-3.5" />
                       <span>{job.company?.name || 'Company'}</span>
                     </span>
@@ -125,7 +125,7 @@ export function CandidateSavedJobs({ initialSavedJobs }: { initialSavedJobs: Sav
                     )}
                     {salary && (
                       <span className="flex items-center gap-1">
-                        <DollarSign className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+                        <DollarSign className="w-3.5 h-3.5 text-[#f5d08a] dark:text-[#f5d08a]" />
                         <span>{salary}</span>
                       </span>
                     )}
