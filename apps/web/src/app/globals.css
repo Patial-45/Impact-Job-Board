@@ -1017,12 +1017,27 @@ p {
   padding: 11px 14px;
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-md);
-  background: #ffffff;
+  background: var(--surface-subtle);
   color: var(--ink);
   font-size: 14px;
   font-family: var(--font-body);
   outline: none;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.ui-input::placeholder {
+  color: var(--muted-light);
+}
+.ui-select option {
+  background: #120d10;
+  color: #fafafa;
+}
+.ui-input:-webkit-autofill,
+.ui-input:-webkit-autofill:hover,
+.ui-input:-webkit-autofill:focus,
+input:-webkit-autofill {
+  -webkit-text-fill-color: #fafafa;
+  -webkit-box-shadow: 0 0 0 1000px #191216 inset;
+  transition: background-color 5000s ease-in-out 0s;
 }
 .ui-input:focus {
   border-color: var(--accent);
@@ -1110,7 +1125,7 @@ p {
   padding: 7px 10px;
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-md);
-  background: #ffffff;
+  background: var(--surface);
   min-height: 44px;
   align-items: center;
 }
@@ -1178,7 +1193,7 @@ p {
   height: 18px;
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-sm);
-  background: #ffffff;
+  background: var(--surface);
   display: grid;
   place-items: center;
   margin-top: 2px;
@@ -1220,7 +1235,7 @@ p {
   height: 18px;
   border: 1px solid var(--line-strong);
   border-radius: 50%;
-  background: #ffffff;
+  background: var(--surface);
   display: grid;
   place-items: center;
   margin-top: 2px;
@@ -1278,7 +1293,7 @@ p {
   display: block;
   width: 18px;
   height: 18px;
-  background: #ffffff;
+  background: var(--surface);
   border-radius: 50%;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
   transition: transform 0.2s ease;
@@ -1356,7 +1371,7 @@ p {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  background: #ffffff;
+  background: var(--surface);
   border: 1px solid #d0dcd4;
   padding: 3px 8px;
   border-radius: var(--radius-sm);
@@ -1551,7 +1566,7 @@ p {
   padding: 20px;
 }
 .ui-dialog {
-  background: #ffffff;
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-popover);
@@ -1615,7 +1630,7 @@ p {
   bottom: 0;
   width: 100%;
   max-width: 460px;
-  background: #ffffff;
+  background: var(--surface);
   border-left: 1px solid var(--line);
   box-shadow: var(--shadow-popover);
   display: flex;
@@ -1689,7 +1704,7 @@ p {
 .ui-popover-panel {
   position: absolute;
   top: calc(100% + 6px);
-  background: #ffffff;
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-popover);
@@ -1830,7 +1845,7 @@ p {
   padding-top: 18px;
 }
 .ui-pagination-btn {
-  background: #ffffff;
+  background: var(--surface);
   border: 1px solid var(--line);
   padding: 7px 14px;
   font-size: 12px;
@@ -1909,7 +1924,7 @@ p {
   align-items: center;
   justify-content: space-between;
   gap: 14px;
-  background: #ffffff;
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-popover);
@@ -1935,7 +1950,7 @@ p {
   overflow-x: auto;
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
-  background: #ffffff;
+  background: var(--surface);
 }
 .ui-table {
   width: 100%;
@@ -2334,7 +2349,7 @@ p {
   transform: translateX(2px);
 }
 .app-nav-link.active {
-  background: #ffffff;
+  background: var(--surface);
   color: var(--accent-dark);
   font-weight: 700;
   box-shadow: 0 2px 6px -1px rgba(27, 17, 20, 0.08), 0 1px 3px rgba(27, 17, 20, 0.04), inset 0 1px 0 rgba(255, 255, 255, 1);
@@ -2519,7 +2534,7 @@ p {
   padding-block: 80px 100px;
 }
 .dashboard-preview-card {
-  background: #ffffff;
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-lg);
@@ -2593,7 +2608,7 @@ p {
   margin-top: 40px;
 }
 .workflow-col {
-  background: #ffffff;
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   padding: 42px;
